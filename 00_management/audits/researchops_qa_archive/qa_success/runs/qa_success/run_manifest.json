@@ -1,0 +1,52 @@
+{
+  "run_id": "qa_success",
+  "created_at": "2026-12-01T12:02:35.971146+00:00",
+  "spec_sha256": "ed85ec8c4276df8ec54e2e0b7274b1decf02dc16167624f67362996eb1ea22c8",
+  "git": {
+    "sha": null,
+    "dirty": null
+  },
+  "config": {
+    "path": "<LOCAL_QA_ROOT>/success/config.json",
+    "sha256": "7b66a57380d4796c3584067fa433d31656a84879799f956a59abbe8ce3141666",
+    "ok": true
+  },
+  "inputs": [
+    {
+      "path": "<LOCAL_QA_ROOT>/success/input.version",
+      "version": "synthetic-v1",
+      "sha256": "c51780bd105015584c1a0406bf60217cb06030895a6fa74f28820ad627159514",
+      "ok": true
+    }
+  ],
+  "model": {
+    "version": "synthetic-v1",
+    "manifest_sha256": "94b6a118125eb3eb042b4117ec592ff0329d4e7cb9b0bc4882e87d523f2adb97",
+    "ok": true
+  },
+  "python_executable": "<PYTHON_ENV>/bin/python3.13",
+  "dependencies": {},
+  "gpu": null,
+  "command": [
+    "<PYTHON_ENV>/bin/python3",
+    "<LOCAL_QA_ROOT>/success/task.py",
+    "formal",
+    "ok"
+  ],
+  "seed": null,
+  "expected": {
+    "summary_path": "result.json",
+    "outputs": [
+      {
+        "path": "predictions.jsonl",
+        "format": "jsonl",
+        "min_records": 2
+      }
+    ],
+    "min_samples": 1,
+    "required_metrics": [
+      "score"
+    ],
+    "require_model_loaded": true
+  }
+}

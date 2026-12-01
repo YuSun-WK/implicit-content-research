@@ -1,0 +1,25 @@
+{
+  "checked_at": "2026-12-01T12:02:37.507561+00:00",
+  "process_success": true,
+  "artifacts_complete": true,
+  "scientific_validation_passed": true,
+  "outputs": [
+    {
+      "path": "predictions.jsonl",
+      "records": 2,
+      "sha256": "1865672a5fafb82e0d65bc844e4d963fd00f1e6d8f726363c2566560cbdd7f8b",
+      "valid": true
+    }
+  ],
+  "summary": {
+    "valid": true,
+    "sha256": "d8fec7b43e8e69be7300d43f6b15539d506940f47854af133cf3d52ff9cecb56",
+    "sample_count": 2,
+    "metrics": {
+      "score": 1.5
+    }
+  },
+  "errors": [],
+  "github_upload_verified": false,
+  "overall_task_complete": false
+}

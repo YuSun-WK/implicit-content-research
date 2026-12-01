@@ -1,0 +1,12 @@
+{
+  "state": "SUCCEEDED",
+  "process_success": true,
+  "artifacts_complete": true,
+  "scientific_validation_passed": true,
+  "github_upload_verified": false,
+  "overall_task_complete": false,
+  "exit_code": 0,
+  "elapsed_seconds": 1.185,
+  "finished_at": "2026-12-01T12:02:37.308910+00:00",
+  "reason": ""
+}

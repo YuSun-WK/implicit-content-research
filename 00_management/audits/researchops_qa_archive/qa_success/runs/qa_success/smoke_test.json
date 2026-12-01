@@ -1,0 +1,47 @@
+{
+  "status": "SUCCEEDED",
+  "spec_sha256": "ed85ec8c4276df8ec54e2e0b7274b1decf02dc16167624f67362996eb1ea22c8",
+  "process": {
+    "state": "SUCCEEDED",
+    "started_at": "2026-12-01T12:02:35.716354+00:00",
+    "command": [
+      "<PYTHON_ENV>/bin/python3",
+      "<LOCAL_QA_ROOT>/success/task.py",
+      "smoke",
+      "ok"
+    ],
+    "cwd": "<LOCAL_QA_ROOT>/success",
+    "timeout_seconds": 4,
+    "pid": 573515,
+    "pid_start_ticks": "243344828",
+    "exit_code": 0,
+    "finished_at": "2026-12-01T12:02:35.784124+00:00",
+    "elapsed_seconds": 0.067
+  },
+  "validation": {
+    "checked_at": "2026-12-01T12:02:35.785063+00:00",
+    "process_success": true,
+    "artifacts_complete": true,
+    "scientific_validation_passed": true,
+    "outputs": [
+      {
+        "path": "predictions.jsonl",
+        "records": 2,
+        "sha256": "1865672a5fafb82e0d65bc844e4d963fd00f1e6d8f726363c2566560cbdd7f8b",
+        "valid": true
+      }
+    ],
+    "summary": {
+      "valid": true,
+      "sha256": "d8fec7b43e8e69be7300d43f6b15539d506940f47854af133cf3d52ff9cecb56",
+      "sample_count": 2,
+      "metrics": {
+        "score": 1.5
+      }
+    },
+    "errors": [],
+    "github_upload_verified": false,
+    "overall_task_complete": false
+  },
+  "smoke_dir": "<LOCAL_QA_ROOT>/success/smoke"
+}
