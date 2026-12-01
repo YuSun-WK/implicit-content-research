@@ -1,0 +1,3 @@
+schema_version: 1
+# 共享版本元数据；本地路径/可用性在服务器验证。
+datasets: []

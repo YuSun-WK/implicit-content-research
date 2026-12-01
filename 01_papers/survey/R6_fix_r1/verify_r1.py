@@ -6,8 +6,8 @@ No source or model experiments are performed here.
 from pathlib import Path
 import re
 
-ROOT = Path(__file__).resolve().parents[2]
-DRAFT = ROOT / '03_survey/R5_full_draft'
+ROOT = Path(__file__).resolve().parents[3]
+DRAFT = ROOT / '01_papers/survey/R5_full_draft'
 text = (DRAFT / 'Survey_Full_Draft.md').read_text()
 bib = (DRAFT / 'references.bib').read_text()
 body, reference_list = text.split('# 参考文献\n', 1)

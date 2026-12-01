@@ -10,6 +10,6 @@
 | R4 | [R4_Harm_Detection_and_RSA_Transfer_Audit.md](R4_Harm_Detection_and_RSA_Transfer_Audit.md) | 隐晦有害性与 RSA 迁移条件 |
 | R5 | [R5_Adversarial_Review_and_Reading_Roadmap.md](R5_Adversarial_Review_and_Reading_Roadmap.md) | 反向审稿、纠错、下一批精读顺序 |
 
-主证据：[P011](https://aclanthology.org/2025.acl-long.425/) / [P023](https://aclanthology.org/2026.acl-long.426/) / [P020](https://aclanthology.org/2025.acl-long.1019/)；阅读卡见 [01_literature/cards/](../01_literature/cards/)。
+主证据：[P011](https://aclanthology.org/2025.acl-long.425/) / [P023](https://aclanthology.org/2026.acl-long.426/) / [P020](https://aclanthology.org/2025.acl-long.1019/)；阅读卡见 [01_papers/literature/cards/](../literature/cards/)。
 
 **仍开放的事项：** P020 ACL 正式 PDF vs arXiv v1 的逐项一致性核验；P023 词典/检索代码与新词覆盖审计；研究方法的本地 GPU 复现。定稿表示报告讨论已获确认，**不意味着所有原始资料疑点都已被证明**。

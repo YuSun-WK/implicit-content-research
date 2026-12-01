@@ -6,8 +6,8 @@ on:
       - survey/author-reading-review
     paths:
       - .github/workflows/r8-typeset.yml
-      - 03_survey/R7_submission/source/**
-      - 03_survey/R5_full_draft/**
+      - 01_papers/survey/R7_submission/source/**
+      - 01_papers/survey/R5_full_draft/**
   workflow_dispatch:
 
 permissions:
@@ -32,14 +32,14 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y pandoc fonts-noto-cjk poppler-utils
-          cd 03_survey/R7_submission/source
+          cd 01_papers/survey/R7_submission/source
           npm ci --no-audit --no-fund
           npx playwright install --with-deps chromium
       - name: Build and verify R8 PDF
         env:
           REQUIRE_PANDOC: '1'
         run: |
-          cd 03_survey/R7_submission/source
+          cd 01_papers/survey/R7_submission/source
           npm run build
           node check_pages.cjs
           pdfinfo ../Survey_Final_Review.pdf | grep -E 'Pages:|Page size:'
@@ -65,25 +65,25 @@ jobs:
         with:
           name: r8-revised-pdf
           path: |
-            03_survey/R8_submission/Survey_R8_Review.pdf
-            03_survey/R8_submission/Figure_Table_Check_Pages.pdf
-            03_survey/R8_submission/R8_Reference_Numbering_QA.md
-            03_survey/R8_submission/Build_QA.md
+            01_papers/survey/R8_submission/Survey_R8_Review.pdf
+            01_papers/survey/R8_submission/Figure_Table_Check_Pages.pdf
+            01_papers/survey/R8_submission/R8_Reference_Numbering_QA.md
+            01_papers/survey/R8_submission/Build_QA.md
           retention-days: 30
       - name: Commit R8 PDF and QA
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin "$GITHUB_REF_NAME"
-          if ! git diff --quiet HEAD "origin/$GITHUB_REF_NAME" -- 03_survey/R7_submission/source 03_survey/R5_full_draft; then
+          if ! git diff --quiet HEAD "origin/$GITHUB_REF_NAME" -- 01_papers/survey/R7_submission/source 01_papers/survey/R5_full_draft; then
             echo "Source changed during R8 build; rerun from latest branch head"
             exit 1
           fi
           git reset --mixed "origin/$GITHUB_REF_NAME"
-          git add -f 03_survey/R8_submission/Survey_R8_Review.pdf
-          git add -f 03_survey/R8_submission/Figure_Table_Check_Pages.pdf
-          git add 03_survey/R8_submission/R8_Reference_Numbering_QA.md
-          git add 03_survey/R8_submission/Build_QA.md
+          git add -f 01_papers/survey/R8_submission/Survey_R8_Review.pdf
+          git add -f 01_papers/survey/R8_submission/Figure_Table_Check_Pages.pdf
+          git add 01_papers/survey/R8_submission/R8_Reference_Numbering_QA.md
+          git add 01_papers/survey/R8_submission/Build_QA.md
           if ! git diff --cached --quiet; then
             git commit -m "Build R8 updated formal PDF and QA [skip ci]"
             git push origin "$GITHUB_REF_NAME"

@@ -15,7 +15,7 @@
 
 ```bash
 sudo apt-get install pandoc fonts-noto-cjk poppler-utils
-cd 03_survey/R7_submission/source
+cd 01_papers/survey/R7_submission/source
 npm ci
 npx playwright install --with-deps chromium
 REQUIRE_PANDOC=1 npm run build

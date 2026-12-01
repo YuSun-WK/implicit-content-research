@@ -1,0 +1,27 @@
+# ResearchOps 统一规范（V1，2026-12-01 用户确认目录及工作流）
+
+## 目录与命名
+
+服务器 /home/ubuntu/data/my_project/ 下统一 projects/、datasets/、models/、researchops/、registry/、AGENTS.md。数据集目录为复数 datasets，按数据集与固定版本共享；项目可用 data/ 下软链接，解析 realpath 后只读使用，不允许清理脚本跟随软链接删除目标。项目、数据集、重要实验名称先提出英文小写下划线名称供用户批准。项目内部 src/、configs/、scripts/、tasks/、runs/、checkpoints/；Run ID 唯一，失败重试新 ID。注册表的共享 ID、版本、相对路径以 GitHub 为准，服务器实际可用性、绝对路径、运行状态以本地验证为准，不双向覆盖。
+
+## 运行门槛
+
+1. Preflight：Git SHA/dirty 状态、任务配置、数据及模型固定版本、GPU/显存、磁盘、依赖、现有任务资源占用、输出路径。严禁未经批准重复下载、占用他人资源或改写共享文件。单次预算遵循任务明确上限；默认研究约束为单卡 16–20 GiB、单次不超过 6h，预计超出先说明，不随意设置超时。
+2. Smoke Test：实际加载模型、走完整 pipeline、输出可解析、验证样本数；推理默认 5–10 个代表样本，训练 2–5 个真实 optimizer step（含反传、梯度、显存、保存），规模按任务调整。独立目录，不计正式指标；记录 smoke_test.json。失败必须修复重测，不得直接启动正式实验。
+3. 正式启动：固定实际执行的代码 SHA、环境、参数、seed、输入输出和预期样本数，写 run_manifest.json。每个正式 run 独立 tmux，runner 捕获进程和各 worker 的退出码；不得只通过 Codex 持久命令会话运行长任务。
+4. Startup health：确认模型已加载、首批有效样本或 step 完成、日志和显存正常，无立即退出；不是仅检查 tmux 存在。有限等待、若阻塞则明确状态；确认通过后 Codex 返回 Run ID、状态文件路径、查询方式及恢复说明，不再持续轮询。
+5. 终态：原子写 terminal_status.json，记录 RUNNING/SUCCEEDED/FAILED/INCOMPLETE/INTERRUPTED/TIMED_OUT/UNKNOWN，保存实际耗时和原因；进程退出 0 不等于科学成功，验证预期样本、输出完整、worker 退出、指标可复算。服务器重启/SIGKILL 后若未写终态，恢复检查标 UNKNOWN/INTERRUPTED，禁止伪造成功。
+
+## 通知
+
+同一终态事件分别通知 Windows 用户（弹窗与声音）及指定 Codex 会话。优先验证已安装 CLI 正式恢复或任务投递能力，不假设某命令存在；通过非 LLM 事件/低成本监视器实现，持久队列、幂等 event_id、重试与确认记录。无支持时提供可复制的人工 resume 指令，不把通知发送当成任务已处理。Windows 离线后补发。先用安全的短任务端到端验收，未验收前不宣称自动通知可用。
+
+## 上传与清理
+
+04_experiments/<project_name>/tasks/<task_id>/TASK.md 保存任务；src/、configs/、scripts/ 保存精确运行版本；runs/<run_id>/ 保存 run_manifest.json、smoke_test.json、terminal_status.json、metrics.json（适用时）、原始步级/样本指标、可合法共享的预测及标签、脱敏日志、失败记录、validation_report.json、artifact_inventory.csv、REPORT_zh.md、cleanup_report.json。记录依赖和模型/数据版本、命令及 hash；不上传原始图文、模型权重、checkpoint、凭据、未经授权内容；无法上传的产物标记原因/本地相对路径/哈希。失败、阻塞亦需报告，不伪造指标。独立分支 Draft PR，核验远端 SHA/文件后才清理。
+
+清理采用显式 allowlist：仅本次可重建缓存、临时文件、已验证替代的中间产物、无下载者的残缺文件、已保留证据的 smoke 临时输出；先列清单，检查 realpath、PID/锁、依赖和可恢复性，禁止跟随软链接，禁止宽泛 rm -rf/git clean。正式指标、代码、日志、预测、任务、共享数据/模型、整项目、历史 GitHub 分支不得自动删；checkpoint 只有任务已批准的保留策略才可删。清理记录文件、理由、字节数、跳过项，更新注册表并将 cleanup_report 纳入同一 PR。用户要求删除历史项目不是未来自动删除所有科研记录的授权。
+
+## 落地状态
+
+本规范是批准的目标，不是服务器部署证明。运行工具、Windows/Codex 双通知、全局规范加载和 GPU/SSH 断开验收必须实测；见迁移审计。未通过不得在正式实验启用自动执行/删除。
