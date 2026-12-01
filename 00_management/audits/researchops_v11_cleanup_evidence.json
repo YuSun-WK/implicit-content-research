@@ -1,0 +1,17 @@
+{
+  "dry_run_exit": 0,
+  "dry_run_deleted": 0,
+  "apply_exit": 0,
+  "deleted": [
+    "tmp/regenerable.txt"
+  ],
+  "skipped": {
+    "tmp/dependent.txt": "dependency index reference",
+    "tmp/open.txt": "open file descriptor",
+    "tmp/link.txt": "symlink component",
+    "worker/result.json": "outside temporary allowlist",
+    "../protected.txt": "outside temporary allowlist"
+  },
+  "without_remote_snapshot_exit": 1,
+  "formal_result_preserved": true
+}

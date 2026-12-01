@@ -1,0 +1,12 @@
+{
+  "run_id": "qa_disconnect",
+  "dedicated_ssh": true,
+  "launch_ssh_exit": 0,
+  "ssh_closed_before_terminal": true,
+  "reconnected_status": "RUNNING",
+  "terminal": "SUCCEEDED",
+  "worker_log_present": true,
+  "worker_exit_code": 0,
+  "result_complete": true,
+  "temporary_ssh_key_removed": true
+}

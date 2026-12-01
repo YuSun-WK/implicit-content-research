@@ -1,0 +1,82 @@
+{
+  "success": {
+    "launch_exit": 0,
+    "startup_health": true,
+    "terminal": "SUCCEEDED",
+    "exit_code": 0
+  },
+  "process_failure": {
+    "launch_exit": 1,
+    "startup_health": false,
+    "terminal": "FAILED",
+    "exit_code": 9
+  },
+  "process_timeout": {
+    "launch_exit": 0,
+    "startup_health": true,
+    "terminal": "TIMED_OUT",
+    "exit_code": -15
+  },
+  "missing_output": {
+    "launch_exit": 0,
+    "startup_health": true,
+    "terminal": "INCOMPLETE",
+    "exit_code": 0
+  },
+  "bad_metric": {
+    "launch_exit": 0,
+    "startup_health": true,
+    "terminal": "INCOMPLETE",
+    "exit_code": 0
+  },
+  "no_marker": {
+    "launch_exit": 1,
+    "startup_health": false,
+    "terminal": "INCOMPLETE",
+    "exit_code": 0
+  },
+  "late_marker": {
+    "launch_exit": 1,
+    "startup_health": false,
+    "terminal": "SUCCEEDED",
+    "exit_code": 0
+  },
+  "marker_exit": {
+    "launch_exit": 1,
+    "startup_health": false,
+    "terminal": "INCOMPLETE",
+    "exit_code": 0
+  },
+  "smoke_bad_count": {
+    "smoke": "FAILED",
+    "launch": "REJECTED"
+  },
+  "smoke_bad_format": {
+    "smoke": "FAILED",
+    "launch": "REJECTED"
+  },
+  "smoke_bad_metric": {
+    "smoke": "FAILED",
+    "launch": "REJECTED"
+  },
+  "missing_smoke": "REJECTED",
+  "multiworker": "REJECTED",
+  "stale_config": "REJECTED_FRESH_PREFLIGHT",
+  "stale_input": "REJECTED_FRESH_PREFLIGHT",
+  "spawn_failure": "FAILED_TERMINAL",
+  "gpu_reservation": "REJECTED",
+  "cleanup_without_archive": {
+    "exit": 1,
+    "preserved": true
+  },
+  "pid_reuse": "UNKNOWN",
+  "windows_queue_events": 9,
+  "codex_retry_idempotence": [
+    "FAILED",
+    "QUEUED",
+    "ALREADY_QUEUED",
+    "CONSUMED"
+  ],
+  "upload_scanner": "SECRET_PATH_WEIGHT_REJECTED",
+  "formal_auto_delete": "BLOCKED"
+}

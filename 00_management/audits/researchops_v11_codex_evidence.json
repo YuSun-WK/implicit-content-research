@@ -1,0 +1,10 @@
+{
+  "codex_process_exited_before_terminal": true,
+  "status_after_exit": "RUNNING",
+  "terminal_state": "SUCCEEDED",
+  "exit_code": 0,
+  "scientific_validation_passed": true,
+  "idle_session_resume_queued": true,
+  "consumed_ack_event_id": "015a6ae552e1338daa6c0155",
+  "consumed_ack_status": "CONSUMED"
+}
