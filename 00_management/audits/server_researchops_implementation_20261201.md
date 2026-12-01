@@ -14,12 +14,12 @@ CPU 合成测试 `test_researchops.py` 最新一次结果见 `researchops_cpu_qa
 
 ## 通知状态
 
-Windows PowerShell 客户端 `windows_notify.ps1` 已实现弹窗、声音和 `.ack.json` 回执；服务器共享队列已创建并写入一次安全 QA 事件。目前没有 Windows 客户端运行/回执证据，状态 **QUEUED / BLOCKED**。CLI `codex queue --thread` 已对当前会话的安全 QA 事件返回退出码 0，记录为 QUEUED；没有会话消费确认，不能称已自动处理。失败可用同一 event_id 重投，Windows 离线队列会保留事件；没有安装长期服务。人工恢复：运行 `python3 researchops.py status --dir <run_dir>` 查看终态，检查 `notification_event.json`，Windows 启动 `windows_notify.ps1 -QueueDirectory <共享队列>`，需要时再运行 `researchops.py notify`。
+Windows PowerShell 客户端 `windows_notify.ps1` 已实现弹窗、声音和 `.ack.json` 回执；服务器共享队列已创建并写入一次安全 QA 事件。目前没有 Windows 客户端运行/回执证据，状态 **QUEUED / BLOCKED**。CLI `codex queue --thread` 已对当前会话的安全 QA 事件返回退出码 0；随后当前会话实际收到同一 `qa_success` 通知。消息送达已确认，但没有自动恢复执行或会话处理回执。失败可用同一 event_id 重投，Windows 离线队列会保留事件；没有安装长期服务。人工恢复：运行 `python3 researchops.py status --dir <run_dir>` 查看终态，检查 `notification_event.json`，Windows 启动 `windows_notify.ps1 -QueueDirectory <共享队列>`，需要时再运行 `researchops.py notify`。
 
 ## 尚未通过的门槛
 
 - 未有 Windows 弹窗、声音、离线重连补发及 ACK 的桌面实测。
-- 未有 Codex 会话消费确认；非仓库目录全局规范加载受代理故障阻断。
+- Codex 消息已送达当前会话，但自动恢复执行与消费回执未验收；非仓库目录全局规范加载受代理故障阻断。
 - 未实际断开 SSH/退出 Codex 后验证独立 tmux；仅验证发起 shell 退出后 worker 继续。
 - 通用 runner 目前为单 worker；多 worker 逐个退出码与科学样本数验证需按具体任务补实现，不能用于正式多 worker 实验。GPU 模型加载与真实 5–10 样本/训练步 smoke 未进行，因为本轮禁止新科研实验。
 - `publish` 只生成轻量产物清单，不自动上传；正式任务仍需人工检查脱敏、许可与远端 SHA。清理只对显式 `tmp/`、`cache/` allowlist 文件执行，不清理共享资源、历史记录或本轮 QA 证据。

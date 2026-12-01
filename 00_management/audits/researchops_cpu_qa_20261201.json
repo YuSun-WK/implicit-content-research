@@ -20,5 +20,6 @@
   ],
   "startup_marker_and_worker_survival": "asserted by test_researchops.py",
   "codex_duplicate": "ALREADY_QUEUED after earlier exit-code-0 queue receipt; no second CLI delivery",
-  "source": "CPU-only synthetic QA; private absolute paths omitted"
+  "source": "CPU-only synthetic QA; private absolute paths omitted",
+  "codex_delivery": "event 1f674acacf7f542f5021794d reached the current conversation; no automatic processing acknowledgement"
 }
