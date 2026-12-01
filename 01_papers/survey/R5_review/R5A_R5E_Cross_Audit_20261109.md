@@ -3,8 +3,8 @@
 **总体裁决**：R5-A正文初稿 **PASS FOR DRAFT / NOT JOURNAL-READY**；R5-E证据审计 **PASS AFTER METADATA CORRECTION**。本轮仅审核、纠正R5-E IJCAI等级并记录门槛；**未合并PR #54/#55，也未更改R5-A正文**。
 
 ## GitHub真实状态
-- [PR #54](https://github.com/YuSun-WK/implicit-content-research/pull/54)：`survey/r5a-ch03-ch05-draft-20261109`，4份新增文件，`03_survey/R5_draft/`；3章共17小节。
-- [PR #55](https://github.com/YuSun-WK/implicit-content-research/pull/55)：`survey/r5-evidence-audit-20261109`，3份新增文件，`03_survey/R5_evidence/`。
+- [PR #54](https://github.com/YuSun-WK/implicit-content-research/pull/54)：`survey/r5a-ch03-ch05-draft-20261109`，4份新增文件，`01_papers/survey/R5_draft/`；3章共17小节。
+- [PR #55](https://github.com/YuSun-WK/implicit-content-research/pull/55)：`survey/r5-evidence-audit-20261109`，3份新增文件，`01_papers/survey/R5_evidence/`。
 - 两分支只在各自新目录中新增内容，未修改R0–R4；本次未合并。
 - R5-A静态范围核计：Ch3 3.1–3.5，约7041字符；Ch4 4.1–4.6，约6000字符；Ch5 5.1–5.6，约7532字符（含章节内部引用，非最终印刷字数）。
 
@@ -40,7 +40,7 @@ PR #55原在三份审计报告将 **IJCAI 2024 Survey Track** 写成会议 **CCF
 
 ## 下一步（执行顺序）
 1. **合并PR #55**（审计边界先进入main），再**合并PR #54**（正文）；审核者本轮没有执行merge。两PR分别修改独立新目录，原则上冲突可能性低。
-2. 启动**R5-B**：Work基于最新main与R5-E门槛撰写Ch6–Ch8，按`03_survey/R5_draft/`独立分支提交PR；将MCIB/VLSU/ThinkingGuard列为写作高风险。
+2. 启动**R5-B**：Work基于最新main与R5-E门槛撰写Ch6–Ch8，按`01_papers/survey/R5_draft/`独立分支提交PR；将MCIB/VLSU/ThinkingGuard列为写作高风险。
 3. 并行或随后开展**R5-C预处理**：以Work整理官方BibTeX/相关综述表、绘F1/F2/F3/F5矢量草图，但不在尚未完成正文时宣称全稿完毕。图形实际渲染需要检查字体和版权。
 4. 等Ch6–8审核通过再写Ch9结语，全文统一审核Ch1–9及图表、任务定义与引文；R6由Chat主导。
 

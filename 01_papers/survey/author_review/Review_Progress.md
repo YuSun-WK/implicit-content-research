@@ -3,11 +3,11 @@
 ## 基线（初始化：2026-11-10）
 - 仓库：`YuSun-WK/implicit-content-research`；活动分支：`survey/author-reading-review`；唯一 Draft PR 指向 `main`。
 - 初始化所依据的 `main` commit：`9e91709a11f3f3da9712fcd482f9ec09e22f5d3a`（PR #69：修改标题与摘要）。**不得用任何较旧的摘要、标题或正文覆盖它。**
-- 正式 Markdown：`03_survey/R5_full_draft/Survey_Full_Draft.md`；初始化 blob：`ca41af5d10d1ffac0dded435f531fbf78fbb1f55`。
-- 固定阅读 PDF：`03_survey/R7_submission/Survey_Final_Review.pdf`；初始化 blob：`94fd344988541db3b2688fa68bf72489fa23a476`（main 的文件确已存在，2,849,224 bytes）。R7 记录称正式版 **43页、50条参考文献**；本次连接器未返回可独立解析的PDF二进制文本，页数依 R7 验收记录，不能声称 R8 已独立逐页复查。
+- 正式 Markdown：`01_papers/survey/R5_full_draft/Survey_Full_Draft.md`；初始化 blob：`ca41af5d10d1ffac0dded435f531fbf78fbb1f55`。
+- 固定阅读 PDF：`01_papers/survey/R7_submission/Survey_Final_Review.pdf`；初始化 blob：`94fd344988541db3b2688fa68bf72489fa23a476`（main 的文件确已存在，2,849,224 bytes）。R7 记录称正式版 **43页、50条参考文献**；本次连接器未返回可独立解析的PDF二进制文本，页数依 R7 验收记录，不能声称 R8 已独立逐页复查。
 - 当前完整标题：**《广义隐晦信息的理解与检测：语用、修辞、编码语言及多模态研究综述》**。
 - 当前摘要：以初始化 `main` 的 Markdown 摘要为唯一准本（首句：「隐晦信息的理解不仅要求推断字面之外的含义，还可能涉及交际意图、立场及危害判断。」；末句：「最后，讨论标注分歧、数据捷径、跨模态依赖和版本差异对研究结论的影响，提出受控对照、反事实验证与双侧安全评价的后续研究方向。」）。不在台账维护可能过时的第二份摘要副本。
-- 结构：**九章** + 附录 A/B；图 `F1–F5`（5 张 SVG）；表 `T1–T7`（7 张 Markdown 表）；`references.bib` 50 条。书目冲突见 `03_survey/R5_full_draft/Bibliography_Conflicts.md`。
+- 结构：**九章** + 附录 A/B；图 `F1–F5`（5 张 SVG）；表 `T1–T7`（7 张 Markdown 表）；`references.bib` 50 条。书目冲突见 `01_papers/survey/R5_full_draft/Bibliography_Conflicts.md`。
 - 基准文字、图表、Bib及 PDF **在 R8 初始化时均不更改**；R8 期间不生成或覆盖阅读底稿 PDF。
 
 ## 阅读进度
@@ -35,7 +35,7 @@
 3. 「定稿这一节/章」时，将该范围 **已确认** 的修改写入 `Survey_Full_Draft.md` 并提交同一 PR，核对仅变更相关位置，更新四份台账；不自动合并 `main`。
 4. 原论文核查顺序：正式 PDF → 附录 → 作者代码/数据 → 历史精读 → 可信次级来源。以 F/P/S/H/O 区分证据层级；原文缺失时保留阻断状态。
 5. R8 完整结束仅在作者明确说「R8全文审完，进行最终汇总」后进行；此时先做全篇一致性与引文/图表检查，不自动生成 PDF。
-6. R7 已知但未关闭的书目/工程事项属于**上游基线风险**，详见 `03_survey/R7_submission/R7_Open_Issues.md`；不自动判为R8已读/已改。
+6. R7 已知但未关闭的书目/工程事项属于**上游基线风险**，详见 `01_papers/survey/R7_submission/R7_Open_Issues.md`；不自动判为R8已读/已改。
 
 
 ## 跨章节图件专项审稿（独立于逐章阅读）
@@ -107,7 +107,7 @@
 
 ## R8整合版PDF提交与阅读进度（2026-11-10）
 
-作者要求将本窗口的摘要、引言、§2.1、图1–5以及其他窗口T1–T7全部应用于新正式PDF；已落实并验证。R8-001–026的**修改应用状态**VERIFIED，详见Issue Ledger、Change Log。正式PDF 43页，九章及附录A/B完整，文献50条。新文件：`03_survey/R8_submission/Survey_R8_Review.pdf`。
+作者要求将本窗口的摘要、引言、§2.1、图1–5以及其他窗口T1–T7全部应用于新正式PDF；已落实并验证。R8-001–026的**修改应用状态**VERIFIED，详见Issue Ledger、Change Log。正式PDF 43页，九章及附录A/B完整，文献50条。新文件：`01_papers/survey/R8_submission/Survey_R8_Review.pdf`。
 
 章节完成度**不等于**这些修改已应用：目前仍是作者逐章阅读中的中间正式修订版，不能因跨章图表重绘而把第2–9章标为“作者逐段审完”。接下来可从§2.1第二段继续，或由作者指定下一位置。固定R7阅读底稿仍保留供页码对照；PR #70未合并。
 
@@ -127,12 +127,12 @@
 
 ## 2026-11-10｜正式应用第8章、第9章和附录A/B
 
-收到作者明确指令后，将R8-027～030四项候选写入新的R8整合分支及正式科学正文，旧附录A的固定公开代码证据已迁移到正文直链，原审计证据保留在工作目录；原R7、上一版R8 PDF仍在仓库保留。准备生成新的 `03_survey/R8_submission/Survey_R8_Full_Rewrite.pdf`。**稿件正文已应用，PDF构建和视觉QA尚待验收**，本节阅读进度不代表全文由作者逐段审完。后续恢复应以PR #71及其核验记录为准。
+收到作者明确指令后，将R8-027～030四项候选写入新的R8整合分支及正式科学正文，旧附录A的固定公开代码证据已迁移到正文直链，原审计证据保留在工作目录；原R7、上一版R8 PDF仍在仓库保留。准备生成新的 `01_papers/survey/R8_submission/Survey_R8_Full_Rewrite.pdf`。**稿件正文已应用，PDF构建和视觉QA尚待验收**，本节阅读进度不代表全文由作者逐段审完。后续恢复应以PR #71及其核验记录为准。
 
 
 ## 2026-11-10｜R8整合PDF验收更新
 
 - R8-027～030：**VERIFIED（实施与PDF一致性）**，不是“原论文科学细节全部验证”。
-- 新PDF：`03_survey/R8_submission/Survey_R8_Full_Rewrite.pdf`，46页；源码仍为`Survey_Full_Draft.md`，PDF与QA已上传PR #71。
+- 新PDF：`01_papers/survey/R8_submission/Survey_R8_Full_Rewrite.pdf`，46页；源码仍为`Survey_Full_Draft.md`，PDF与QA已上传PR #71。
 - 对照已确认：8.1从PDF第31页开始，9.1从第35页开始，新附录A第39页、附录B第41页、参考文献第43页开始；横向表7在第38页。每页文本非空。
 - 上一版R8 PDF、原R7 PDF保留；main尚未更新，PR #71保持Draft。继续作者逐段审稿时以本PDF为最新版本，历史问题/证据局限按台账继续跟踪。

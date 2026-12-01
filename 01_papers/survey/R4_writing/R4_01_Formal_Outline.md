@@ -140,7 +140,7 @@
 
 - R0 59篇（P001–P041、T001–T018）+ R2-A 32篇（R2A-001–032）=91篇目前去重候选；**不是91篇全文精读或91篇CCF-A**。
 - R2-B16篇精读：B1 001–004，B2a 006–008，B2b 010–012，B3a 017–019，B4a 027–029；AUTALIC 013已由R3-B独立定稿。
-- MCIB 024的[R3-B专项阅读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R3_targeted_reading/R3B_02_MCIB_FINAL.md)已于PR #49合并main；其论文/代码一致性、损失函数独立消融和数据重跑仍为开放问题，不能据“FINAL”写成机制已因果证实。
+- MCIB 024的[R3-B专项阅读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R3_targeted_reading/R3B_02_MCIB_FINAL.md)已于PR #49合并main；其论文/代码一致性、损失函数独立消融和数据重跑仍为开放问题，不能据“FINAL”写成机制已因果证实。
 - P039 ThinkingGuard ACMMM会议级别A不等于该论文官方正式发表、Main track已独立核定，须待出版核验。
 - **最新状态（2026-11-09）**：R3-A1/A2/A3/A4已定稿并在main；R3-B AUTALIC、MCIB及双篇综合也已定稿合入main。旧R4分支生成时的“review/将补读”是历史状态，不可延续到R5正文。定稿指文献审计卡已获确认，不表示其开放的源码、GT、统计冲突被关闭。
 - 正式写作前：重新校验任何被引用的数字、论文版本、数据许可和图表，尤其AUTALIC、VLSU、DRInQ、MCIB、MultiMM、RV-HATE和DOSE。

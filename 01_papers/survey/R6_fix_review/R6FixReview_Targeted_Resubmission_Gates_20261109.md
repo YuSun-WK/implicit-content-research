@@ -24,5 +24,5 @@
 
 - R6-Fix-R1应在**另一个修订分支**更新九章正文、表5/表7（必要时表6）及与新增公开证据相关的附件；把上述8项逐项列`旧固定行/新commit+行/原论文P或源码S证据/OPEN与改因`。
 - 不强求新的GPU实验、新数据集、遍历下载所有图像；严格受限CSV或作者实际训练版本不可获得的项目保持**O并保守改稿**。
-- 本审稿分支仅包括`03_survey/R6_fix_review/`新文件；不得在这里直接改动`03_survey/R5_full_draft/`、`03_survey/R6_fix/`。
+- 本审稿分支仅包括`01_papers/survey/R6_fix_review/`新文件；不得在这里直接改动`01_papers/survey/R5_full_draft/`、`01_papers/survey/R6_fix/`。
 - 返修后的Chat审稿按相同24个固定整改单元审查，只重看8个PARTIAL和相关跨文件一致性，必要时检查已CLOSED项是否被返修破坏。只有**P0-01/P0-02通过且R6-V真实图表/Bib引文工程通过**，才可考虑SUBMISSION-READY CANDIDATE。**没有任何PR可以在本流程中自动合并。**

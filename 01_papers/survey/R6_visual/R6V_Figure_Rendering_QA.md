@@ -2,7 +2,7 @@
 
 ## 1. 范围、运行证据与裁决
 
-- 来源：PR #57（`survey/r5c-full-draft-figures-bib-20261109`），五份 `03_survey/R5_full_draft/figures/F1–F5.svg`。本R6-V分支**建立在#57 HEAD之上**，未修改#57原分支或main。
+- 来源：PR #57（`survey/r5c-full-draft-figures-bib-20261109`），五份 `01_papers/survey/R5_full_draft/figures/F1–F5.svg`。本R6-V分支**建立在#57 HEAD之上**，未修改#57原分支或main。
 - **完成实际渲染**：将五份原始 SVG 按GitHub源码逐字重建到隔离检查目录，以 Inkscape CLI 分别导出原始像素尺寸的 PNG，逐图视觉检查；另做宽700px（双栏近似）、340px（单栏近似）与灰度缩略图。原始图像尺寸依次为 1560×860、1540×760、1580×560、1500×680、1600×690。
 - 发现原图以CSS `.title 30px / .section 20px / .label 18px / .small 15px` 绘制。原始尺寸无明显乱码/出界/重叠，但缩至论文常见双栏/通栏宽度时图中文字偏小，**单栏绝不合格**。
 - **已在本分支修复**：统一将五图字体增为 36/25/24/21px（仅排版CSS，无节点、关系或科学文本变更），再次使用 Inkscape 实际渲染并逐张查看：中文字符正常、图形及虚实线可辨、未见重大文字越框、画布裁切或语义改变。

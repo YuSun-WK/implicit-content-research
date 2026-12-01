@@ -8,16 +8,16 @@
 
 仓库：`YuSun-WK/implicit-content-research`。
 
-1. **冻结原稿**：PR [#57](https://github.com/YuSun-WK/implicit-content-research/pull/57)，分支`survey/r5c-full-draft-figures-bib-20261109`，固定源HEAD `c04d6a23e864923acd64c192c8b05dc597c2bb90`；正文`03_survey/R5_full_draft/Survey_Full_Draft.md`，该目录的`tables/T1–T7`、`references.bib`、`Citation_Key_Mapping.md`、`Bibliography_Conflicts.md`和`R5C_Open_Issues.md`。
+1. **冻结原稿**：PR [#57](https://github.com/YuSun-WK/implicit-content-research/pull/57)，分支`survey/r5c-full-draft-figures-bib-20261109`，固定源HEAD `c04d6a23e864923acd64c192c8b05dc597c2bb90`；正文`01_papers/survey/R5_full_draft/Survey_Full_Draft.md`，该目录的`tables/T1–T7`、`references.bib`、`Citation_Key_Mapping.md`、`Bibliography_Conflicts.md`和`R5C_Open_Issues.md`。
 2. **审稿PR**：[PR #58](https://github.com/YuSun-WK/implicit-content-research/pull/58)，分支`survey/r6a-academic-review-20261109`，重点先读[R6A4_Final_Academic_Verdict.md](R6A4_Final_Academic_Verdict.md)、[R6A4_Deduplicated_Issue_Register.md](R6A4_Deduplicated_Issue_Register.md)，再按需要查A1/A2/A3原句、[R6A_Claim_Evidence_Corrections.md](R6A_Claim_Evidence_Corrections.md)与[R6A_Chapter_Issue_Log.md](R6A_Chapter_Issue_Log.md)。
-3. **本项目已有证据**：main中`03_survey/R5_evidence/`，`03_survey/R4_writing/R4_07_Section_Claim_Evidence_Matrix.md`、`03_survey/R2_synthesis/`、`03_survey/R3_evolution/`与各已定稿阅读卡；重点`01_literature/cards/P027_ExPO-HM.md`、`P034_CrossGuard.md`、`P038_VLSU.md`、`P039_ThinkingGuard.md`、`P040_MeerkatVL.md`和B3a/B4a卡。
+3. **本项目已有证据**：main中`01_papers/survey/R5_evidence/`，`01_papers/survey/R4_writing/R4_07_Section_Claim_Evidence_Matrix.md`、`01_papers/survey/R2_synthesis/`、`01_papers/survey/R3_evolution/`与各已定稿阅读卡；重点`01_papers/literature/cards/P027_ExPO-HM.md`、`P034_CrossGuard.md`、`P038_VLSU.md`、`P039_ThinkingGuard.md`、`P040_MeerkatVL.md`和B3a/B4a卡。
 4. **外部正式出处优先**：ExPO-HM ICLR 2026（CCF-A）[官方论文记录](https://proceedings.iclr.cc/paper_files/paper/2026/hash/812f0e17bf0fa2a31a3d0b24dca49462-Abstract-Conference.html)，DOSE ACL 2026 Main（CCF-A）[出版页](https://aclanthology.org/2026.acl-long.319/)，CrossGuard ACL 2026 Main（CCF-A）[出版页](https://aclanthology.org/2026.acl-long.1178/)，VLSU ICLR 2026（CCF-A）[正式PDF](https://proceedings.iclr.cc/paper_files/paper/2026/file/a36e092659c42b2c92b8b0eb2394bf74-Paper-Conference.pdf)。无法访问原文所需关键参数时标O，不用泛化知识填空。
 
 ## 1. 分支和PR严格规则
 
 - **不直接改main/原PR#57分支，不合并PR #57或#58**。为修订创建新的分支，建议从**固定的R5-C commit** `c04d6a23...`起新分支 `survey/r6fix-full-draft-major-revision-20261109`。
 - 因PR #57尚为Draft，优先以其分支为**stacked PR的base**展示仅R6-Fix增量；若执行时PR #57已被人工合并/改变，请先读取最新PR及base，再选择可清楚审阅的主线，不能盲目覆盖。
-- 本修订分支可以编辑`03_survey/R5_full_draft/Survey_Full_Draft.md`、`tables/T1–T7`、`references.bib`、`Citation_Key_Mapping.md`、相关冲突账本，以及新增`03_survey/R6_fix/`审计产物。**不要覆盖`03_survey/R6_review/`既有审稿历史**、`01_literature/cards/`原定稿或R2/R3旧记录。
+- 本修订分支可以编辑`01_papers/survey/R5_full_draft/Survey_Full_Draft.md`、`tables/T1–T7`、`references.bib`、`Citation_Key_Mapping.md`、相关冲突账本，以及新增`01_papers/survey/R6_fix/`审计产物。**不要覆盖`01_papers/survey/R6_review/`既有审稿历史**、`01_papers/literature/cards/`原定稿或R2/R3旧记录。
 - 与R6-V分工：本任务负责**科学结论、表内学术字段、来源证据及正文引用**；R6-V负责图形真实渲染、黑白可读性、表格排版、书目/链接工程检查。若需要改变SVG的学术节点/箭头，先提科学内容变更建议，不在未审阅下用视觉PR悄改。
 - 不用自动“关闭问题”的措辞。每项必须给`新稿commit/行号、修订前后、原论文/代码permalink、P/S/H/O证据、状态`；审稿复审决定CLOSED。
 
@@ -25,7 +25,7 @@
 
 ### F0｜版本及事实冻结（不写新结论）
 - [ ] 记录R5-C commit、46条Bib key、九章标题、原图F1–F5、表T1–T7文件hash/数量；与审稿PR版本建立patch基线。
-- [ ] 生成`03_survey/R6_fix/R6Fix_Source_and_Change_Ledger.md`，列旧稿/新稿、各review issue ID、owner、证据等级、是否需要外部核实。
+- [ ] 生成`01_papers/survey/R6_fix/R6Fix_Source_and_Change_Ledger.md`，列旧稿/新稿、各review issue ID、owner、证据等级、是否需要外部核实。
 - [ ] 设“旧审稿ID→24唯一问题”追踪表，不把继承P0重复当新P0。
 
 ### F1｜强制事实纠错与明确指标分母（可先做）
@@ -48,7 +48,7 @@
 - [ ] 将§1.3贡献和§9.2简化研究议程指向确实完成的比较产物，取消“只是提出更多研究”式重复。
 
 ### F4｜P0-02 固定代码与发布数据的外部证据
-- [ ] 新建`03_survey/R6_fix/R6Fix_Public_Code_Evidence_Index.md`，每行提供claimID/作者论文/官方代码repo/immutable git commit/file精确行/函数&输入示例或shape/审计方式/观察日期/正式实验版本是否已证。
+- [ ] 新建`01_papers/survey/R6_fix/R6Fix_Public_Code_Evidence_Index.md`，每行提供claimID/作者论文/官方代码repo/immutable git commit/file精确行/函数&输入示例或shape/审计方式/观察日期/正式实验版本是否已证。
 - [ ] 扫描全部正文`本项目静态`、`源码`、`公开实现`、`test_data`、`gold emotion`、`MSE`、`广播`、`oracle`、`数据缺失`：所有严重代码结论若无法用固定版本复核则**保守改写/删去具体指控**。
 - [ ] 排查P029 RV-HATE、P033 CADET、P003 MultiMM、MGMCF、R3B MCIB、P027 ExPO和P040 Meerkat源码版本；如版权/访问阻碍，不把缺证说成事实。
 - [ ] 不能声称运行复现、完整数据验证或正式实验作弊。若只做当前main静态阅读，写清“所查代码版本”。
@@ -67,10 +67,10 @@
 提交PR前至少应有：
 
 1. 修改后的完整 `Survey_Full_Draft.md`（九章仍完整）；相关T1–T7科学字段、`references.bib`及引文映射同步。
-2. `03_survey/R6_fix/R6Fix_Source_and_Change_Ledger.md`：**24个去重单元逐行**`原ID / 原句锚点 / 新文件新行 / 前后差异 / 来源/P-S-H-O / 状态`。
-3. `03_survey/R6_fix/R6Fix_Public_Code_Evidence_Index.md`：固定源码索引或清楚列降级的claim。
-4. `03_survey/R6_fix/R6Fix_Citation_and_Data_Version_Audit.md`：ExPO正式Bib、引用key核查、各数据版本数字的分母和judge来源、仍OPEN事项。
-5. `03_survey/R6_fix/R6Fix_Revision_Summary_and_Reviewer_Checklist.md`：本次改稿的三项P0逐条关门证据，P1/P2状态，非本人能核/未运行部分，待审稿人复核动作。
+2. `01_papers/survey/R6_fix/R6Fix_Source_and_Change_Ledger.md`：**24个去重单元逐行**`原ID / 原句锚点 / 新文件新行 / 前后差异 / 来源/P-S-H-O / 状态`。
+3. `01_papers/survey/R6_fix/R6Fix_Public_Code_Evidence_Index.md`：固定源码索引或清楚列降级的claim。
+4. `01_papers/survey/R6_fix/R6Fix_Citation_and_Data_Version_Audit.md`：ExPO正式Bib、引用key核查、各数据版本数字的分母和judge来源、仍OPEN事项。
+5. `01_papers/survey/R6_fix/R6Fix_Revision_Summary_and_Reviewer_Checklist.md`：本次改稿的三项P0逐条关门证据，P1/P2状态，非本人能核/未运行部分，待审稿人复核动作。
 6. **新Draft/Open PR**，标题`R6-Fix｜广义隐晦信息综述：P0修复与分层证据修订`，base优先指向R5-C PR #57的分支，列明依赖关系；不要自动合并或关闭原PR。
 
 ## 4. 质量闸门与禁止行为

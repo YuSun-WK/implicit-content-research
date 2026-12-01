@@ -52,12 +52,12 @@ CADET〔P033，WWW 2026 Main，CCF-A〕明确研究显式与隐式风格之间�
 
 ### 本章引文与证据入口
 
-- 〔T017〕[Latent Hatred，EMNLP 2021 Main，CCF-B](https://aclanthology.org/2021.emnlp-main.29/)；[R4 候选分配与证据限制](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R4_writing/R4_02_Paper_Allocation.md)。本项目尚无全文定稿卡，仅作基础研究背景。
-- 〔P001〕[ToxiGen，ACL 2022 Main/Long Papers，CCF-A](https://aclanthology.org/2022.acl-long.234/)；[精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_literature/cards/P001_ToxiGen.md)。
-- 〔P032〕[ImpCon，COLING 2022 Main，CCF-B](https://aclanthology.org/2022.coling-1.579/)；[定稿精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_literature/cards/P032_ImpCon.md)。
-- 〔P030〕[SMARTER，ACL 2026 Main，CCF-A](https://aclanthology.org/2026.acl-long.1584/)；[定稿精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_literature/cards/P030_SMARTER.md)。
-- 〔P029〕[RV-HATE，ACL 2026 Main，CCF-A](https://aclanthology.org/2026.acl-long.2104/)；[定稿精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_literature/cards/P029_RV-HATE.md)。
-- 〔P033〕[CADET，WWW 2026 Main，CCF-A](https://doi.org/10.1145/3774904.3792669)；[定稿精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_literature/cards/P033_CADET.md)。
-- 〔R2A-011〕[When People are Floods，ACL 2025 Main，CCF-A](https://aclanthology.org/2025.acl-long.398/)；[R2-B 定稿精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R2_literature_extension/B2b_reading/R2B_B2b_02_When_People_are_Floods.md)。
-- 〔R2A-012〕[Sheep’s Skin, Wolf’s Deeds，ACL 2025 Main，CCF-A](https://aclanthology.org/2025.acl-long.814/)；[R2-B 定稿精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R2_literature_extension/B2b_reading/R2B_B2b_03_Sheeps_Skin_Wolfs_Deeds.md)。
-- 〔R2A-013〕[AUTALIC，ACL 2025 Main，CCF-A](https://aclanthology.org/2025.acl-long.1022/)；[R3-B 定稿精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R3_targeted_reading/R3B_01_AUTALIC_FINAL.md)；[统计/标注/许可专项审计](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R3_targeted_reading/R3B_01_AUTALIC_Three_Issue_Audit.md)。
+- 〔T017〕[Latent Hatred，EMNLP 2021 Main，CCF-B](https://aclanthology.org/2021.emnlp-main.29/)；[R4 候选分配与证据限制](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R4_writing/R4_02_Paper_Allocation.md)。本项目尚无全文定稿卡，仅作基础研究背景。
+- 〔P001〕[ToxiGen，ACL 2022 Main/Long Papers，CCF-A](https://aclanthology.org/2022.acl-long.234/)；[精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/literature/cards/P001_ToxiGen.md)。
+- 〔P032〕[ImpCon，COLING 2022 Main，CCF-B](https://aclanthology.org/2022.coling-1.579/)；[定稿精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/literature/cards/P032_ImpCon.md)。
+- 〔P030〕[SMARTER，ACL 2026 Main，CCF-A](https://aclanthology.org/2026.acl-long.1584/)；[定稿精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/literature/cards/P030_SMARTER.md)。
+- 〔P029〕[RV-HATE，ACL 2026 Main，CCF-A](https://aclanthology.org/2026.acl-long.2104/)；[定稿精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/literature/cards/P029_RV-HATE.md)。
+- 〔P033〕[CADET，WWW 2026 Main，CCF-A](https://doi.org/10.1145/3774904.3792669)；[定稿精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/literature/cards/P033_CADET.md)。
+- 〔R2A-011〕[When People are Floods，ACL 2025 Main，CCF-A](https://aclanthology.org/2025.acl-long.398/)；[R2-B 定稿精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R2_literature_extension/B2b_reading/R2B_B2b_02_When_People_are_Floods.md)。
+- 〔R2A-012〕[Sheep’s Skin, Wolf’s Deeds，ACL 2025 Main，CCF-A](https://aclanthology.org/2025.acl-long.814/)；[R2-B 定稿精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R2_literature_extension/B2b_reading/R2B_B2b_03_Sheeps_Skin_Wolfs_Deeds.md)。
+- 〔R2A-013〕[AUTALIC，ACL 2025 Main，CCF-A](https://aclanthology.org/2025.acl-long.1022/)；[R3-B 定稿精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R3_targeted_reading/R3B_01_AUTALIC_FINAL.md)；[统计/标注/许可专项审计](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R3_targeted_reading/R3B_01_AUTALIC_Three_Issue_Audit.md)。

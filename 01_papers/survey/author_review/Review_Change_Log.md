@@ -1,6 +1,6 @@
 # R8｜正文修改日志
 
-> 本日志记录 **实际修改 `03_survey/R5_full_draft/Survey_Full_Draft.md`** 及其必要一致性文件的提交；仅提出建议、编辑台账或进行答疑不算正文修改。
+> 本日志记录 **实际修改 `01_papers/survey/R5_full_draft/Survey_Full_Draft.md`** 及其必要一致性文件的提交；仅提出建议、编辑台账或进行答疑不算正文修改。
 
 ## 初始化基线
 
@@ -8,7 +8,7 @@
 - 基线 main commit：`9e91709a11f3f3da9712fcd482f9ec09e22f5d3a`
 - 原 Markdown blob：`ca41af5d10d1ffac0dded435f531fbf78fbb1f55`
 - R7 原 PDF blob：`94fd344988541db3b2688fa68bf72489fa23a476`
-- R8 初始化动作：**仅新增 `03_survey/author_review/` 内四份审稿台账**；不修改正式正文、图表、参考文献或 PDF。
+- R8 初始化动作：**仅新增 `01_papers/survey/author_review/` 内四份审稿台账**；不修改正式正文、图表、参考文献或 PDF。
 - 初始化的内容不代表作者对任何学术替换文本的认可。
 
 ## 已应用的正文修改
@@ -31,7 +31,7 @@
 | 2026-11-10 | R8-007–010、012–015 | F1–F5全新可编辑SVG及五条图注 | `00f8454` | VERIFIED：图页PDF渲染抽检、无文字裁切或明显框底大留白 |
 | 2026-11-10 | R8-019–025 | T1–T7根据另一窗口完整提案重写，正文引导句同步 | `37d4ee3` | VERIFIED：七表出现在PDF；T6-A/B分面板，T7压为一张横向页 |
 | 2026-11-10 | R8-D007 | R8 PDF构建源、列宽/字号、分页、字库及自动测试 | `d2080c7`、`958ed67` | VERIFIED：自动运行通过，43页，无表7表注/参考文献孤页 |
-| 2026-11-10 | R8-D007 | 新增`03_survey/R8_submission/Survey_R8_Review.pdf`及QA文件 | `8d5031a` | VERIFIED：43页、九章、图1–5、表1–7、50条编号[1]–[50]完整 |
+| 2026-11-10 | R8-D007 | 新增`01_papers/survey/R8_submission/Survey_R8_Review.pdf`及QA文件 | `8d5031a` | VERIFIED：43页、九章、图1–5、表1–7、50条编号[1]–[50]完整 |
 
 **原始R7 PDF、原始书目Bib和main均保留；不合并PR #70。** 完成的是R8当前批次的正式修订PDF，不意味着全文作者阅读已经结束。
 
@@ -52,7 +52,7 @@
 
 | 交付项 | 结果 |
 |---|---|
-| 正式PDF | `03_survey/R8_submission/Survey_R8_Full_Rewrite.pdf`，46页，GitHub blob已存在 |
+| 正式PDF | `01_papers/survey/R8_submission/Survey_R8_Full_Rewrite.pdf`，46页，GitHub blob已存在 |
 | 源正文 | 第8章、第9章及附录A/B已经完成应用；8处旧附录A证据链接和表2旧A3改为固定源码直链 |
 | 工程修复 | `build.cjs`修正旧附录两张审计表被移除后的HTML表计数下限；工作流修正图表抽查PDF源路径 |
 | 自动验收 | Actions #42831104329：SUCCESS；50条参考文献[1]–[50]连续且各出现一次 |

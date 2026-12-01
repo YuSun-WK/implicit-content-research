@@ -2,7 +2,7 @@
 
 > 2026-11-09。独立于 Work 正在编写的 R5-A 第3–5章；不修改任何正文或已定稿R2/R3。P=**原论文/出版方直接陈述**（不是本项目复现）；F=**可以直接核对的出版事实**；S=**公开代码/数据静态审计**（注明是本轮还是上游）；H=**推论或研究者解释**；O=**证据仍缺/未解决**。F/P/S/H/O不能互相替代。审计优先顺序 R4-08 P0→P1。
 >
-> 来源基线：[R4-07](../R4_writing/R4_07_Section_Claim_Evidence_Matrix.md)、[R4-08](../R4_writing/R4_08_Overall_Quality_Gate_20261109.md)、[R2-D](../R2_registry/Metadata_and_Evidence_Conflicts.md)、[AUTALIC R3专项](../R3_targeted_reading/R3B_01_AUTALIC_Three_Issue_Audit.md)、[MCIB R3专项](../R3_targeted_reading/R3B_02_MCIB_CIB_Attribution_Audit.md)、[VLSU P038原卡](../../01_literature/cards/P038_VLSU.md)、[ThinkingGuard P039原卡](../../01_literature/cards/P039_ThinkingGuard.md)。
+> 来源基线：[R4-07](../R4_writing/R4_07_Section_Claim_Evidence_Matrix.md)、[R4-08](../R4_writing/R4_08_Overall_Quality_Gate_20261109.md)、[R2-D](../R2_registry/Metadata_and_Evidence_Conflicts.md)、[AUTALIC R3专项](../R3_targeted_reading/R3B_01_AUTALIC_Three_Issue_Audit.md)、[MCIB R3专项](../R3_targeted_reading/R3B_02_MCIB_CIB_Attribution_Audit.md)、[VLSU P038原卡](../../literature/cards/P038_VLSU.md)、[ThinkingGuard P039原卡](../../literature/cards/P039_ThinkingGuard.md)。
 >
 > **方法限制**：本轮核对官方网页和正式PDF关键页、作者GitHub公开源码；公开 VLSU 8159、S-S-U 35 等逐行结果**沿用2026-11-02的P038既有数据实读**，本轮未重新下载整个CSV再运行脚本；AUTALIC压缩CSV未解密，MCIB未训练/运行。不可把此稿写成全量独立复现实验报告。
 
@@ -85,7 +85,7 @@
 | 实际Track | 作者实验室称“Oral”，表示报告形式；官方技术日程当前可检索页面未提供可核对的本篇Track字段 | **Oral不等于Research/Main/Technical Track已证实**。目前不能把作者录用、口头报告和正式Technical Track当作同一件事 |
 | 时间 | ACM MM 2026会议日程为**2026-11-10至14日**；本审计日期**2026-11-09**，会议尚未开始 | 本次最严格写“作者报告已获ACM MM 2026接收，已给出DOI；正式ACM目录和具体Track待独立核对” |
 | 作者BibTeX质量 | 作者README BibTeX含Markdown链接塞入url字段，如 url={[https://github.com/...](https://github.com/...)}，**不是可直接可信编译的正式出版社BibTeX** | 作者条目是**待校对引用草案**，不可作为“已核ACM官方BibTeX” |
-| 方法先例 | [P039精读卡](../../01_literature/cards/P039_ThinkingGuard.md)作者报告5600条，SA-MCTS/Trajectory+Step DPO、基于Qwen3-VL-8B；当前公开仓库主要README+inference.py，完整搜索/奖励/训练代码未见 | **已存在强竞争方法先例**；其奖励有效性、反事实单因素编辑、等预算Step DPO独立增益仍是O；不得宣称已经严格因果归因 |
+| 方法先例 | [P039精读卡](../../literature/cards/P039_ThinkingGuard.md)作者报告5600条，SA-MCTS/Trajectory+Step DPO、基于Qwen3-VL-8B；当前公开仓库主要README+inference.py，完整搜索/奖励/训练代码未见 | **已存在强竞争方法先例**；其奖励有效性、反事实单因素编辑、等预算Step DPO独立增益仍是O；不得宣称已经严格因果归因 |
 
 **正式综述推荐表达：**“Zhang等提出ThinkingGuard，作者称已被ACM Multimedia 2026（该会议CCF-A）接收，并以合成图文触发样本、逐步风险归因和偏好对齐研究联合风险检测；截至2026年11月9日，本文尚未独立核实ACM正式出版条目和具体Track。因此在正式发表状态和机制因果归因上保留限定。”
 

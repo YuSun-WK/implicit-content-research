@@ -86,4 +86,4 @@
 ## 8. 可追溯来源
 - ACL主文与附录：https://aclanthology.org/2026.acl-long.319.pdf （重点Fig4、Tables3–5、AppendixB/D）
 - 官方GitHub `README.md`, `PACKAGING_NOTES.md`, `dose/dose.py`, `dose/data_utils.py`, `scripts/train_qwen_dose.py`, `scripts/evaluate_dose_mcq.py`, `data/DocMSU++_statistics.json`, `data/data_efficiency/sample_1pct/train.jsonl`。
-- R1工作定义：`03_survey/R1_taxonomy/R1_Working_Framework_DRAFT.md`。
+- R1工作定义：`01_papers/survey/R1_taxonomy/R1_Working_Framework_DRAFT.md`。

@@ -68,7 +68,7 @@
 
 **A1-08｜P1｜表1/表2需标清标签“标注对象”与“标注来源/审核程度”，不可默认都是人审金标**  
 - **原文**：表2的“T1 G=人审现象标签”“T2 G=人审/构造的可接受意义”；§2.3 [L102–106](https://github.com/YuSun-WK/implicit-content-research/blob/c04d6a23e864923acd64c192c8b05dc597c2bb90/03_survey/R5_full_draft/Survey_Full_Draft.md#L102-L106)同一语用范畴的候选设置。
-- **证据**：EmoBi四资源由2023联合标注工作在不同原始标签基础上补标；DRInQ为模型生成场景、62位被招募者、5人/条且至少4人一致的筛选；VAGUE为生成预设行动并人工评估合理性，不是现实发话者自标的真实意图（[VAGUE卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R2_literature_extension/B1_reading/R2B_B1_02_VAGUE.md)）。
+- **证据**：EmoBi四资源由2023联合标注工作在不同原始标签基础上补标；DRInQ为模型生成场景、62位被招募者、5人/条且至少4人一致的筛选；VAGUE为生成预设行动并人工评估合理性，不是现实发话者自标的真实意图（[VAGUE卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R2_literature_extension/B1_reading/R2B_B1_02_VAGUE.md)）。
 - **修订动作**：给G分`原始人工/追加标注/生成+筛选/代理与伪标签/多数票+异议`类别，避免表2“人审”给出所有正例均多人数投票的印象；表1仍保持工作性而非因果本体。
 
 ## 3. 第3章：文本修辞与语用方法、机制及实验支持
@@ -86,7 +86,7 @@
 
 **A1-09｜P1｜(RSA)²漏掉同一实验的字面情境代价（本轮新增实质性发现）**  
 - **原文**：§3.2 [L144–144](https://github.com/YuSun-WK/implicit-content-research/blob/c04d6a23e864923acd64c192c8b05dc597c2bb90/03_survey/R5_full_draft/Survey_Full_Draft.md#L144-L144)“策略条件有助于特定候选意义选择”，仅强调Table2最佳L0和Table3先验。
-- **直接证据**：[(RSA)² 正式论文](https://aclanthology.org/2025.acl-long.1019.pdf) §5.3 Table2、Figure4、§5.4 Table3；[P020定稿卡§5–7](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_literature/cards/P020_RSA2.md)。Table2 hard策略L0=0.85而传统L0=0.73（50情境平均正确意义概率）；Fig4分组时字面情境传统L0≈0.95 vs策略L0≈0.77。平均提升不等于所有子群都提升。PDF该页截图本轮缓存未成功，数值据PDF文本和卡片交叉核，标P且非独立复现。
+- **直接证据**：[(RSA)² 正式论文](https://aclanthology.org/2025.acl-long.1019.pdf) §5.3 Table2、Figure4、§5.4 Table3；[P020定稿卡§5–7](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/literature/cards/P020_RSA2.md)。Table2 hard策略L0=0.85而传统L0=0.73（50情境平均正确意义概率）；Fig4分组时字面情境传统L0≈0.95 vs策略L0≈0.77。平均提升不等于所有子群都提升。PDF该页截图本轮缓存未成功，数值据PDF文本和卡片交叉核，标P且非独立复现。
 - **修订动作**：在Table2之后加入一句“增益有方向性，字面情境可能过度解释为反讽”，用0.95/0.77并注明分组和指标；解释策略后验在literal场景不可靠（P020审计0.55），避免用`理解隐含意义改进`覆盖负例代价。**验收**：正侧/负侧与机制归因两句同段呈现。
 
 **A1-10｜P1｜DRInQ 400难例的选择协议应置于结论之前**  
@@ -96,17 +96,17 @@
 
 **A1-11｜P1｜EmoBi的正向结果、主导消融和预算混杂未平衡叙述**  
 - **原文**：§3.1 [L136–136](https://github.com/YuSun-WK/implicit-content-research/blob/c04d6a23e864923acd64c192c8b05dc597c2bb90/03_survey/R5_full_draft/Survey_Full_Draft.md#L136-L136)“Table1 F1与Table2核验阶段消融”；§3.3 [L152–154](https://github.com/YuSun-WK/implicit-content-research/blob/c04d6a23e864923acd64c192c8b05dc597c2bb90/03_survey/R5_full_draft/Survey_Full_Draft.md#L152-L154)主要谈重判和部署。
-- **直接证据**：[EmoBi ACL 2025](https://aclanthology.org/2025.acl-long.23.pdf) §3、Table1/2（p.495已实际查看）；[P035定稿卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_literature/cards/P035_EmoBi.md)。Table2情绪移除通常下降大于核验移除（如HYPO metaphor 84.5→79.4，-5.1；verification 84.5→83.1，-1.4；HYPO-L metaphor 80.3→74.6，-5.7），但模块移除**不是**等prompt/tokens控制，不能把差值归为单一独立因果机制。数据双标签来自2023 *A Match Made in Heaven*（ACL 2023 **Findings**，不能当Main）补标。
+- **直接证据**：[EmoBi ACL 2025](https://aclanthology.org/2025.acl-long.23.pdf) §3、Table1/2（p.495已实际查看）；[P035定稿卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/literature/cards/P035_EmoBi.md)。Table2情绪移除通常下降大于核验移除（如HYPO metaphor 84.5→79.4，-5.1；verification 84.5→83.1，-1.4；HYPO-L metaphor 80.3→74.6，-5.7），但模块移除**不是**等prompt/tokens控制，不能把差值归为单一独立因果机制。数据双标签来自2023 *A Match Made in Heaven*（ACL 2023 **Findings**，不能当Main）补标。
 - **修订动作**：补“解决什么：联合形式检测”“采用什么：多次LLM prompt与源/目标情绪解释”“直接提升：情绪/互动/核验条件下的各自F1消融”“未隔离：调用预算/标签先验/真实意义GT”。在表注指明2023 Findings标签血缘，禁止称2025重新标出四个大数据集。
 
 **A1-12｜P1｜DRInQ与VAGUE同属于T3，但可观察GT、负例及视觉信息预算需要明确对照**  
 - **原文**：§2.3 [L104–106](https://github.com/YuSun-WK/implicit-content-research/blob/c04d6a23e864923acd64c192c8b05dc597c2bb90/03_survey/R5_full_draft/Survey_Full_Draft.md#L104-L106)一段连提、§3.2 [L146–146](https://github.com/YuSun-WK/implicit-content-research/blob/c04d6a23e864923acd64c192c8b05dc597c2bb90/03_survey/R5_full_draft/Survey_Full_Draft.md#L146-L146)仅介绍DRInQ，VAGUE几乎未进入第3章的方法比较。
-- **证据**：[B1-DRInQ](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R2_literature_extension/B1_reading/R2B_B1_01_DRInQ.md)与[B1-VAGUE](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R2_literature_extension/B1_reading/R2B_B1_02_VAGUE.md)定稿：前者`固定问句Q→文本C变换→5候选人类共识`，后者`图像+间接话语→4候选行动（三类精心构造干扰项）`，比较LM/SM(caption)/VLM原图。本稿的五轴恰适合展示二者差异。
+- **证据**：[B1-DRInQ](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R2_literature_extension/B1_reading/R2B_B1_01_DRInQ.md)与[B1-VAGUE](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R2_literature_extension/B1_reading/R2B_B1_02_VAGUE.md)定稿：前者`固定问句Q→文本C变换→5候选人类共识`，后者`图像+间接话语→4候选行动（三类精心构造干扰项）`，比较LM/SM(caption)/VLM原图。本稿的五轴恰适合展示二者差异。
 - **修订动作**：增1个紧凑对照段或表：`固定/变化因素—候选制作—GT来源—评估分母—潜在捷径`。不要求另开多模态长篇；用于连接§3语用与第6章模态必要性。
 
 **A1-13｜P1｜第3章S级实现判断和评价指标需公开可追溯版本（细化A0-02）**  
 - **原文**：§3.1 [L136–140](https://github.com/YuSun-WK/implicit-content-research/blob/c04d6a23e864923acd64c192c8b05dc597c2bb90/03_survey/R5_full_draft/Survey_Full_Draft.md#L136-L140)“静态审计发现当前公开调用顺序”；§3.3 [L152–154](https://github.com/YuSun-WK/implicit-content-research/blob/c04d6a23e864923acd64c192c8b05dc597c2bb90/03_survey/R5_full_draft/Survey_Full_Draft.md#L152-L154)“源码还保留固定先后顺序及运行依赖问题”；§3.4 [L158–160](https://github.com/YuSun-WK/implicit-content-research/blob/c04d6a23e864923acd64c192c8b05dc597c2bb90/03_survey/R5_full_draft/Survey_Full_Draft.md#L158-L160)“SemanticQA公开程序……一次提示”。
-- **证据**：[P035卡§4、§8](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_literature/cards/P035_EmoBi.md)记载所审主路径`analyze_emo → target_source_domains → metaphor_learning → hyperbole_learning → hyperbole_metaphor`及运行风险；[P022 SemanticQA卡§5](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_literature/cards/P022_SemanticQA.md)记载`main.py`一次调用与`eval.py`在特定路径的METEOR/BERTScore差异。原论文书目不能代替**版本化源码证明**。
+- **证据**：[P035卡§4、§8](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/literature/cards/P035_EmoBi.md)记载所审主路径`analyze_emo → target_source_domains → metaphor_learning → hyperbole_learning → hyperbole_metaphor`及运行风险；[P022 SemanticQA卡§5](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/literature/cards/P022_SemanticQA.md)记载`main.py`一次调用与`eval.py`在特定路径的METEOR/BERTScore差异。原论文书目不能代替**版本化源码证明**。
 - **修订动作**：如保留具体公开实现断言，附永久commit、文件/行、输入输出字段、所审路径是否实际运行的范围，统一写S/O。若无固定公开版本，降为“所查实现线索、待运行确认”并不把官方作者实际Table结果标为违规。
 
 **A1-14｜P2｜第2章编辑性标题与段落接续清理**  
@@ -132,12 +132,12 @@
 ### A1审稿证据入口
 
 - [R5-C全文固定快照](https://github.com/YuSun-WK/implicit-content-research/blob/c04d6a23e864923acd64c192c8b05dc597c2bb90/03_survey/R5_full_draft/Survey_Full_Draft.md)
-- [R5-E相邻综述](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R5_evidence/Related_Surveys_Comparison.md)
-- [R4-07章节主张证据表](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R4_writing/R4_07_Section_Claim_Evidence_Matrix.md)
-- [P020 (RSA)²定稿卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_literature/cards/P020_RSA2.md)
-- [B1 DRInQ定稿卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R2_literature_extension/B1_reading/R2B_B1_01_DRInQ.md)
-- [B1 VAGUE定稿卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R2_literature_extension/B1_reading/R2B_B1_02_VAGUE.md)
-- [P035 EmoBi定稿卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_literature/cards/P035_EmoBi.md)
-- [P022 SemanticQA定稿卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_literature/cards/P022_SemanticQA.md)
+- [R5-E相邻综述](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R5_evidence/Related_Surveys_Comparison.md)
+- [R4-07章节主张证据表](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R4_writing/R4_07_Section_Claim_Evidence_Matrix.md)
+- [P020 (RSA)²定稿卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/literature/cards/P020_RSA2.md)
+- [B1 DRInQ定稿卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R2_literature_extension/B1_reading/R2B_B1_01_DRInQ.md)
+- [B1 VAGUE定稿卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R2_literature_extension/B1_reading/R2B_B1_02_VAGUE.md)
+- [P035 EmoBi定稿卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/literature/cards/P035_EmoBi.md)
+- [P022 SemanticQA定稿卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/literature/cards/P022_SemanticQA.md)
 
 **R6-A1终结语**：第1–3章已有足够可靠的研究主线，**不需要重写，但以第1章贡献对照为P0，其他以定向补证与降低推断为主**。只完成这三章的学术审稿；Ch4–6、Ch7–9和A4全局verdict仍OPEN。

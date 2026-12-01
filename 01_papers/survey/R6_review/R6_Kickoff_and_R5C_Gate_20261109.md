@@ -3,7 +3,7 @@
 ## 当前状态（已在GitHub核验）
 - 主仓库 `YuSun-WK/implicit-content-research` 的 PR **#54、#55、#56均已合并main**。
 - **PR #57 为 Draft/Open，未合并**，分支 `survey/r5c-full-draft-figures-bib-20261109`，HEAD审核时为 `c04d6a23e864923acd64c192c8b05dc597c2bb90`，base 最新main。链接 https://github.com/YuSun-WK/implicit-content-research/pull/57。
-- R5-C分支 `03_survey/R5_full_draft/` 有21份新文件：`Survey_Full_Draft.md`、摘要、5份SVG、7份Markdown表、46条文献的BibTeX、键映射、冲突台账、整合审计、开放问题、R6移交等。
+- R5-C分支 `01_papers/survey/R5_full_draft/` 有21份新文件：`Survey_Full_Draft.md`、摘要、5份SVG、7份Markdown表、46条文献的BibTeX、键映射、冲突台账、整合审计、开放问题、R6移交等。
 - `Survey_Full_Draft.md`约61,964字符，前面正文至参考文献约44,993字符，**9章46节**；字数为源字符数并非正式排版字数。
 - SVG F1–F5具备源文件和基本SVG元素，但**PR作者明确未执行真实图形渲染/中文字体、裁切与黑白打印检查**。XML可解析不等于视觉通过。
 - 文末参考文献少数自动排版条目出现多余Markdown强调（如ThinkingGuard及Searle行的`**.`），需修正，不等同于出版社书目元数据已经无误。
@@ -14,7 +14,7 @@
 ### R6-A｜Chat负责独立学术审稿（主线）
 **目标**：从CCF-A Reviewer/学术综述编辑角度审查真实综述质量，不再从零写稿，不做新一轮91篇大规模精读。
 
-**输入**：读取PR #57分支`03_survey/R5_full_draft/`全部正文和表，以及main中的R4证据矩阵、R5-E引文门槛、R2-C/R3综合、所有已定稿相关精读卡。
+**输入**：读取PR #57分支`01_papers/survey/R5_full_draft/`全部正文和表，以及main中的R4证据矩阵、R5-E引文门槛、R2-C/R3综合、所有已定稿相关精读卡。
 
 **审稿顺序和交付**：
 1. R6-A0：文章定位、目标读者、与相关综述的实质区别、论证地图；检查“广义隐晦”界定和T1–T6不混层，判断整体投稿价值；
@@ -25,7 +25,7 @@
 
 **必要检查**：46条被引文献只评估本稿中真正承载的主张；重点优先核AUTALIC，VLSU，MultiMM，MGMCF，MCIB，CrossGuard，ThinkingGuard，Meerkat-VL。不要将公开代码静态风险说成作者正式实验已违规。核未全文读的候选是否被用于具体机制/数字。第6.6多图证据较薄弱可做少量定向官方全文核验，仍不可扩成新大规模精读。
 
-**输出**：新建独立工作分支，提交`03_survey/R6_review/R6A_Overall_Verdict.md`, `R6A_Chapter_Issue_Log.md`, `R6A_Claim_Evidence_Corrections.md`，PR交用户审核，**不直接改R5-C分支**，不merge。
+**输出**：新建独立工作分支，提交`01_papers/survey/R6_review/R6A_Overall_Verdict.md`, `R6A_Chapter_Issue_Log.md`, `R6A_Claim_Evidence_Corrections.md`，PR交用户审核，**不直接改R5-C分支**，不merge。
 
 ### R6-V｜Work负责视觉/引用工程验收（与R6-A并行）
 **目标**：只修交付载体的图形、书目编排、链接与印刷可读性，不改正文科学主张。
@@ -39,7 +39,7 @@
 4. 检查Markdown内链、图表交叉编号、公式渲染、DOCX/HTML/PDF预览与标题层级。若制作PDF，需要保证内容与Markdown最新版同步且字体可嵌入、不以“文档已导出”替代实际目视。
 5. 将技术修订提交**独立R6-V分支/PR**，不得在R6-A还在审稿时覆盖R5-C源文件；如果设计或内容修改可能改变学术含义，写问题而非擅自改。
 
-**输出**：`03_survey/R6_visual/R6V_Figure_Rendering_QA.md`, `R6V_Bibliography_and_Link_QA.md`, F1–F5 PNG/SVG验收样例、对需要修改的资源提交独立分支PR（可复制而不是覆盖原件）。不自动合并。
+**输出**：`01_papers/survey/R6_visual/R6V_Figure_Rendering_QA.md`, `R6V_Bibliography_and_Link_QA.md`, F1–F5 PNG/SVG验收样例、对需要修改的资源提交独立分支PR（可复制而不是覆盖原件）。不自动合并。
 
 ## 收口顺序
 1. **并行开始R6-A与R6-V**，两者不互改文件；

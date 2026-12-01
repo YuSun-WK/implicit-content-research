@@ -5,7 +5,7 @@
 **GitHub提交分支**：`survey/r8-full-rewrite-ch8-ch9-appendices-20261110`  
 **已合并 PR**：[PR #71](https://github.com/YuSun-WK/implicit-content-research/pull/71)
 
-**正式PDF**：`03_survey/R8_submission/Survey_R8_Full_Rewrite.pdf`  
+**正式PDF**：`01_papers/survey/R8_submission/Survey_R8_Full_Rewrite.pdf`  
 **页数**：46（包含1页横向表7）  
 **SHA-256**：`c76b40a3882d2e445c44e45bd0740f90950f375a6779b4f5b8453c40adb19958`
 

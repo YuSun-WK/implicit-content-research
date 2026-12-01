@@ -33,22 +33,22 @@
 
 **A2-01｜P1｜Silent Signals的大主集/小人工集、precision与覆盖率仍需拆清楚。**  
 - 原句：§4.2 [L184–186](https://github.com/YuSun-WK/implicit-content-research/blob/c04d6a23e864923acd64c192c8b05dc597c2bb90/03_survey/R5_full_draft/Survey_Full_Draft.md#L184-L186)“大规模模型筛选的正例主集”“不能把其中一次Precision直接当整个自动标注流程正确率”，总体措辞正确。
-- 证据：[B2a-R2B_B2a_01_Silent_Signals](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R2_literature_extension/B2a_reading/R2B_B2a_01_Silent_Signals.md) §3/5：论文GPT-4筛出**16,550**是模型一致判阳，不是全逐例人审；抽取400正例人审得precision **85.3%**，扩展可接受编码义口径为**89.4%**；论文小人工消歧集和主集生成流程的采样前提不同。当前发布README 16,258静态记录差292（尚未下载全量核行）。
+- 证据：[B2a-R2B_B2a_01_Silent_Signals](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R2_literature_extension/B2a_reading/R2B_B2a_01_Silent_Signals.md) §3/5：论文GPT-4筛出**16,550**是模型一致判阳，不是全逐例人审；抽取400正例人审得precision **85.3%**，扩展可接受编码义口径为**89.4%**；论文小人工消歧集和主集生成流程的采样前提不同。当前发布README 16,258静态记录差292（尚未下载全量核行）。
 - 修订：表3新增 `大集标签来源/人工质检子集/覆盖率(未确认)` 与版本列；如使用85.3%/89.4%须标“抽样正例人工审查Precision而非整个候选挖掘召回率”；不计算大集未审预测精度或将版本差解释为有意删错。
 
 **A2-02｜P1｜FETCH!词项回收F0.5的统计对象差异和选型预算缺位。**  
 - 原句：§4.3 [L190–194](https://github.com/YuSun-WK/implicit-content-research/blob/c04d6a23e864923acd64c192c8b05dc597c2bb90/03_survey/R5_full_draft/Survey_Full_Draft.md#L190-L194)“指标包括词项Precision、发现比例、F0.5”，已正确承认20/80是词典留出。
-- 证据：[B2a-R2B_B2a_02_FETCH](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R2_literature_extension/B2a_reading/R2B_B2a_02_FETCH.md) §3–5：正例是词典词条正则命中，实际普通义无法由regex识别；precision按输出候选项计数、discovered recall偏词根type去重，**并非完全相同的计数单位**；多个数据集上的最佳模型/过滤器/阈值可能不同，不是无调参跨语料部署。
+- 证据：[B2a-R2B_B2a_02_FETCH](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R2_literature_extension/B2a_reading/R2B_B2a_02_FETCH.md) §3–5：正例是词典词条正则命中，实际普通义无法由regex识别；precision按输出候选项计数、discovered recall偏词根type去重，**并非完全相同的计数单位**；多个数据集上的最佳模型/过滤器/阈值可能不同，不是无调参跨语料部署。
 - 修订：在表3标注 `GT=词典匹配的type回收而非instance人工验证`、`P/DPR分母与类别`、`最优配置按场景挑选`，主文只须补2句，不添加未经证实的召回结论。
 
 **A2-03｜P1｜FA-Net应强调目标域训练时可见以及伪正例质量未测。**  
 - 原句：§4.4 [L198–202](https://github.com/YuSun-WK/implicit-content-research/blob/c04d6a23e864923acd64c192c8b05dc597c2bb90/03_survey/R5_full_draft/Survey_Full_Draft.md#L198-L202)“相似度选择跨域伪正对”“目标域无标签文本参与适应”均准确。
-- 证据：[B2a-R2B_B2a_03_Hidden_Chasm_FA_Net](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R2_literature_extension/B2a_reading/R2B_B2a_03_Hidden_Chasm_FA_Net.md) §2–5：Drug/Weapon/Sexuality 固定**33/9/12**候选目标类，源域有label，目标域未标数据直接参与HC/EM优化；按发布设定**可能含transductive**成分，目标测试词位置已知；未独立人工核每对相似伪正例语义一致。
+- 证据：[B2a-R2B_B2a_03_Hidden_Chasm_FA_Net](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R2_literature_extension/B2a_reading/R2B_B2a_03_Hidden_Chasm_FA_Net.md) §2–5：Drug/Weapon/Sexuality 固定**33/9/12**候选目标类，源域有label，目标域未标数据直接参与HC/EM优化；按发布设定**可能含transductive**成分，目标测试词位置已知；未独立人工核每对相似伪正例语义一致。
 - 修订：在对比表明记固定类别数/遮蔽目标位置/目标域无标签训练访问，新增“同等目标域无标签预算/无目标文本的inductive对照未证”，伪正例错配只列H/O，不写已发现比例。
 
 **A2-04｜P1｜SeTox应把“新词检测”和“毒性判定”的指标分母真正拆开。**  
 - 原句：§4.5 [L206–210](https://github.com/YuSun-WK/implicit-content-research/blob/c04d6a23e864923acd64c192c8b05dc597c2bb90/03_survey/R5_full_draft/Survey_Full_Draft.md#L206-L210)“检索证据”“model-unknown非训练前未见词”准确，但仅报无搜索对照存在而缺指标定义。
-- 证据：[SeTox官方PDF §5.2](https://aclanthology.org/2026.acl-long.1602.pdf)与[B2b-R2B_B2b_01_SeTox](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R2_literature_extension/B2b_reading/R2B_B2b_01_SeTox.md)：新词测试**624**（490 unsafe/134 safe），model-known 319/unknown 305；DR/KDR/UDR是**unsafe子集的检测率**，与含safe样本的Acc及双类F1不同；选择unknown依据同一指定基础模型解释能力+人工评议，而非严格未来词。
+- 证据：[SeTox官方PDF §5.2](https://aclanthology.org/2026.acl-long.1602.pdf)与[B2b-R2B_B2b_01_SeTox](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R2_literature_extension/B2b_reading/R2B_B2b_01_SeTox.md)：新词测试**624**（490 unsafe/134 safe），model-known 319/unknown 305；DR/KDR/UDR是**unsafe子集的检测率**，与含safe样本的Acc及双类F1不同；选择unknown依据同一指定基础模型解释能力+人工评议，而非严格未来词。
 - 修订：用一个脚注或小表列 `unsafe新词DR/KDR/UDR`、`全样本Acc/F1`、`在线搜索快照/训练词项交叉未核`；不要把搜索消融当作词义忠实或开放世界新颖性的证明。
 
 ## 2. 第5章｜隐式仇恨、解释监督与规范真值
@@ -64,27 +64,27 @@
 
 **A2-05｜P1｜ToxiGen的“对抗性”应与标签忠实度形成正负双侧综合。**  
 - 位置：§5.1 [L224–228](https://github.com/YuSun-WK/implicit-content-research/blob/c04d6a23e864923acd64c192c8b05dc597c2bb90/03_survey/R5_full_draft/Survey_Full_Draft.md#L224-L228)；原稿已有对生成提示代理的限定，但没有用**主实验提供的反例**支撑“压力增大可能损害标签一致性”。
-- 证据：[P001_ToxiGen](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_literature/cards/P001_ToxiGen.md) §4/6，274,186生成例，13类目标群体；约98.2%缺显性词表只是词面代理；HumanVal 792、人审κ0.46；作者的ALICE配对审查里**更易误导检测器**，但有害提示生成内容与人工有害判断的吻合度下降（论文卡记40.3% vs常规top-k 67.7%，限定为相应小型配对验证）。
+- 证据：[P001_ToxiGen](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/literature/cards/P001_ToxiGen.md) §4/6，274,186生成例，13类目标群体；约98.2%缺显性词表只是词面代理；HumanVal 792、人审κ0.46；作者的ALICE配对审查里**更易误导检测器**，但有害提示生成内容与人工有害判断的吻合度下降（论文卡记40.3% vs常规top-k 67.7%，限定为相应小型配对验证）。
 - 修订：增加明确的`难度/流畅度/有害标签忠实度`张力，说明不能把对既定分类器造成误判的成功率视为已构建可信隐晦仇恨样本；不把这些小子集百分比外推到全部274k。
 
 **A2-06｜P1｜SMARTER的DPO偏好“正确标签”与“好解释”没有独立消融。**  
 - 位置：§5.2 [L234–238](https://github.com/YuSun-WK/implicit-content-research/blob/c04d6a23e864923acd64c192c8b05dc597c2bb90/03_survey/R5_full_draft/Survey_Full_Draft.md#L234-L238)“生成正误回答与解释；用DPO偏好标签—解释组合”。
-- 证据：[P030_SMARTER](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_literature/cards/P030_SMARTER.md)（[ACL2026 Main正式论文](https://aclanthology.org/2026.acl-long.1584/)）：在每个已知gold训练标签条件下，按类别生成chosen和rejected（正确/错误**标签token可直接不同**），并不是人类逐对验证解释质量；先做HateCOT解释SFT，低资源只限**目标任务新增标注**；Implicit Hate内部6分类与HateXplain/Latent Hate三分类不同。作者NLI一致性分数不等于faithfulness。
+- 证据：[P030_SMARTER](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/literature/cards/P030_SMARTER.md)（[ACL2026 Main正式论文](https://aclanthology.org/2026.acl-long.1584/)）：在每个已知gold训练标签条件下，按类别生成chosen和rejected（正确/错误**标签token可直接不同**），并不是人类逐对验证解释质量；先做HateCOT解释SFT，低资源只限**目标任务新增标注**；Implicit Hate内部6分类与HateXplain/Latent Hate三分类不同。作者NLI一致性分数不等于faithfulness。
 - 修订：正面写DPO相对SFT在具体K设置下的分类增益，同时增`标签本身即可分chosen/rejected、label-only DPO对照缺失`；三任务label space和辅助监督预算在表4附近明确，不改写为“低成本就学会真实隐含语义”。
 
 **A2-07｜P1｜RV-HATE的PPO独立贡献须与四模型整体增益拆开、公开脚本风险须给固定证据。**  
 - 位置：§5.2 [L236–238](https://github.com/YuSun-WK/implicit-content-research/blob/c04d6a23e864923acd64c192c8b05dc597c2bb90/03_survey/R5_full_draft/Survey_Full_Draft.md#L236-L238)、§5.5 [L258–262](https://github.com/YuSun-WK/implicit-content-research/blob/c04d6a23e864923acd64c192c8b05dc597c2bb90/03_survey/R5_full_draft/Survey_Full_Draft.md#L258-L262)。
-- 证据：[P029_RV-HATE](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_literature/cards/P029_RV-HATE.md) ([ACL2026 Main CCF-A正式论文](https://aclanthology.org/2026.acl-long.2104/))：Table2四模型**等权83.78** vs PPO权重**84.47**平均macro-F1，**差0.69个百分点**；模型分类器冻结、PPO是在4权重的simplex中优化，并非对每条文本动态选择模块。所查公开`ppo_eval.py`用`test_data`建PPO环境并在同一`test_data`评价（S，代码版本与发表实际路线O）。
+- 证据：[P029_RV-HATE](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/literature/cards/P029_RV-HATE.md) ([ACL2026 Main CCF-A正式论文](https://aclanthology.org/2026.acl-long.2104/))：Table2四模型**等权83.78** vs PPO权重**84.47**平均macro-F1，**差0.69个百分点**；模型分类器冻结、PPO是在4权重的simplex中优化，并非对每条文本动态选择模块。所查公开`ppo_eval.py`用`test_data`建PPO环境并在同一`test_data`评价（S，代码版本与发表实际路线O）。
 - 修订：写清0.69pp对等权而不是把整体RV-HATE相对弱基线的提升全部归PPO；给S级source permanent commit/行、输入split，以及“不能据现态推断正式论文结果无效”；若无法给可引用版本，转为待复核疑点。
 
 **A2-08｜P1｜CADET的跨风格结果不能掩盖政策、类别先验及目标测试作验证的条件。**  
 - 位置：§5.5 [L260–262](https://github.com/YuSun-WK/implicit-content-research/blob/c04d6a23e864923acd64c192c8b05dc597c2bb90/03_survey/R5_full_draft/Survey_Full_Draft.md#L260-L262)。
-- 证据：[P033_CADET](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_literature/cards/P033_CADET.md)（WWW2026 Main，CCF-A）：部分风格切分不仅改变显/隐风格，也大幅改变正类比例；上游静态代码审计有目标`test`作为`valid`、部分风格标签由自动毒性阈值代理、反事实程序与论文不同等信号。**这些都是所审发布代码层证据，不是对作者正式实验作弊的判决。**
+- 证据：[P033_CADET](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/literature/cards/P033_CADET.md)（WWW2026 Main，CCF-A）：部分风格切分不仅改变显/隐风格，也大幅改变正类比例；上游静态代码审计有目标`test`作为`valid`、部分风格标签由自动毒性阈值代理、反事实程序与论文不同等信号。**这些都是所审发布代码层证据，不是对作者正式实验作弊的判决。**
 - 修订：除正交无法代表真实因果因素外，应将`源/目标标签定义、原始正类比例、valid是否独立、目标类是否训练前可见`列入迁移条件；若主文继续写具体代码行为必须给commit/permalink和版本限定。
 
 **A2-09｜P1｜AUTALIC二分类协议及使用约束应进入表4而非只留正文。**  
 - 位置：§5.4 [L250–254](https://github.com/YuSun-WK/implicit-content-research/blob/c04d6a23e864923acd64c192c8b05dc597c2bb90/03_survey/R5_full_draft/Survey_Full_Draft.md#L250-L254)、[tables/T4_Contextual_Harm.md](https://github.com/YuSun-WK/implicit-content-research/blob/c04d6a23e864923acd64c192c8b05dc597c2bb90/03_survey/R5_full_draft/tables/T4_Contextual_Harm.md)。
-- 证据：[R3B-R3B_01_AUTALIC_FINAL](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R3_targeted_reading/R3B_01_AUTALIC_FINAL.md)、[R3B-R3B_01_AUTALIC_Three_Issue_Audit](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R3_targeted_reading/R3B_01_AUTALIC_Three_Issue_Audit.md)：原 `-1`表示不相关/上下文不足，先折叠到0再三人众数；单人标注数 595(-1)+5582(0)+1023(1)=7200；κ=0.25；final positive与negative加和矛盾2条；自动审核系统用途需核许可。作者没有同样本有/无上下文判别实验。
+- 证据：[R3B-R3B_01_AUTALIC_FINAL](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R3_targeted_reading/R3B_01_AUTALIC_FINAL.md)、[R3B-R3B_01_AUTALIC_Three_Issue_Audit](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R3_targeted_reading/R3B_01_AUTALIC_Three_Issue_Audit.md)：原 `-1`表示不相关/上下文不足，先折叠到0再三人众数；单人标注数 595(-1)+5582(0)+1023(1)=7200；κ=0.25；final positive与negative加和矛盾2条；自动审核系统用途需核许可。作者没有同样本有/无上下文判别实验。
 - 修订：表4增加`原始类别→评测类别`和`人工票/多数票`口径，以及`许可范围`脚注；分析“把不可判/不相关折叠入非歧视”对少数类召回/误报与决策弃权的含义，**只说潜在指标偏差方向不定**，不可编造实际翻转数。
 
 ## 3. 第6章｜输入条件、融合与语义必要性
@@ -105,27 +105,27 @@
 
 **A2-10｜P1｜M3UCD与DOSE的GT“模态贡献”需对接可观察的去模态证据。**  
 - 位置：§6.2 [L284–286](https://github.com/YuSun-WK/implicit-content-research/blob/c04d6a23e864923acd64c192c8b05dc597c2bb90/03_survey/R5_full_draft/Survey_Full_Draft.md#L284-L286)、§6.3 [L292–296](https://github.com/YuSun-WK/implicit-content-research/blob/c04d6a23e864923acd64c192c8b05dc597c2bb90/03_survey/R5_full_draft/Survey_Full_Draft.md#L292-L296)。
-- 证据：[B3a-R2B_B3a_01_M3UCD](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R2_literature_extension/B3a_reading/R2B_B3a_01_M3UCD.md)记录M3UCD **Complementary 58.36%** 是人工标注的来源模态分类，非同模型分别去图去文的配对表现；[B3a-R2B_B3a_03_DOSE](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R2_literature_extension/B3a_reading/R2B_B3a_03_DOSE.md)及[DOSE正式PDF](https://aclanthology.org/2026.acl-long.319.pdf) Appendix/Table6：反讽正例中人工“Text-dominant 61.9%、Equal 22.5%、Image-dominant 15.6%”，且部分机制本来单模态占主导。DOSE与M3UCD的标注概念不同，两个百分比**不得作为同一比例相减**。
+- 证据：[B3a-R2B_B3a_01_M3UCD](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R2_literature_extension/B3a_reading/R2B_B3a_01_M3UCD.md)记录M3UCD **Complementary 58.36%** 是人工标注的来源模态分类，非同模型分别去图去文的配对表现；[B3a-R2B_B3a_03_DOSE](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R2_literature_extension/B3a_reading/R2B_B3a_03_DOSE.md)及[DOSE正式PDF](https://aclanthology.org/2026.acl-long.319.pdf) Appendix/Table6：反讽正例中人工“Text-dominant 61.9%、Equal 22.5%、Image-dominant 15.6%”，且部分机制本来单模态占主导。DOSE与M3UCD的标注概念不同，两个百分比**不得作为同一比例相减**。
 - 修订：表5新增`标注的模态贡献类别 vs 同模型(IT/I/T)行为指标`列；至少引一组M3UCD和DOSE类别比例，说明“人工认为Complementary ≠ 模型依赖两个模态”，并指出无反事实重判不得宣布严格组合因果理解。
 
 **A2-11｜P1｜MultiMM/MGMCF的特权辅助字段是第6章最强的公平性比较问题。**  
 - 位置：§6.4 [L298–304](https://github.com/YuSun-WK/implicit-content-research/blob/c04d6a23e864923acd64c192c8b05dc597c2bb90/03_survey/R5_full_draft/Survey_Full_Draft.md#L298-L304)、表5。
-- 证据：[P003_MultiMM](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_literature/cards/P003_MultiMM.md)已静态检查`code_metaphor/data_utils.py` 测试时将人工情绪列写成自然语言senti输入；论文表2、表3同名SEMD结果口径不同。[B3a-R2B_B3a_02_MGMCF](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R2_literature_extension/B3a_reading/R2B_B3a_02_MGMCF.md)显示论文直接定义输入`(I,T,T_s,T_a)`、源码`loaddata.py`的训练/测试都读源目标特征；但该预计算pkl到底是gold、模型预测还是外部元数据**O**，不能直接定性“正式测试泄漏gold”；其Dual-Semantic源码传参还存在`text_meta`代替跨图文负对的异议。原稿措辞已谨慎，缺可复查的同条件对比产品。
+- 证据：[P003_MultiMM](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/literature/cards/P003_MultiMM.md)已静态检查`code_metaphor/data_utils.py` 测试时将人工情绪列写成自然语言senti输入；论文表2、表3同名SEMD结果口径不同。[B3a-R2B_B3a_02_MGMCF](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R2_literature_extension/B3a_reading/R2B_B3a_02_MGMCF.md)显示论文直接定义输入`(I,T,T_s,T_a)`、源码`loaddata.py`的训练/测试都读源目标特征；但该预计算pkl到底是gold、模型预测还是外部元数据**O**，不能直接定性“正式测试泄漏gold”；其Dual-Semantic源码传参还存在`text_meta`代替跨图文负对的异议。原稿措辞已谨慎，缺可复查的同条件对比产品。
 - 修订：表5将一列拆成`X_raw`、`X_test_aux(oracle/model-predicted/external)`、`Y`、`baseline input parity`，明确从论文可证输入与源代码静态观察分别作P/S；不报告未经核的“纯图文下仍有80.16/77.79”。
 
 **A2-12｜P1（确定事实错误）｜表5把DOSE的模态误写成文本/音频/视频。**  
 - 位置：[tables/T5_Multimodal_Meaning.md](https://github.com/YuSun-WK/implicit-content-research/blob/c04d6a23e864923acd64c192c8b05dc597c2bb90/03_survey/R5_full_draft/tables/T5_Multimodal_Meaning.md)：**“DOSE …… 文/音/视；反讽多目标”**，与正文§6.3 [L294–296](https://github.com/YuSun-WK/implicit-content-research/blob/c04d6a23e864923acd64c192c8b05dc597c2bb90/03_survey/R5_full_draft/Survey_Full_Draft.md#L294-L296)“新闻图文”矛盾。
-- 证据：[DOSE ACL2026 Main（CCF-A）正式出版页](https://aclanthology.org/2026.acl-long.319/)和[正式PDF](https://aclanthology.org/2026.acl-long.319.pdf)反复使用**paired image-text article**；[B3a-R2B_B3a_03_DOSE](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R2_literature_extension/B3a_reading/R2B_B3a_03_DOSE.md)确认来自DocMSU-PLUS图文、五个主任务而代码默认含第六个dominant-modality变体。音视频是另一个**MCIB**论文的真实输入。
+- 证据：[DOSE ACL2026 Main（CCF-A）正式出版页](https://aclanthology.org/2026.acl-long.319/)和[正式PDF](https://aclanthology.org/2026.acl-long.319.pdf)反复使用**paired image-text article**；[B3a-R2B_B3a_03_DOSE](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R2_literature_extension/B3a_reading/R2B_B3a_03_DOSE.md)确认来自DocMSU-PLUS图文、五个主任务而代码默认含第六个dominant-modality变体。音视频是另一个**MCIB**论文的真实输入。
 - **明确修订**：表5中DOSE行改为“**图像＋文章文本（新闻图文）；反讽检测/机制/描述MCQ/对象/意图**”，保留代码5 vs 6任务的版本说明。不得仅在脚注掩盖模态事实错写。
 
 **A2-13｜P1｜MCIB的独立CIB效果仍缺受控消融，需增强正向机制解释及其限制。**  
 - 位置：§6.5 [L310–312](https://github.com/YuSun-WK/implicit-content-research/blob/c04d6a23e864923acd64c192c8b05dc597c2bb90/03_survey/R5_full_draft/Survey_Full_Draft.md#L310-L312)。
-- 证据：[R3B-R3B_02_MCIB_FINAL](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R3_targeted_reading/R3B_02_MCIB_FINAL.md)、[R3B-R3B_02_MCIB_CIB_Attribution_Audit](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R3_targeted_reading/R3B_02_MCIB_CIB_Attribution_Audit.md)：主文Table2去细粒度75.64→71.19，Transformer→MLP至74.32，仅是结构替代；无同结构`KL=0`、`conditional prediction=0`、双去除的2×2对照；理论主文条件互信息下界、扩展附录和公开MSE+KL的统计目标不同。当前公开Transformer路径MSE[B,1]对label[B]有[B,B]广播风险，分类器残差引入未直接受瓶颈KL约束的原文本。项目先前小张量测试并非模型训练。
+- 证据：[R3B-R3B_02_MCIB_FINAL](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R3_targeted_reading/R3B_02_MCIB_FINAL.md)、[R3B-R3B_02_MCIB_CIB_Attribution_Audit](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R3_targeted_reading/R3B_02_MCIB_CIB_Attribution_Audit.md)：主文Table2去细粒度75.64→71.19，Transformer→MLP至74.32，仅是结构替代；无同结构`KL=0`、`conditional prediction=0`、双去除的2×2对照；理论主文条件互信息下界、扩展附录和公开MSE+KL的统计目标不同。当前公开Transformer路径MSE[B,1]对label[B]有[B,B]广播风险，分类器残差引入未直接受瓶颈KL约束的原文本。项目先前小张量测试并非模型训练。
 - 修订：按`理论目标 → 实际代理损失 → 所报道的正面结构消融 → 未被识别的CIB独立效应 → 公开版本异议`五步说明；如果保留具体源码计算，附固定commit/行/脚本入口；“去捷径”只作为作者动机与待检验机制，不写成本项目证明其无效或论文伪造。
 
 **A2-14｜P1｜V-FLUTE统计来源/解释校准与图像有用性，应增加一项正负对照。**  
 - 位置：§6.2 [L282–282](https://github.com/YuSun-WK/implicit-content-research/blob/c04d6a23e864923acd64c192c8b05dc597c2bb90/03_survey/R5_full_draft/Survey_Full_Draft.md#L282-L282)及§6.5 [L308–308](https://github.com/YuSun-WK/implicit-content-research/blob/c04d6a23e864923acd64c192c8b05dc597c2bb90/03_survey/R5_full_draft/Survey_Full_Draft.md#L308-L308)。
-- 证据：[P019_V-FLUTE](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_literature/cards/P019_V-FLUTE.md)（NAACL2025 Main，会议CCF-B）正式论文Table1 NYCartoons **651例全为Entailment**，不同来源不同E/C构造；Table4白图训练`VF-Image F1@0=64.77` vs 实图`VF 72.78`，支持图像对统计分类有帮助、也显示文本/来源有可预测线索；`F1@53`阈值从test抽样人评子集校准，不是独立valid决定；Appendix H GPT-4o few-shot表现可能超过正文最佳微调模型。
+- 证据：[P019_V-FLUTE](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/literature/cards/P019_V-FLUTE.md)（NAACL2025 Main，会议CCF-B）正式论文Table1 NYCartoons **651例全为Entailment**，不同来源不同E/C构造；Table4白图训练`VF-Image F1@0=64.77` vs 实图`VF 72.78`，支持图像对统计分类有帮助、也显示文本/来源有可预测线索；`F1@53`阈值从test抽样人评子集校准，不是独立valid决定；Appendix H GPT-4o few-shot表现可能超过正文最佳微调模型。
 - 修订：在现有“白图改变分布”之后补`白图64.77的剩余分类能力`并指出来源/标签构造及阈值选择影响外推；不把白图差值当“真实图片语义必要性已证明”，也不称解释相似度为忠实推理。
 
 **A2-15｜P1｜§6.6对MMSD3.0仅作存在性论据，仍无法代表已出版的多图技术线。**  
@@ -165,13 +165,13 @@
 
 ### 来源与证据索引
 
-- [R5-E 引文与claim gates](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R5_evidence/R5_Citation_and_Claim_Gates.md)
-- [R5-E 高优证据专项](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R5_evidence/High_Priority_Evidence_Audit.md)
-- [B2a 三篇编码语言精读](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R2_literature_extension/B2a_reading/)
-- [B2b SeTox/隐喻与危害精读](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R2_literature_extension/B2b_reading/)
-- [B3a 三篇多模态精读](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R2_literature_extension/B3a_reading/)
-- [MCIB条件瓶颈专项审计](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R3_targeted_reading/R3B_02_MCIB_CIB_Attribution_Audit.md)
-- [AUTALIC三项争议审计](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R3_targeted_reading/R3B_01_AUTALIC_Three_Issue_Audit.md)
+- [R5-E 引文与claim gates](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R5_evidence/R5_Citation_and_Claim_Gates.md)
+- [R5-E 高优证据专项](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R5_evidence/High_Priority_Evidence_Audit.md)
+- [B2a 三篇编码语言精读](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R2_literature_extension/B2a_reading/)
+- [B2b SeTox/隐喻与危害精读](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R2_literature_extension/B2b_reading/)
+- [B3a 三篇多模态精读](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R2_literature_extension/B3a_reading/)
+- [MCIB条件瓶颈专项审计](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R3_targeted_reading/R3B_02_MCIB_CIB_Attribution_Audit.md)
+- [AUTALIC三项争议审计](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R3_targeted_reading/R3B_01_AUTALIC_Three_Issue_Audit.md)
 - [MMSD3.0官方CVPR2026记录](https://openaccess.thecvf.com/content/CVPR2026/html/Zhao_MMSD3.0_A_Multi-Image_Benchmark_for_Real-World_Multimodal_Sarcasm_Detection_CVPR_2026_paper.html)
 - [DOSE ACL2026官方页](https://aclanthology.org/2026.acl-long.319/)
 

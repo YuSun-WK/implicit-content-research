@@ -17,7 +17,7 @@ R6-Fix-R1检查脚本为[verify_r1.py](../R6_fix_r1/verify_r1.py)，只验证机
 
 Ye（arXiv:2502.14881v1，预印本，CCF不适用／正式状态未核）只按作者摘要／目录作相关综述定位，未伪称全文审计。原91候选是59＋32登记，32仅相对R0题名不重，不等于全面去重后91篇，更不是49条的PRISMA分母。
 
-**新增论文定位（F/P）**：ExPO-HM, *Learning to Explain-then-Detect for Hateful Meme Detection*，ICLR 2026 Main（**CCF-A**），[正式出版页](https://proceedings.iclr.cc/paper_files/paper/2026/hash/812f0e17bf0fa2a31a3d0b24dca49462-Abstract-Conference.html)、[OpenReview原稿](https://openreview.net/forum?id=bEejbORUI5)、[项目P027精读](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_literature/cards/P027_ExPO-HM.md)。在综述中属于**仇恨Meme的解释后检测**，不是VLSU式严格`y_I=Safe/y_T=Safe/y_IT=Unsafe`输入三条件标签。原作者报告HatefulMemes宏F1 naive GRPO 74.5→组合方案81.1，RA-HMD 80.2；CDE是决策熵代理，不是已验证解释因果faithfulness。
+**新增论文定位（F/P）**：ExPO-HM, *Learning to Explain-then-Detect for Hateful Meme Detection*，ICLR 2026 Main（**CCF-A**），[正式出版页](https://proceedings.iclr.cc/paper_files/paper/2026/hash/812f0e17bf0fa2a31a3d0b24dca49462-Abstract-Conference.html)、[OpenReview原稿](https://openreview.net/forum?id=bEejbORUI5)、[项目P027精读](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/literature/cards/P027_ExPO-HM.md)。在综述中属于**仇恨Meme的解释后检测**，不是VLSU式严格`y_I=Safe/y_T=Safe/y_IT=Unsafe`输入三条件标签。原作者报告HatefulMemes宏F1 naive GRPO 74.5→组合方案81.1，RA-HMD 80.2；CDE是决策熵代理，不是已验证解释因果faithfulness。
 
 **经典理论补充**：Searle (1975), *Indirect Speech Acts*, Cole & Morgan (eds.), *Syntax and Semantics Vol.3*, pp.59–82；与1969专著都保留；书章无CCF等级。ThinkingGuard依作者预印本/接收声明处理，**ACM MM会议CCF-A不等于已核正式Main Track**；手写参考列表已删除其多余Markdown强调，但最终元数据仍待出版社核。
 

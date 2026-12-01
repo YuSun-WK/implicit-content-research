@@ -30,4 +30,4 @@
 1. 检测标签、隐含意义恢复、解释生成、安全响应分别记录；即使输入相同，也不能合并成一个任务。
 2. 显式/隐式有害文本、图文合成后才出现的风险，以及普通有害 Meme 需区分。上传表的“隐晦”备注不能替代论文任务定义。
 3. P002 的阅读版本为 arXiv 2024，正式期刊版于 2025 在线、2026 编入卷期；P039 的作者录用与 DOI 记录尚不能证明正式出版。相关状态保留在总索引。
-4. 此分类参考仓库 [papers.csv](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_literature/papers.csv)、[sources.csv](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_literature/sources.csv)、[阅读卡目录](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_literature/cards)、[既有综合](https://github.com/YuSun-WK/implicit-content-research/blob/main/02_synthesis/README.md) 与上传表行号；分类本身是本轮研究者判断。
+4. 此分类参考仓库 [papers.csv](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/literature/papers.csv)、[sources.csv](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/literature/sources.csv)、[阅读卡目录](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/literature/cards)、[既有综合](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/synthesis/README.md) 与上传表行号；分类本身是本轮研究者判断。

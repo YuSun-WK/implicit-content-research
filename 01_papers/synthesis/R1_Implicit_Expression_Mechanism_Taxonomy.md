@@ -1,7 +1,7 @@
 # R1｜广义隐晦表达：概念与多维机制分类（定稿）
 
 - 状态：2026-10-27 经用户确认定稿；属于**概念综合报告**，不是已验证的新语言理论。
-- 依据：[P011 ACL 2025](https://aclanthology.org/2025.acl-long.425/)、[P023 ACL 2026](https://aclanthology.org/2026.acl-long.426/)、[P020 ACL 2025](https://aclanthology.org/2025.acl-long.1019/)；原文结论与下述研究者分类需区别。对应卡片见 01_literature/cards/。
+- 依据：[P011 ACL 2025](https://aclanthology.org/2025.acl-long.425/)、[P023 ACL 2026](https://aclanthology.org/2026.acl-long.426/)、[P020 ACL 2025](https://aclanthology.org/2025.acl-long.1019/)；原文结论与下述研究者分类需区别。对应卡片见 01_papers/literature/cards/。
 - 目的：避免把机制、社会语言变体、交际策略和 ML 任务当作互斥类别。
 
 ## 1. 总体边界

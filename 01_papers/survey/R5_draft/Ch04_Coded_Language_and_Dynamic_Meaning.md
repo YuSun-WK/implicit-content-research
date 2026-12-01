@@ -48,9 +48,9 @@ CodedLang 和 SeTox 的对照尤为清楚：前者研究评论表面编码和原
 
 ### 本章引文与证据入口
 
-- 〔P023〕[CodedLang，ACL 2026 Main，CCF-A](https://aclanthology.org/2026.acl-long.426/)；[定稿精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_literature/cards/P023_CodedLang.md)。
-- 〔R2A-006〕[Silent Signals，ACL 2024 Main，CCF-A](https://aclanthology.org/2024.acl-long.675/)；[R2-B 定稿精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R2_literature_extension/B2a_reading/R2B_B2a_01_Silent_Signals.md)。
-- 〔R2A-007〕[FETCH!，ACL 2025 Main，CCF-A](https://aclanthology.org/2025.acl-long.284/)；[R2-B 定稿精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R2_literature_extension/B2a_reading/R2B_B2a_02_FETCH.md)。
-- 〔R2A-008〕[FA-Net / Hidden Chasm，AAAI 2024 Technical Track，CCF-A](https://ojs.aaai.org/index.php/AAAI/article/view/29786)；[R2-B 定稿精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R2_literature_extension/B2a_reading/R2B_B2a_03_Hidden_Chasm_FA_Net.md)。
-- 〔R2A-010〕[SeTox，ACL 2026 Main，CCF-A](https://aclanthology.org/2026.acl-long.1602/)；[R2-B 定稿精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R2_literature_extension/B2b_reading/R2B_B2b_01_SeTox.md)。
-- 〔R2A-013〕[AUTALIC，ACL 2025 Main，CCF-A](https://aclanthology.org/2025.acl-long.1022/)；[R3-B 定稿精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R3_targeted_reading/R3B_01_AUTALIC_FINAL.md)；本章仅作第5章桥接。
+- 〔P023〕[CodedLang，ACL 2026 Main，CCF-A](https://aclanthology.org/2026.acl-long.426/)；[定稿精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/literature/cards/P023_CodedLang.md)。
+- 〔R2A-006〕[Silent Signals，ACL 2024 Main，CCF-A](https://aclanthology.org/2024.acl-long.675/)；[R2-B 定稿精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R2_literature_extension/B2a_reading/R2B_B2a_01_Silent_Signals.md)。
+- 〔R2A-007〕[FETCH!，ACL 2025 Main，CCF-A](https://aclanthology.org/2025.acl-long.284/)；[R2-B 定稿精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R2_literature_extension/B2a_reading/R2B_B2a_02_FETCH.md)。
+- 〔R2A-008〕[FA-Net / Hidden Chasm，AAAI 2024 Technical Track，CCF-A](https://ojs.aaai.org/index.php/AAAI/article/view/29786)；[R2-B 定稿精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R2_literature_extension/B2a_reading/R2B_B2a_03_Hidden_Chasm_FA_Net.md)。
+- 〔R2A-010〕[SeTox，ACL 2026 Main，CCF-A](https://aclanthology.org/2026.acl-long.1602/)；[R2-B 定稿精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R2_literature_extension/B2b_reading/R2B_B2b_01_SeTox.md)。
+- 〔R2A-013〕[AUTALIC，ACL 2025 Main，CCF-A](https://aclanthology.org/2025.acl-long.1022/)；[R3-B 定稿精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R3_targeted_reading/R3B_01_AUTALIC_FINAL.md)；本章仅作第5章桥接。

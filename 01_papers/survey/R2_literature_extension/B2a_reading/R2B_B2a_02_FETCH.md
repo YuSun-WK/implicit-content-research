@@ -123,4 +123,4 @@
 ## 11. 索引与证据
 - [ACL正式会议论文页](https://aclanthology.org/2025.acl-long.284/) / [官方PDF](https://aclanthology.org/2025.acl-long.284.pdf)：§1–3任务、语料、标签、Table1；§4 EarShot、Fig2；§5 Tables2–5；§6–9结论及局限；Appendix G 真实未知词项的质性例证。
 - [GitHub README](https://github.com/KuleenS/FETCH-Dog-Whistle/blob/main/README.md) / [earshot.py](https://github.com/KuleenS/FETCH-Dog-Whistle/blob/main/src/earshot/scripts/earshot.py) / [chromadb.py](https://github.com/KuleenS/FETCH-Dog-Whistle/blob/main/src/earshot/db/chromadb.py) / [metrics.py](https://github.com/KuleenS/FETCH-Dog-Whistle/blob/main/src/metrics.py) / [recall.py](https://github.com/KuleenS/FETCH-Dog-Whistle/blob/main/src/scripts/recall.py) / [utils.py](https://github.com/KuleenS/FETCH-Dog-Whistle/blob/main/src/utils.py)。
-- 本项目相关已定稿：[R2B_B2a_01_Silent_Signals.md](R2B_B2a_01_Silent_Signals.md)、[P023 CodedLang](../../../01_literature/cards/P023_CodedLang.md)、[P020 RSA²](../../../01_literature/cards/P020_RSA2.md)。
+- 本项目相关已定稿：[R2B_B2a_01_Silent_Signals.md](R2B_B2a_01_Silent_Signals.md)、[P023 CodedLang](../../../literature/cards/P023_CodedLang.md)、[P020 RSA²](../../../literature/cards/P020_RSA2.md)。

@@ -4,7 +4,7 @@
 
 ## 一、GitHub状态与核计
 
-- [PR #56](https://github.com/YuSun-WK/implicit-content-research/pull/56) `survey/r5b-ch06-ch08-draft-20261109`：**open，未合并main**，仅新增`03_survey/R5_draft/`内4份文件，无R3/R4覆盖。GitHub检查时与当前main无冲突（mergeable clean；后续仍须在合并前复核）。
+- [PR #56](https://github.com/YuSun-WK/implicit-content-research/pull/56) `survey/r5b-ch06-ch08-draft-20261109`：**open，未合并main**，仅新增`01_papers/survey/R5_draft/`内4份文件，无R3/R4覆盖。GitHub检查时与当前main无冲突（mergeable clean；后续仍须在合并前复核）。
 - [PR #54 R5-A](https://github.com/YuSun-WK/implicit-content-research/pull/54)：**open，未合并**；[PR #55 R5-E](https://github.com/YuSun-WK/implicit-content-research/pull/55)：**open，未合并**。即使R5-B完成，`main`此时还不包含第3–8章及R5-E。
 - 三章均覆盖原定18小节：6.1–6.7（7节，约7,193字符含引用）、7.1–7.5（5节，约8,494字符）、8.1–8.6（6节，约6,994字符）。篇幅为初稿，不是版面校准后的篇幅。
 - 第六章`T5/F4`，第七章`T6/F5`，第八章`T7/F6`为**占位工单**，并非已绘制的正式图或完成的对比数据表。

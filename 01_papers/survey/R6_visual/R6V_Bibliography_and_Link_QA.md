@@ -29,7 +29,7 @@
 
 - 参考文献第41条ThinkingGuard原文字尾部 `**.` 空强调/文献容器残留 → 写作 `*arXiv 预印本*`。作者接收/ACM正式Track问题仍保留原冲突台账，**未升格为ACM正式论文**。
 - 参考文献第45条Searle专著 `**.` → 使用BibTeX本有的出版机构 `*Cambridge University Press*`。不添加未经核准的页码或版本。
-- 上述修改只涉及`03_survey/R5_full_draft/Survey_Full_Draft.md`的两处书目显示行；章节正文、论文引文键及实验数字未动。
+- 上述修改只涉及`01_papers/survey/R5_full_draft/Survey_Full_Draft.md`的两处书目显示行；章节正文、论文引文键及实验数字未动。
 
 ## 四、需留待R6-A/最终编排的开放事项
 

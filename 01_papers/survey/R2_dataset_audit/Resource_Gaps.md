@@ -35,5 +35,5 @@
 
 ## 使用的项目内基线
 
-- [R0 59篇索引](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R0_inventory/Literature_Inventory.xlsx)；[R1任务框架](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R1_taxonomy/R1_Working_Framework_DRAFT.md)；[R2-A 32篇候选](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R2_literature_extension/R2A_Candidate_Ledger.md)。
+- [R0 59篇索引](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R0_inventory/Literature_Inventory.xlsx)；[R1任务框架](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R1_taxonomy/R1_Working_Framework_DRAFT.md)；[R2-A 32篇候选](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R2_literature_extension/R2A_Candidate_Ledger.md)。
 - 既有P019/P023/P038及R2-B阅读卡仅作来源证据；本轮未修改任何阅读卡。

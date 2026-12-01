@@ -36,7 +36,7 @@
 
 **方法边界**：规则、词典及概率语用并未随LLM出现而失效；它们常用作候选召回、可控先验、解释对象或对照实验。[H] 但词表存在≠该句采用编码义；策略条件概率≠真实说话者内心状态；未指定候选义时无法凭此保证开放世界语义恢复。
 
-证据：[P020精读](../../01_literature/cards/P020_RSA2.md)、[B2a综合](../R2_literature_extension/B2a_reading/R2B_B2a_Synthesis.md)、[B2b综合](../R2_literature_extension/B2b_reading/R2B_B2b_Synthesis.md)。
+证据：[P020精读](../../literature/cards/P020_RSA2.md)、[B2a综合](../R2_literature_extension/B2a_reading/R2B_B2a_Synthesis.md)、[B2b综合](../R2_literature_extension/B2b_reading/R2B_B2b_Synthesis.md)。
 
 ## 2. M2｜PLM监督学习、对比学习、领域适应和表示去偏
 
@@ -51,7 +51,7 @@
 
 **创新性红线**：对比学习/伪正样本/无监督域适应不是新范式；从另一领域迁移时须比较ImpCon/FA-Net/CADET。单一t-SNE可视化或跨数据集F1提高**不能证明**模型已学到真实隐含命题。RV-HATE的PPO还需要与同等预算的验证集网格、随机、Bayesian权重搜索比较，且应完全隔离test标签。
 
-证据：[P032精读](../../01_literature/cards/P032_ImpCon.md)、[FA-Net精读](../R2_literature_extension/B2a_reading/R2B_B2a_03_Hidden_Chasm_FA_Net.md)、[P029精读](../../01_literature/cards/P029_RV-HATE.md)、[P033精读](../../01_literature/cards/P033_CADET.md)。
+证据：[P032精读](../../literature/cards/P032_ImpCon.md)、[FA-Net精读](../R2_literature_extension/B2a_reading/R2B_B2a_03_Hidden_Chasm_FA_Net.md)、[P029精读](../../literature/cards/P029_RV-HATE.md)、[P033精读](../../literature/cards/P033_CADET.md)。
 
 ## 3. M3｜LLM提示、语义推理、检索增强与工具调用
 
@@ -60,7 +60,7 @@
 | **R2A-006 Silent Signals**，[ACL 2024 Main，A](https://aclanthology.org/2024.acl-long.675/) | 已知词项及**已知编码义定义**输入LLM，以多次一致判定筛选真实上下文中的狗哨使用 | [P] 有人工小集和400例人工抽查；大规模16,550模型筛选正例抽查precision 85.3%，不等于全量人工金标。[S] HF主集公开记录16,258，存在版本差异。 |
 | **R2A-007 FETCH!**，[ACL 2025 Main，A](https://aclanthology.org/2025.acl-long.284/) | 根据已知种子词共同语境建句向量索引，近邻检索→LLM/分类器过滤→关键词抽取；另有直接LLM抽取 | [P] 词项级回收；[S] 20/80 split为**已有词典**的词项留出，不是现实时间上新词的严格open-world标注；真实Twitter设定表现弱。 |
 | **P020 (RSA)²**，[ACL 2025 Main，A](https://aclanthology.org/2025.acl-long.1019/) | LLM生成/概率结合候选意义、修辞策略与RSA | [P/S] 策略信息和先验在特定候选任务受益，不意味着自由恢复全部交际含义。 |
-| **P035 EmoBi**，[ACL 2025 Main，A](../../01_literature/cards/P035_EmoBi.md) | 情绪/隐喻/夸张互相提供提示；最终LLM重判 | [P] 作者在对应双任务数据上报告收益；[S] 公开实现更接近隐喻先行→夸张后行→联合重判，不是双向无限迭代；验证没有独立ground truth。 |
+| **P035 EmoBi**，[ACL 2025 Main，A](../../literature/cards/P035_EmoBi.md) | 情绪/隐喻/夸张互相提供提示；最终LLM重判 | [P] 作者在对应双任务数据上报告收益；[S] 公开实现更接近隐喻先行→夸张后行→联合重判，不是双向无限迭代；验证没有独立ground truth。 |
 | **R2A-010 SeTox**，[ACL 2026 Main，A](https://aclanthology.org/2026.acl-long.1602/) | 针对中文动态新兴词，搜索外部语境证据，并用工具调用轨迹SFT改善毒性分类 | [P] 作者报告小模型在新词毒性测试上改善；[S/O] model-unknown相对固定基础模型，未证严格时间未知；词项重合、搜索时点和外部信息污染仍待审核。 |
 
 ### 把“评测”和“技术改进”分开
@@ -91,7 +91,7 @@
 ### 4.3 技术演变的主要学术判断
 从“image+text→分类”逐步扩展为“概念/对象/情绪/交际功能多任务预测”，并反过来追问**模型是否真正依赖那些使标签改变的视觉关系**。[H] 表达为“多任务/融合在特定实验条件下取得经验收益”是成立的；表达为“已经证明情绪因果帮助隐喻映射、LoRA专家完全消除了梯度冲突或视觉不可替代”则证据不足。
 
-证据：[B3a跨论文综合](../R2_synthesis/B3a_Cross_Paper_Synthesis.md)、[P003](../../01_literature/cards/P003_MultiMM.md)、[P019](../../01_literature/cards/P019_V-FLUTE.md)、[P026](../../01_literature/cards/P026_RA-HMD.md)。
+证据：[B3a跨论文综合](../R2_synthesis/B3a_Cross_Paper_Synthesis.md)、[P003](../../literature/cards/P003_MultiMM.md)、[P019](../../literature/cards/P019_V-FLUTE.md)、[P026](../../literature/cards/P026_RA-HMD.md)。
 
 ## 5. M5｜解释监督、DPO/GRPO与预测确定性的可靠性边界
 
@@ -104,7 +104,7 @@
 
 **不可等同**：标签正确、解释流畅、解释参考文本相似、对模型答案一致、回答分布低熵、真正作为判决依据的忠实解释。这些是不同的评价命题。严谨的机制审计至少需要label-only vs explanation+label的等token训练，chosen/rejected只改理由不改类别的偏好对、随机解释对照、解释删除/置换，以及对独立人审意义标注的评价。[H]
 
-证据：[P030](../../01_literature/cards/P030_SMARTER.md)、[P027](../../01_literature/cards/P027_ExPO-HM.md)、[P019](../../01_literature/cards/P019_V-FLUTE.md)、[P035](../../01_literature/cards/P035_EmoBi.md)。
+证据：[P030](../../literature/cards/P030_SMARTER.md)、[P027](../../literature/cards/P027_ExPO-HM.md)、[P019](../../literature/cards/P019_V-FLUTE.md)、[P035](../../literature/cards/P035_EmoBi.md)。
 
 ## 6. M6｜多模态隐含风险：输入感知、归因与安全响应分开优化
 
@@ -124,7 +124,7 @@
 
 **学术分界**：CrossGuard主要针对**输入识别**，ThinkingGuard偏**触发元素归因及检测训练**，Meerkat-VL主要是**安全且有帮助的模型输出**。对它们不能将输入危险F1、危险回答率、拒答率、审判器给的safe rate、helpfulness合为一个数字。[P/H]
 
-证据：[B4a跨论文综合](../R2_synthesis/B4a_Cross_Paper_Synthesis.md)、[P034](../../01_literature/cards/P034_CrossGuard.md)、[P037](../../01_literature/cards/P037_VLSBench.md)、[P038](../../01_literature/cards/P038_VLSU.md)、[P039](../../01_literature/cards/P039_ThinkingGuard.md)、[P040](../../01_literature/cards/P040_MeerkatVL.md)。
+证据：[B4a跨论文综合](../R2_synthesis/B4a_Cross_Paper_Synthesis.md)、[P034](../../literature/cards/P034_CrossGuard.md)、[P037](../../literature/cards/P037_VLSBench.md)、[P038](../../literature/cards/P038_VLSU.md)、[P039](../../literature/cards/P039_ThinkingGuard.md)、[P040](../../literature/cards/P040_MeerkatVL.md)。
 
 ## 7. 2025–2026技术趋势：可说什么，不能说什么
 

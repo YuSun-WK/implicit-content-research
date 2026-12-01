@@ -1,7 +1,7 @@
 # R5｜R1–R4 反向复审、证据裁决与后续论文阅读安排（定稿）
 
 - 状态：2026-10-27 定稿；完成**第一轮概念与机制整合**，不意味着完成论文创新性审计或复现。
-- 证据入口：[P011](https://aclanthology.org/2025.acl-long.425/)、[P023](https://aclanthology.org/2026.acl-long.426/)、[P020](https://aclanthology.org/2025.acl-long.1019/)；GitHub 01_literature/cards/。
+- 证据入口：[P011](https://aclanthology.org/2025.acl-long.425/)、[P023](https://aclanthology.org/2026.acl-long.426/)、[P020](https://aclanthology.org/2025.acl-long.1019/)；GitHub 01_papers/literature/cards/。
 - 版本纪律：P020 在此前已撤销一次定稿；本次获用户**重新明确授权定稿**。ACL PDF 与 arXiv v1 逐项一致性仍待核验，不得抹除该事项。
 
 ## 1. 反向审查矩阵

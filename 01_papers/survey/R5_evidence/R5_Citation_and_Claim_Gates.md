@@ -82,6 +82,6 @@
 
 ## 5. PR验收条件
 
-- 提交内容仅属于 **03_survey/R5_evidence/** 中本文件与 [Related_Surveys_Comparison.md](Related_Surveys_Comparison.md)、[High_Priority_Evidence_Audit.md](High_Priority_Evidence_Audit.md) 三文件。
+- 提交内容仅属于 **01_papers/survey/R5_evidence/** 中本文件与 [Related_Surveys_Comparison.md](Related_Surveys_Comparison.md)、[High_Priority_Evidence_Audit.md](High_Priority_Evidence_Audit.md) 三文件。
 - 不修改 R0–R4 历史材料，不碰 Work 正在进行的 R5 第3–5章正文。
 - PR可以完成**本轮证据审查交付**，不构成“所有研究事实已解决/可直接投稿”的声明。

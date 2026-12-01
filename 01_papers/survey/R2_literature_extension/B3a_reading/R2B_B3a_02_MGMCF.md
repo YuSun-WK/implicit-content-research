@@ -83,5 +83,5 @@
 - AAAI正式PDF §Methodology Equations (2),(4),(8),(10), Table1–2；https://ojs.aaai.org/index.php/AAAI/article/download/34801/36956
 - 作者仓库 `model.py`、`train.py`、`loaddata.py`：https://github.com/ZhengL00/MGMCF
 - MET-MEME数据仓库：https://github.com/liaolianfoka/MET-Meme-A-Multi-modal-Meme-Dataset-Rich-in-Metaphors
-- R1：`03_survey/R1_taxonomy/R1_Working_Framework_DRAFT.md`
-- R2-A：`03_survey/R2_literature_extension/R2A_Candidate_Ledger.md`
+- R1：`01_papers/survey/R1_taxonomy/R1_Working_Framework_DRAFT.md`
+- R2-A：`01_papers/survey/R2_literature_extension/R2A_Candidate_Ledger.md`

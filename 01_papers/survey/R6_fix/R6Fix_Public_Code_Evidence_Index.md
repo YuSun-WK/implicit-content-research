@@ -20,9 +20,9 @@
 
 | Claim ID | 历史卡/作者仓库 | 当前状态与正文处理 |
 |---|---|---|
-| S-EMO-OPEN | [EmoBi P035](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_literature/cards/P035_EmoBi.md)；作者库[ZhengL00/EmoBi](https://github.com/ZhengL00/EmoBi)；已识别仓库HEAD `e6a689d10af45a55bd8ba075490e880b7322473d`，未完成确定执行入口的逐行比对 | 调用先后顺序/双向性只写“既有阅读卡提出待核”，**不声称已经对外完全复核**。 |
-| S-SQA-OPEN | [SemanticQA P022](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_literature/cards/P022_SemanticQA.md)；[jacklanda/SemanticQA](https://github.com/jacklanda/SemanticQA)，当前HEAD `56c82a587f4a6cef609255cd10af372d8c76600a`，未核确切main evaluation调用 | 公开一次prompt“同时抽取解释”的实现仅以既有卡标待核，主文不描述为作者正式全部评测唯一执行方式。 |
-| S-EXPO-OPEN | [ExPO-HM P027](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_literature/cards/P027_ExPO-HM.md)；[官方代码](https://github.com/JingbiaoMei/ExPO-HM)，当前HEAD `388728efe24790171e38d9932226eeedcd22edfe`，本轮未重核课程train shell与reward数值路径 | 仅引用正式论文P级完整配置/消融；公开训练脚本课程/rollout不一致的历史卡记录保留O，**不将其写为论文正式训练事实**。 |
+| S-EMO-OPEN | [EmoBi P035](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/literature/cards/P035_EmoBi.md)；作者库[ZhengL00/EmoBi](https://github.com/ZhengL00/EmoBi)；已识别仓库HEAD `e6a689d10af45a55bd8ba075490e880b7322473d`，未完成确定执行入口的逐行比对 | 调用先后顺序/双向性只写“既有阅读卡提出待核”，**不声称已经对外完全复核**。 |
+| S-SQA-OPEN | [SemanticQA P022](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/literature/cards/P022_SemanticQA.md)；[jacklanda/SemanticQA](https://github.com/jacklanda/SemanticQA)，当前HEAD `56c82a587f4a6cef609255cd10af372d8c76600a`，未核确切main evaluation调用 | 公开一次prompt“同时抽取解释”的实现仅以既有卡标待核，主文不描述为作者正式全部评测唯一执行方式。 |
+| S-EXPO-OPEN | [ExPO-HM P027](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/literature/cards/P027_ExPO-HM.md)；[官方代码](https://github.com/JingbiaoMei/ExPO-HM)，当前HEAD `388728efe24790171e38d9932226eeedcd22edfe`，本轮未重核课程train shell与reward数值路径 | 仅引用正式论文P级完整配置/消融；公开训练脚本课程/rollout不一致的历史卡记录保留O，**不将其写为论文正式训练事实**。 |
 
 ## 3. 复现等级/证据责任和发表门槛
 

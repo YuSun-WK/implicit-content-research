@@ -101,7 +101,7 @@ flowchart LR
 - [R3-A2六大方法谱系](../R3_evolution/R3A_Method_Evolution.md)
 - [R3-A4证据审计定稿（main）](../R3_evolution/R3A_Coverage_and_Evidence_Audit.md)
 - [R3-B AUTALIC定稿](../R3_targeted_reading/R3B_01_AUTALIC_FINAL.md)
-- [R3-B MCIB定稿](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R3_targeted_reading/R3B_02_MCIB_FINAL.md)
+- [R3-B MCIB定稿](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R3_targeted_reading/R3B_02_MCIB_FINAL.md)
 
 
 ## 6. R4-4 图表—章节论断矩阵（以R4-07为准）

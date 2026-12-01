@@ -60,10 +60,10 @@ MCIB〔R2A-024，AAAI 2026 Technical Track，CCF-A〕针对音频、视频和文
 
 ### 本章引文与证据入口
 
-- 〔P003〕[MultiMM，ACL 2025 Main，CCF-A](https://aclanthology.org/2025.acl-long.1275/)；[精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_literature/cards/P003_MultiMM.md)。
-- 〔P019〕[V-FLUTE，NAACL 2025 Main，CCF-B](https://aclanthology.org/2025.naacl-long.1/)；[精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_literature/cards/P019_V-FLUTE.md)。
-- 〔R2A-017〕[M3UCD，AAAI 2026 Technical，CCF-A](https://ojs.aaai.org/index.php/AAAI/article/view/40808)；[精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R2_literature_extension/B3a_reading/R2B_B3a_01_M3UCD.md)。
-- 〔R2A-018〕[MGMCF，AAAI 2025 Technical，CCF-A](https://ojs.aaai.org/index.php/AAAI/article/view/34801)；[精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R2_literature_extension/B3a_reading/R2B_B3a_02_MGMCF.md)。
-- 〔R2A-019〕[DOSE，ACL 2026 Main，CCF-A](https://aclanthology.org/2026.acl-long.319/)；[精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R2_literature_extension/B3a_reading/R2B_B3a_03_DOSE.md)。
-- 〔R2A-024〕[MCIB，AAAI 2026 Technical，CCF-A](https://ojs.aaai.org/index.php/AAAI/article/view/39874)；[R3-B 定稿审计](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R3_targeted_reading/R3B_02_MCIB_FINAL.md)。
+- 〔P003〕[MultiMM，ACL 2025 Main，CCF-A](https://aclanthology.org/2025.acl-long.1275/)；[精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/literature/cards/P003_MultiMM.md)。
+- 〔P019〕[V-FLUTE，NAACL 2025 Main，CCF-B](https://aclanthology.org/2025.naacl-long.1/)；[精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/literature/cards/P019_V-FLUTE.md)。
+- 〔R2A-017〕[M3UCD，AAAI 2026 Technical，CCF-A](https://ojs.aaai.org/index.php/AAAI/article/view/40808)；[精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R2_literature_extension/B3a_reading/R2B_B3a_01_M3UCD.md)。
+- 〔R2A-018〕[MGMCF，AAAI 2025 Technical，CCF-A](https://ojs.aaai.org/index.php/AAAI/article/view/34801)；[精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R2_literature_extension/B3a_reading/R2B_B3a_02_MGMCF.md)。
+- 〔R2A-019〕[DOSE，ACL 2026 Main，CCF-A](https://aclanthology.org/2026.acl-long.319/)；[精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R2_literature_extension/B3a_reading/R2B_B3a_03_DOSE.md)。
+- 〔R2A-024〕[MCIB，AAAI 2026 Technical，CCF-A](https://ojs.aaai.org/index.php/AAAI/article/view/39874)；[R3-B 定稿审计](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R3_targeted_reading/R3B_02_MCIB_FINAL.md)。
 - 〔R2A-020〕[MMSD3.0，CVPR 2026 Main，CCF-A，摘要级候选](https://openaccess.thecvf.com/content/CVPR2026/html/Zhao_MMSD3.0_A_Multi-Image_Benchmark_for_Real-World_Multimodal_Sarcasm_Detection_CVPR_2026_paper.html)。

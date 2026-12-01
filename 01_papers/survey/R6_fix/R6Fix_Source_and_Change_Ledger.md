@@ -38,15 +38,15 @@
 
 ## 2. 真正被修改的文件
 
-- `03_survey/R5_full_draft/Survey_Full_Draft.md`：第1–9章定向修订，不删任何一级章节；补充与相关综述的不同分析单位、三条跨论文条件规律和三条可操作研究议程；科学事实与严重代码断言已分层。
-- `03_survey/R5_full_draft/tables/T2_Tasks_and_GT.md`：T5⊂T4、T6相邻回应层、GT/信息预算。
+- `01_papers/survey/R5_full_draft/Survey_Full_Draft.md`：第1–9章定向修订，不删任何一级章节；补充与相关综述的不同分析单位、三条跨论文条件规律和三条可操作研究议程；科学事实与严重代码断言已分层。
+- `01_papers/survey/R5_full_draft/tables/T2_Tasks_and_GT.md`：T5⊂T4、T6相邻回应层、GT/信息预算。
 - `tables/T3_Coded_Language.md`：种子词典/目标无标/搜索先验、type-vs-instance、人工质检与指标分母。
 - `tables/T4_Contextual_Harm.md`：ToxiGen/AUTALIC标签起源、-1折叠、许可与代表范围。
 - `tables/T5_Multimodal_Meaning.md`：**DOSE新闻图文确定性纠错**，多任务模态/辅助与正反消融，区分原始和测试特权输入。
 - `tables/T6_Multimodal_Safety.md`：新增SIUO（NAACL2025 Findings非Main，会议CCF-B），VLSU版本/34%分母、Guard/回应ASR、MOSS争议。
 - `tables/T7_Method_Families.md`：解释式分类ExPO、SMARTER，ThinkingGuard风险归因、CrossGuard攻击PPO vs Guard SFT、Meerkat回应GRPO按Y分开。
 - `references.bib`：原46条基础新增`mei2026expohm`（官方ICLR2026，CCF-A）和`searle1975indirect`理论原典，现**48条**；`Citation_Key_Mapping.md`、`Bibliography_Conflicts.md`及正文渲染参考文献已同步更新。
-- `03_survey/R6_fix/R6Fix_Public_Code_Evidence_Index.md`：本轮直接GET六组作者仓库固定commit和文件行，并保留三组未复核的历史源码猜测为OPEN。
+- `01_papers/survey/R6_fix/R6Fix_Public_Code_Evidence_Index.md`：本轮直接GET六组作者仓库固定commit和文件行，并保留三组未复核的历史源码猜测为OPEN。
 
 ## 3. 仍需学术复审确认的边界
 

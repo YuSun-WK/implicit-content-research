@@ -30,4 +30,4 @@ P027、P038 所属 ICLR 在第七版为 A 类；P001 为 2022 年 ACL Main，因
 - 对 P002 正式版与阅读版全文差异、P006/P009 年份、P039 正式出版及其余来源冲突条目继续核验。
 - 按方向补读，而非按“隐式仇恨”单一路线扩展。当前记录支持优先补中文编码/委婉、跨语言语用、视频及联合模态安全。
 
-出处：[仓库来源清单](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_literature/sources.csv)、[P031 待审记录](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_literature/audits/P031_AmpleHate_mechanism_pending.md)、[R1–R5 综合目录](https://github.com/YuSun-WK/implicit-content-research/blob/main/02_synthesis/README.md)；新增候选见总索引中的上传表行号。
+出处：[仓库来源清单](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/literature/sources.csv)、[P031 待审记录](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/literature/audits/P031_AmpleHate_mechanism_pending.md)、[R1–R5 综合目录](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/synthesis/README.md)；新增候选见总索引中的上传表行号。

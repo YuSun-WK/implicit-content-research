@@ -90,4 +90,4 @@ T1–T6不是必须逐级运行的算法流水线。例如，有害性分类器�
 - [ ] 图1/图2采用[R4-04可编辑图源](R4_04_F1_F2_Figure_Specs.md)，非已导出的投稿级图片；F1的K1–K4为表达/意义机制、R1–R2为规范评价/行为研究，不得同类混排。
 - [ ] 正式投稿之前核查所有句子中的“首次”“必然”“因果”“理解”是否超出各论文实际Ground Truth；所有论文精确量化结论按[R4-07论断证据矩阵](R4_07_Section_Claim_Evidence_Matrix.md)核P/S/H/O。
 
-**内部资料**：[R1工作框架](../R1_taxonomy/R1_Working_Framework_DRAFT.md)｜[P011精读卡](../../01_literature/cards/P011_Pragmatics_LLM_Survey.md)｜[P020精读卡](../../01_literature/cards/P020_RSA2.md)｜[R3-A3叙事定稿](../R3_evolution/R3A_Survey_Narrative.md)｜[R3-A4证据审计定稿](../R3_evolution/R3A_Coverage_and_Evidence_Audit.md)｜[R3-B AUTALIC定稿](../R3_targeted_reading/R3B_01_AUTALIC_FINAL.md)｜[R4-01正式目录](R4_01_Formal_Outline.md)｜[R4-07证据矩阵](R4_07_Section_Claim_Evidence_Matrix.md)
+**内部资料**：[R1工作框架](../R1_taxonomy/R1_Working_Framework_DRAFT.md)｜[P011精读卡](../../literature/cards/P011_Pragmatics_LLM_Survey.md)｜[P020精读卡](../../literature/cards/P020_RSA2.md)｜[R3-A3叙事定稿](../R3_evolution/R3A_Survey_Narrative.md)｜[R3-A4证据审计定稿](../R3_evolution/R3A_Coverage_and_Evidence_Audit.md)｜[R3-B AUTALIC定稿](../R3_targeted_reading/R3B_01_AUTALIC_FINAL.md)｜[R4-01正式目录](R4_01_Formal_Outline.md)｜[R4-07证据矩阵](R4_07_Section_Claim_Evidence_Matrix.md)

@@ -98,5 +98,5 @@
 - 正式AAAI 2026 PDF §3 Tables 1–3 Figs1–3；§4 Figure4 与 loss；§5 Tables 4–5。
 - https://ojs.aaai.org/index.php/AAAI/article/download/40808/44769
 - https://github.com/DragonReed/M3UCD
-- R1框架：`03_survey/R1_taxonomy/R1_Working_Framework_DRAFT.md`
-- R2A账本：`03_survey/R2_literature_extension/R2A_Candidate_Ledger.md`
+- R1框架：`01_papers/survey/R1_taxonomy/R1_Working_Framework_DRAFT.md`
+- R2A账本：`01_papers/survey/R2_literature_extension/R2A_Candidate_Ledger.md`

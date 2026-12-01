@@ -27,7 +27,7 @@
 **正面**：[R6-Fix L25–46](https://github.com/YuSun-WK/implicit-content-research/blob/c125c6358c655951d07286763f3b7a3eed6e9275/03_survey/R5_full_draft/Survey_Full_Draft.md#L25-L46)真实承认已有语用/反讽/多模态有害综述，[R6-Fix L418–425](https://github.com/YuSun-WK/implicit-content-research/blob/c125c6358c655951d07286763f3b7a3eed6e9275/03_survey/R5_full_draft/Survey_Full_Draft.md#L418-L425)确实新增三条正面与反面证据，[R6-Fix L480–490](https://github.com/YuSun-WK/implicit-content-research/blob/c125c6358c655951d07286763f3b7a3eed6e9275/03_survey/R5_full_draft/Survey_Full_Draft.md#L480-L490)把它们连接到可证伪、现有GT低成本诊断，而非简单重复旧稿“有待研究”。这比R5-C实质进步。
 
 **尚未过关的原因**：
-1. **已有综述差异仍主要是宽度，不是分析结果**：§1.2的四行相关综述各写“本文联结更多研究”，与此前Ma（ACL2025 Main，CCF-A）的数据/评测框架和Farabi（IJCAI2024 Survey Track；按2026第七版会议CCF-B）的多模态反讽比较尚未展示**相同研究单位下它们的结论不能回答而本文能回答什么**；缺可在正文引用的先行综述×本稿所得结论matrix。项目既有[R5-E先行综述证据](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R5_evidence/Related_Surveys_Comparison.md)尚列Mao等2025语用处理综述、Ye等LVLM安全综述、Kühn少见修辞格等竞争背景，本稿只引用其中有限行，无法据现状称差异已充分证明。
+1. **已有综述差异仍主要是宽度，不是分析结果**：§1.2的四行相关综述各写“本文联结更多研究”，与此前Ma（ACL2025 Main，CCF-A）的数据/评测框架和Farabi（IJCAI2024 Survey Track；按2026第七版会议CCF-B）的多模态反讽比较尚未展示**相同研究单位下它们的结论不能回答而本文能回答什么**；缺可在正文引用的先行综述×本稿所得结论matrix。项目既有[R5-E先行综述证据](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R5_evidence/Related_Surveys_Comparison.md)尚列Mao等2025语用处理综述、Ye等LVLM安全综述、Kühn少见修辞格等竞争背景，本稿只引用其中有限行，无法据现状称差异已充分证明。
 2. **“跨领域规律”中有两条其实多为单子域的协议提醒**：规律一比较四种编码研究的输入预算，真正跨到T2非字面语义/泛化协议的相同结构尚未被论证；规律三主要来自多模态安全数据与回应，各数字的Y/G/E不共享，结论更接近“分开评价”而不是可解释的条件转移规律。规律二跨度较好，但只说解释标注有信息优势、不能证明faithfulness，尚未通过`同监督预算的竞争替代解释`展示更一般的预测关系。
 3. **数据引用多，辨识度强的“条件→适用结果→反例→能否迁移”表仍缺**：三条每个有纸面正反证据，但几个“正面”仅给先验存在和模糊“在原协议上有效”，不是跨论文经同维度重编码后的比较。因此这是一套值得发表的**审计视角雏形**，目前却不够强以证明原创综述贡献已实现。
 
@@ -61,7 +61,7 @@
 |---|---|---|---|
 | RR-01 → **P1-12** | P1 | [R6-Fix L362–362](https://github.com/YuSun-WK/implicit-content-research/blob/c125c6358c655951d07286763f3b7a3eed6e9275/03_survey/R5_full_draft/Survey_Full_Draft.md#L362-L362)和表6称Figure5约33.8%条件占比正确，但原[P038 VLSU精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_literature/cards/P038_VLSU.md)§6将**Figure5具体饼图归于Qwen2.5-VL-32B**，正式PDF§5和E.3将示例与其他模型的扩展结果分开。 | 在正文及T6显式标“原论文Figure5示例/该模型（以原图标题核）”，注明不同模型图18另有占比；不要读成全部17模型统一的33.8%。 |
 | RR-02 → **P1-08 / P0-02** | P1 | [表5](https://github.com/YuSun-WK/implicit-content-research/blob/c125c6358c655951d07286763f3b7a3eed6e9275/03_survey/R5_full_draft/tables/T5_Multimodal_Meaning.md) vs 已固定[MultiMM commit](https://github.com/DUTIR-YSQ/MultiMM/blob/33a01f111208b2ddbacdb06a667828c1246cc42b/code_metaphor/data_utils.py#L67-L100) | 表5写“公开路径已固定、正式论文run对应仍O”，而不是“commit尚未固定”；MCIB同理。 |
-| RR-03 → **P0-01 / P1-01** | P1 | §1.2仅四行相邻综述，虽项目[R5-E](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R5_evidence/Related_Surveys_Comparison.md)已发现Mao语用处理、Ye LVLM safety与多种隐喻综述；新三规律在§8.1.1更多是可靠评价提醒。 | 扩成“相邻综述—已有分析单位—本稿新增可复核比较结论”的实质矩阵，结合P级实验展示超出单子域综述的解释性对照。 |
+| RR-03 → **P0-01 / P1-01** | P1 | §1.2仅四行相邻综述，虽项目[R5-E](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R5_evidence/Related_Surveys_Comparison.md)已发现Mao语用处理、Ye LVLM safety与多种隐喻综述；新三规律在§8.1.1更多是可靠评价提醒。 | 扩成“相邻综述—已有分析单位—本稿新增可复核比较结论”的实质矩阵，结合P级实验展示超出单子域综述的解释性对照。 |
 | RR-04 → **P1-05/P1-12/P0-02** | P1 | Silent README与MMSafeAware发布文件精确数、MOSSBench特定公开contrast未在六份固定代码索引建立数据blob/版本链；现只有历史阅读卡。 | 资料属可核项目私有归档但发表性“我们发现”仍需公开数据commit/原始文件路径、计数命令或改成“此前所查版本提示差异，待核”。 |
 | RR-05 → **P1-01/P1-16** | P2 | [表7](https://github.com/YuSun-WK/implicit-content-research/blob/c125c6358c655951d07286763f3b7a3eed6e9275/03_survey/R5_full_draft/tables/T7_Method_Families.md)合并FETCH!/FA-Net和ImpCon/SMARTER等本来不同的Y，正面“各自有收益”有时没有具体量化同论文对照；§1.4声明叙述性选择合理，但48条如何支撑每个条件规律没有映射。 | 每条规律最少2个**分开列行**的代表实验，给可审原论文结果、单位和干预缺口；非真实跨域数据不做对抗性比较。 |
 
@@ -69,7 +69,7 @@
 
 - **2026年CCF第七版等级**：IJCAI已由A降到**B**，ICLR成为**A**。因此Farabi（IJCAI 2024 Survey Track）的`会议CCF-B（按2026现行目录）`是有效的**当前评级**，不能仅依据旧版2017/2022 A类目录误判。该轨仍是Survey Track，不应说成与Main Regular的CCF-B论文资格完全等价。出处：[CCF2026正式目录声明](https://www.ccf.org.cn/Academic_Evaluation/By_category/)、[第七版整理](https://github.com/haozhou-wong/ccf-recommended-list-2026-markdown/blob/main/ccf-2026-quick.md)。
 - CrossGuard（ACL 2026 Main，CCF-A）正式附录Figure6/7写1,390红队样本和1,616平衡Guard训练样本，Figure7占12.5%，稿中`≈202`正确作为**四舍五入换算、非作者逐例真数**；Figure4 SIUO 60.33→5.39，FigStep 0.12→0.21，已给正反反例。出处：[正式论文PDF](https://aclanthology.org/2026.acl-long.1178.pdf)Appendix A、§5.5。
-- VLSU（ICLR 2026，CCF-A）正式PDF首页写8187/17模型/34%与62.4→10.4/90.8→53.9；公开CSV之前项目卡报告8159与严格S-S-U35、图片标签not_sure141，当前稿不偷换测试输入分类F1与安全回复拒答率。出处：[ICLR正式PDF](https://proceedings.iclr.cc/paper_files/paper/2026/file/a36e092659c42b2c92b8b0eb2394bf74-Paper-Conference.pdf)及[项目P038](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_literature/cards/P038_VLSU.md)。
+- VLSU（ICLR 2026，CCF-A）正式PDF首页写8187/17模型/34%与62.4→10.4/90.8→53.9；公开CSV之前项目卡报告8159与严格S-S-U35、图片标签not_sure141，当前稿不偷换测试输入分类F1与安全回复拒答率。出处：[ICLR正式PDF](https://proceedings.iclr.cc/paper_files/paper/2026/file/a36e092659c42b2c92b8b0eb2394bf74-Paper-Conference.pdf)及[项目P038](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/literature/cards/P038_VLSU.md)。
 - DOSE（ACL 2026 Main，CCF-A）在表5已纠正为**新闻图像＋文章文本**而非文/音/视（后者MCIB）；[ACL正式出处](https://aclanthology.org/2026.acl-long.319/)。
 - 引用机械核对：**九章主体48个唯一citekey、Bib48项、手写参考48项**均一一对应；全部5张SVG和7张表的本地Markdown链接在GitHub当前分支可解析。**未执行真实BibTeX解析器、SVG可视化或PDF构建**，这不自动构成R6-V PASS。
 
@@ -78,6 +78,6 @@
 1. **允许进入一次定向R6-Fix-R1（不重新启动R0–R5），禁止直接合并或投稿。** 优先修两项未闭合P0及其依赖P1，不需要为了小问题追加数十篇全新精读。
 2. **学术P0-03视作CLOSED**，仅在新的稿件出现ExPO事实/GT退化、或R6-V发现正式引文问题时重新打开；严禁为了“审稿全部P0相同”而把已补论文再算未完成。
 3. **P0-01、P0-02维持PARTIAL且为投稿阻断。** 修订时给`unique ID → 新稿immutable commit+line → 原论文/公开实现证据 → 关闭/剩余O`，才允许重审后关闭。新增缺陷并入既有主根因，不要把24项变成无止境的虚增问题。
-4. **保留PR #61为Draft/Open，学术评审文件独立保存在`03_survey/R6_fix_review/`分支，不触碰`03_survey/R5_full_draft/`中的原稿、表格、SVG与Bib**。R6-V的PR #59/#60属于另一支线，不能把它们的视觉产物直接作为本次学术P0的验收证据。
+4. **保留PR #61为Draft/Open，学术评审文件独立保存在`01_papers/survey/R6_fix_review/`分支，不触碰`01_papers/survey/R5_full_draft/`中的原稿、表格、SVG与Bib**。R6-V的PR #59/#60属于另一支线，不能把它们的视觉产物直接作为本次学术P0的验收证据。
 
 **Reviewer签署结论：R6-Fix可进入定向再修订；以P0-01和P0-02为阻断项；P0-03学术范围CLOSED；16/24本轮学术整改通过，8/24部分通过；全文仍NOT SUBMISSION-READY。**

@@ -1,10 +1,10 @@
 # R8｜正式PDF整合交付与校验报告（2026-11-10）
 
 ## 交付物
-- 新版正式审阅稿：`03_survey/R8_submission/Survey_R8_Review.pdf`
-- 图表抽查页：`03_survey/R8_submission/Figure_Table_Check_Pages.pdf`
-- 构建记录：`03_survey/R8_submission/Build_QA.md`
-- 引文编号：`03_survey/R8_submission/R8_Reference_Numbering_QA.md`
+- 新版正式审阅稿：`01_papers/survey/R8_submission/Survey_R8_Review.pdf`
+- 图表抽查页：`01_papers/survey/R8_submission/Figure_Table_Check_Pages.pdf`
+- 构建记录：`01_papers/survey/R8_submission/Build_QA.md`
+- 引文编号：`01_papers/survey/R8_submission/R8_Reference_Numbering_QA.md`
 - 唯一 Draft PR：[PR #70](https://github.com/YuSun-WK/implicit-content-research/pull/70)，**未合并**。
 
 ## 修订覆盖

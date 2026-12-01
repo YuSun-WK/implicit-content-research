@@ -1,7 +1,7 @@
 # R6-A4｜广义隐晦信息综述最终学术裁决（A0–A3归并终审）
 
 > **裁决时间：2026-11-09；审核范围：学术内容，不含R6-V视觉/正式引文工程验收。**  
-> **评审原稿**：R5-C PR [#57](https://github.com/YuSun-WK/implicit-content-research/pull/57)，固定commit `c04d6a23e864923acd64c192c8b05dc597c2bb90`，`03_survey/R5_full_draft/Survey_Full_Draft.md`；本轮未改原稿、表格、Bib或其他研究卡。  
+> **评审原稿**：R5-C PR [#57](https://github.com/YuSun-WK/implicit-content-research/pull/57)，固定commit `c04d6a23e864923acd64c192c8b05dc597c2bb90`，`01_papers/survey/R5_full_draft/Survey_Full_Draft.md`；本轮未改原稿、表格、Bib或其他研究卡。  
 > **先行意见**：R6-A0总体审稿、A1 Ch1–3、A2 Ch4–6、A3 Ch7–9；见本分支各阶段报告和[去重登记](R6A4_Deduplicated_Issue_Register.md)。  
 > **证据分层**：F正式来源/出版事实；P作者报告的论文实验/GT/分母；S特定公开发布数据与代码的静态观察；H本综述或本次评审的跨论文推断；O未闭合。R6-A4没有重新执行论文模型、代码复现、全量图片下载或R6-V渲染，不升级此前审计为“已验证正式实验结果”。
 
@@ -39,7 +39,7 @@ A0登记**11**条、A1登记**14**条、A2登记**18**条、A3登记**17**条，
 ### P0-01｜独特学术贡献尚未由有形的跨论文比较结果证明
 
 - **原文锚点**：[R5-C L25–51](https://github.com/YuSun-WK/implicit-content-research/blob/c04d6a23e864923acd64c192c8b05dc597c2bb90/03_survey/R5_full_draft/Survey_Full_Draft.md#L25-L51)引言相邻综述与贡献，[R5-C L384–438](https://github.com/YuSun-WK/implicit-content-research/blob/c04d6a23e864923acd64c192c8b05dc597c2bb90/03_survey/R5_full_draft/Survey_Full_Draft.md#L384-L438)方法族/评价综合，[表7](https://github.com/YuSun-WK/implicit-content-research/blob/c04d6a23e864923acd64c192c8b05dc597c2bb90/03_survey/R5_full_draft/tables/T7_Method_Families.md)。
-- **直接证据**：项目[R5-E Related Surveys](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R5_evidence/Related_Surveys_Comparison.md)登记多个已有相关综述；R6-A1核Ma ACL2025 Main（CCF-A）语用综述，原稿四行相关综述对照较窄；R2-C/R3-A已准备更细的机制演化。**“综述价值不足”属Reviewer H级裁决，不是某篇论文的作者实验事实。**
+- **直接证据**：项目[R5-E Related Surveys](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R5_evidence/Related_Surveys_Comparison.md)登记多个已有相关综述；R6-A1核Ma ACL2025 Main（CCF-A）语用综述，原稿四行相关综述对照较窄；R2-C/R3-A已准备更细的机制演化。**“综述价值不足”属Reviewer H级裁决，不是某篇论文的作者实验事实。**
 - **必须改成什么**：第1章给`已有综述 × 重点分析单位 × 当前稿无法简单由其得出的交叉证据产物`的简明公平比较；第8章将表7从方法名录升级为`任务Y、X_train/X_test先验、gold/生成监督、作者本协议正向收益及反例、独立控制缺口`矩阵。至少实写以下**三条有P证据支撑的H级条件规律**：
   1. **编码开放度由先验预算决定**：Silent已知定义的instance消歧、FA-Net固定类别+目标域未标数据、FETCH词典留出type回收、SeTox测试时搜索——可计算的输出与先验预算一同变化；不能跨协议宣称实现未来完全未知词的“真实开放世界泛化”。
   2. **解释监督与目标漂移**：ImpCon已有implied statement、SMARTER gold类别条件偏好、ExPO-HM政策SFT+CDE、ThinkingGuard触发与步骤偏好、Meerkat规范风险知识自评——在作者各自协议产生预测收益，但模型可用标注知识与奖惩对象不同，解释可读/正确/忠实必须分开；必须附反例/边际收益不大的例子。
@@ -60,7 +60,7 @@ A0登记**11**条、A1登记**14**条、A2登记**18**条、A3登记**17**条，
 ### P0-03｜ExPO-HM（ICLR2026 Main，CCF-A）的直接相关方法覆盖缺口
 
 - **原文锚点**：[R5-C L354–370](https://github.com/YuSun-WK/implicit-content-research/blob/c04d6a23e864923acd64c192c8b05dc597c2bb90/03_survey/R5_full_draft/Survey_Full_Draft.md#L354-L370)、[R5-C L386–413](https://github.com/YuSun-WK/implicit-content-research/blob/c04d6a23e864923acd64c192c8b05dc597c2bb90/03_survey/R5_full_draft/Survey_Full_Draft.md#L386-L413)；原R5-C的`references.bib`46条已核不包含ExPO-HM。
-- **证据**：[ICLR 2026正式页面](https://proceedings.iclr.cc/paper_files/paper/2026/hash/812f0e17bf0fa2a31a3d0b24dca49462-Abstract-Conference.html)，https://github.com/YuSun-WK/implicit-content-research/blob/main/01_literature/cards/P027_ExPO-HM.md。作者论文以Hateful Memes解释后分类为目标，政策手册SFT、细粒度→二分类课程GRPO、CDE奖励与评估；作者报告binary macro-F1 naive GRPO74.5→ExPO-HM81.1，而对强直接RA-HMD80.2为+0.9百分点。CDE小≠解释忠实；所查公开脚本和论文课程设置有未闭合版本差异。
+- **证据**：[ICLR 2026正式页面](https://proceedings.iclr.cc/paper_files/paper/2026/hash/812f0e17bf0fa2a31a3d0b24dca49462-Abstract-Conference.html)，https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/literature/cards/P027_ExPO-HM.md。作者论文以Hateful Memes解释后分类为目标，政策手册SFT、细粒度→二分类课程GRPO、CDE奖励与评估；作者报告binary macro-F1 naive GRPO74.5→ExPO-HM81.1，而对强直接RA-HMD80.2为+0.9百分点。CDE小≠解释忠实；所查公开脚本和论文课程设置有未闭合版本差异。
 - **必须改成什么**：Ch7/Ch8、T7增加“解释后检测”和风险归因监督的对照：SMARTER（标签条件的解释DPO）、ExPO-HM（政策+课程+CDE）、ThinkingGuard（SA-MCTS搜索后Step-DPO）、Meerkat-VL（风险说明自评+GRPO回应），每项写`Y、X/teacher、优化loss/reward、作者P级收益、未证机制`；新增规范官方Bib与真实正文引用key。
 - **P0关门标准**：`references.bib`存在经官方记录核的唯一正式条目；正文至少一处机制和一处证据限度比较；T7与引用键一致；**明确ExPO-HM不是VLSU式三条件S-S-U输入GT**，不得为了增加覆盖而误分任务。
 

@@ -73,4 +73,4 @@
 - [MGMCF 精读](../R2_literature_extension/B3a_reading/R2B_B3a_02_MGMCF.md)
 - [DOSE 精读](../R2_literature_extension/B3a_reading/R2B_B3a_03_DOSE.md)
 - [R1 框架](../R1_taxonomy/R1_Working_Framework_DRAFT.md)
-- [P003/P019/P035 卡片目录](../../01_literature/cards/)
+- [P003/P019/P035 卡片目录](../../literature/cards)

@@ -110,6 +110,6 @@
 
 ## 来源
 - [R0 Literature_Inventory.xlsx](../R0_inventory/Literature_Inventory.xlsx)
-- [原有论文目录](../../01_literature/papers.csv)
-- [原有来源清单](../../01_literature/sources.csv)
-- [R1已有机制综合](../../02_synthesis/R1_Implicit_Expression_Mechanism_Taxonomy.md)
+- [原有论文目录](../../literature/papers.csv)
+- [原有来源清单](../../literature/sources.csv)
+- [R1已有机制综合](../../synthesis/R1_Implicit_Expression_Mechanism_Taxonomy.md)

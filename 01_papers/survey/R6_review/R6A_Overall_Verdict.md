@@ -65,11 +65,11 @@
 
 本轮确已直接阅读R5-C第1–9章、T1/T2/T7三张结构性表、R5-C移交/冲突/开放问题、R4-07/08、R5-E相关综述比较及引文门槛、R2-C/R3-A技术综合与P027卡。**A0只是总体门槛审查**；T3–T6其余表的逐条内容、全部46个BibTeX字段、正式PDF每一数字、原论文及代码逐路径重跑、SVG真实渲染**不在本次已完成范围**，必须由R6-A1～A4或R6-V继续。A0所列论文级异议均只作“补证/降级/核验”指令，未声称有论文作弊或错误结论已证。
 
-- [R6任务书](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R6_review/R6_Kickoff_and_R5C_Gate_20261109.md)
-- [R5-E相关综述对比](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R5_evidence/Related_Surveys_Comparison.md)
-- [R5-E引文门槛](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R5_evidence/R5_Citation_and_Claim_Gates.md)
-- [R4-02论文分配](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R4_writing/R4_02_Paper_Allocation.md)
-- [R4-07章节证据矩阵](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R4_writing/R4_07_Section_Claim_Evidence_Matrix.md)
-- [R2-C综合](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R2_synthesis/R2C_Cross_Domain_Synthesis.md)
-- [R3-A2技术演化](https://github.com/YuSun-WK/implicit-content-research/blob/main/03_survey/R3_evolution/R3A_Method_Evolution.md)
-- [P027 ExPO-HM正式精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_literature/cards/P027_ExPO-HM.md)
+- [R6任务书](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R6_review/R6_Kickoff_and_R5C_Gate_20261109.md)
+- [R5-E相关综述对比](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R5_evidence/Related_Surveys_Comparison.md)
+- [R5-E引文门槛](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R5_evidence/R5_Citation_and_Claim_Gates.md)
+- [R4-02论文分配](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R4_writing/R4_02_Paper_Allocation.md)
+- [R4-07章节证据矩阵](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R4_writing/R4_07_Section_Claim_Evidence_Matrix.md)
+- [R2-C综合](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R2_synthesis/R2C_Cross_Domain_Synthesis.md)
+- [R3-A2技术演化](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/survey/R3_evolution/R3A_Method_Evolution.md)
+- [P027 ExPO-HM正式精读卡](https://github.com/YuSun-WK/implicit-content-research/blob/main/01_papers/literature/cards/P027_ExPO-HM.md)

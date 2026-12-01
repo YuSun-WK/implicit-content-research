@@ -1,6 +1,6 @@
 # R8｜作者逐段审稿问题台账
 
-> 唯一活动分支：`survey/author-reading-review`；目标分支：`main`；审稿底稿：`03_survey/R7_submission/Survey_Final_Review.pdf`。本文件仅记录 **R8 作者提出的问题**，不把 R7 的上游待核事项自动转换为作者已同意的 R8 修改。
+> 唯一活动分支：`survey/author-reading-review`；目标分支：`main`；审稿底稿：`01_papers/survey/R7_submission/Survey_Final_Review.pdf`。本文件仅记录 **R8 作者提出的问题**，不把 R7 的上游待核事项自动转换为作者已同意的 R8 修改。
 
 ## 记录规则
 
@@ -59,8 +59,8 @@
 ## 2026-11-10｜第一轮作者问题：摘要—引言（R8-001至R8-011）
 
 ### 对应正文原始证据位置
-- 最新正文：`03_survey/R5_full_draft/Survey_Full_Draft.md`，摘要、§1.1、§1.2、§2.2、§8.1.1、§8.3；初始化blob `ca41af5d10d1ffac0dded435f531fbf78fbb1f55`。
-- 图1源：`03_survey/R5_full_draft/figures/F1.svg`，初始化blob `e13da1664b240ff40e8ec03a949b153fc0a72e52`。
+- 最新正文：`01_papers/survey/R5_full_draft/Survey_Full_Draft.md`，摘要、§1.1、§1.2、§2.2、§8.1.1、§8.3；初始化blob `ca41af5d10d1ffac0dded435f531fbf78fbb1f55`。
+- 图1源：`01_papers/survey/R5_full_draft/figures/F1.svg`，初始化blob `e13da1664b240ff40e8ec03a949b153fc0a72e52`。
 - §8.1.1 C2：正式文章结果引用DRInQ（ACL 2026 Main，CCF-A）与VAGUE（ICCV 2025 Main，CCF-A）等，GPT-5-Mini .56→.62 与 Sonnet-4.5 .65→.62的不同方向；仅说明实验条件相关，不是解释的因果证明 [P/H]。
 - §8.1.1 C3：VLSU（ICLR 2026，CCF-A）的同模型提示实验报告Borderline与Unsafe拒答比例同时变动 [P]。不能把“拒答下降”直接换算成风险识别漏检或有害生成比例。
 - 原始外部论文在本轮主要用于既有审稿证据对照；目前11项以表述、图示结构及编辑顺序为主，**未开展新的论文原始PDF再核**。涉及精确跨论文因果主张时仍须查正式原文。
@@ -118,7 +118,7 @@
 
 ## 2026-11-10｜图2—图5整套自主审稿与候选SVG（R8-012–R8-015）
 
-作者要求图2–图6整体重审并改写，但截至本轮最新 `main` 的 `03_survey/R5_full_draft/figures/` 目录**仅存在 F1.svg–F5.svg，没有 F6.svg**。因此只对实际存在的 F2–F5 作审稿与候选方案，不杜撰正式图6。对四张图统一采用可编辑 SVG 草案，尚未覆盖 GitHub 正式源文件；本地候选文件：`F2_revised.svg`–`F5_revised.svg`（本轮交付用户的附件，不是仓库正式文件）。
+作者要求图2–图6整体重审并改写，但截至本轮最新 `main` 的 `01_papers/survey/R5_full_draft/figures/` 目录**仅存在 F1.svg–F5.svg，没有 F6.svg**。因此只对实际存在的 F2–F5 作审稿与候选方案，不杜撰正式图6。对四张图统一采用可编辑 SVG 草案，尚未覆盖 GitHub 正式源文件；本地候选文件：`F2_revised.svg`–`F5_revised.svg`（本轮交付用户的附件，不是仓库正式文件）。
 
 | 编号 | 章节/原图 | 类别 | 核心问题 | 审稿结论与候选替换 | 状态 | 正文/SVG commit |
 |---|---|---|---|---|---|---|
@@ -199,7 +199,7 @@
 
 - 作者明确要求“重新审一遍、修改一遍”，本轮已完成七张表的全面审稿并形成完整候选替换稿。
 - **正式T1–T7文件尚未覆盖；所有七项仍为OPEN，等待作者确认。**
-- 本轮仅新增/更新R8审稿材料，不修改`03_survey/R5_full_draft/tables/`、正文引导句、`build.cjs`或R7 PDF。
+- 本轮仅新增/更新R8审稿材料，不修改`01_papers/survey/R5_full_draft/tables/`、正文引导句、`build.cjs`或R7 PDF。
 - 作者确认“定稿全部表格”后，才将候选写入正式T1–T7并同步引导句、排版源和台账；仍不合并main、不生成正式PDF。
 
 
@@ -239,7 +239,7 @@
 - 表格专属排版与R8构建：`d2080c7784119f0e1b0efc0b28e8ab8482afb7ae`；分页调整：`958ed67d7c6bc35eaddf36129006092a2e23253a`。
 - 摘要最后的风险“拒答”与“漏检”指标区分修订：`9086f211c313f4d30682ca0415947106ff24ee7d`。
 - 经CI构建并提交R8正式审阅PDF：`8d5031a50741dec1cd02839022be22f534aebd45`（PDF 43页，5图7表，50条有序参考文献）；已在本轮独立抽取PDF文本，并针对图表页与首页、末页做视觉检查。
-- PDF路径：`03_survey/R8_submission/Survey_R8_Review.pdf`；固定R7底稿仍在原路径保留，不覆盖。当前PR #70继续保持Draft；未合并main。
+- PDF路径：`01_papers/survey/R8_submission/Survey_R8_Review.pdf`；固定R7底稿仍在原路径保留，不覆盖。当前PR #70继续保持Draft；未合并main。
 
 注意：这里的VERIFIED表示**综述修改已经实施且PDF中可核对**，不意味着AUTALIC/VLSU/ThinkingGuard等尚未解决的原始论文版本与数据证据问题已经被实证排除。它们仍按`R7_Open_Issues.md`和`Bibliography_Conflicts.md`保留。
 
@@ -301,6 +301,6 @@
 
 ## R8-027–R8-030｜正式PDF验收完成（2026-11-10）
 
-最新有效状态：**VERIFIED**（覆盖此前OPEN与APPLIED历史记录）。经GitHub Actions [run #42831104329](https://github.com/YuSun-WK/implicit-content-research/actions/runs/42831104329)成功构建并提交新版PDF：`03_survey/R8_submission/Survey_R8_Full_Rewrite.pdf`，46页，文献[1]–[50]依次各出现一次；目录九章，图1–图5和表1–表7完整；旧附录A代码清单标题及旧第9章执行议程标题不再出现。工作区中的代码静态证据依旧保留在原归档材料中，不暗示原论文漏洞已经实证确认。
+最新有效状态：**VERIFIED**（覆盖此前OPEN与APPLIED历史记录）。经GitHub Actions [run #42831104329](https://github.com/YuSun-WK/implicit-content-research/actions/runs/42831104329)成功构建并提交新版PDF：`01_papers/survey/R8_submission/Survey_R8_Full_Rewrite.pdf`，46页，文献[1]–[50]依次各出现一次；目录九章，图1–图5和表1–表7完整；旧附录A代码清单标题及旧第9章执行议程标题不再出现。工作区中的代码静态证据依旧保留在原归档材料中，不暗示原论文漏洞已经实证确认。
 
 本轮还下载了真实PDF，用PyMuPDF检查正文关键标题、整本文本覆盖及图/表位置，抽查第1、31、32、35、36、38（横向表7）、39、40、41、42、43、46页的实际渲染，未发现明显图表裁切、空白页或单条参考文献孤立末页。PDF SHA-256：`c76b40a3882d2e445c44e45bd0740f90950f375a6779b4f5b8453c40adb19958`。本次视觉检查为重点页抽查，不代表目标期刊最终校样或原始论文逐篇复证。

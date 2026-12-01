@@ -4,9 +4,9 @@
 本文件只记录审核与修订任务，不直接改写R4工作分支、R3已定稿或原始91篇索引。
 
 ## 1. 已检查的真实状态
-- `main` 中 `03_survey/R3_evolution/` 已有 R3-A1/A2/A3/A4相关定稿和R4 readiness；`03_survey/R3_targeted_reading/` 已有AUTALIC、MCIB及双篇综合定稿。PR #50、#51、#52均已合并。
+- `main` 中 `01_papers/survey/R3_evolution/` 已有 R3-A1/A2/A3/A4相关定稿和R4 readiness；`01_papers/survey/R3_targeted_reading/` 已有AUTALIC、MCIB及双篇综合定稿。PR #50、#51、#52均已合并。
 - **R4工作分支**：`survey/r4-outline-paper-map-figures-review-20261108`，HEAD `4dea686d0187273bfd41be7ca7a3043558ec7bf8`。R4尚未并入main；截至本次核验，GitHub PR列表无专门R4 PR。
-- 该分支 `03_survey/R4_writing/` 共6份文件：
+- 该分支 `01_papers/survey/R4_writing/` 共6份文件：
   1. `R4_01_Formal_Outline.md`：8主体章节+第9章结语、RQ与篇幅；
   2. `R4_02_Paper_Allocation.md`：91篇候选（59+32）按唯一主讲章节配置；
   3. `R4_03_Figures_and_Tables.md`：6张图、8张表工单；

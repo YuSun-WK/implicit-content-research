@@ -38,7 +38,7 @@ ExPO-HM（ICLR2026 Main，CCF-A）的完整配置74.5／81.1和RA-HMD80.2来自�
 
 ## 3. 实际检查与保护性比较
 
-运行`python 03_survey/R6_fix_r1/verify_r1.py`返回：
+运行`python 01_papers/survey/R6_fix_r1/verify_r1.py`返回：
 
 ```text
 PASS: main text/Bib/manual references/inventory = 49 unique keys

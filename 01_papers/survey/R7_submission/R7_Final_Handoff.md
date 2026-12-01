@@ -4,7 +4,7 @@
 
 基于最新 main `ecd1973774a50f74b994f2e6435343fad0024882` 创建独立 R7 分支。正式通用 A4 PDF 43 页，保留九章、第 8 章 C1–C3、五张矢量图、七张表、附录 A/B 和 50 条参考文献；T7 独立横向两页。原 R5 科学源未更改。排版工程、CSL 和依赖锁文件随稿提交。未合并 PR。
 
-正式构建命令：在 `03_survey/R7_submission/source/` 运行 `npm ci && npx playwright install --with-deps chromium && REQUIRE_PANDOC=1 npm run build`；需预装 Pandoc 和 Noto CJK 字体。CI 已用 Pandoc citeproc 编排 50 条文献。构建路径跨平台相对定位，不使用本机 Edge 路径。
+正式构建命令：在 `01_papers/survey/R7_submission/source/` 运行 `npm ci && npx playwright install --with-deps chromium && REQUIRE_PANDOC=1 npm run build`；需预装 Pandoc 和 Noto CJK 字体。CI 已用 Pandoc citeproc 编排 50 条文献。构建路径跨平台相对定位，不使用本机 Edge 路径。
 
 ## 验收结论
 

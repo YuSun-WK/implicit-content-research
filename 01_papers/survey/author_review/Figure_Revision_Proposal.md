@@ -2,7 +2,7 @@
 
 **审查日期：** 2026-11-10  
 **正式基线：** main `9e91709a11f3f3da9712fcd482f9ec09e22f5d3a`  
-**正式图件：** `03_survey/R5_full_draft/figures/F1.svg`–`F5.svg`  
+**正式图件：** `01_papers/survey/R5_full_draft/figures/F1.svg`–`F5.svg`  
 **关联正文：** 图1 §1.1、图2 §2.2、图3 §4.1、图4 §6.5、图5 §7.4。
 
 ## 图号核对
@@ -67,4 +67,4 @@ main 正式正文和 figures 目录只有 F1–F5，共五张图，**没有图6*
 
 ## R8最终应用附注
 
-作者已要求将该窗口全部讨论应用至正式PDF。F1–F5按照已讨论的学术结构与第二版紧凑视觉原则重制为可编辑SVG并替换在R8分支的`03_survey/R5_full_draft/figures/`；五条正文图注同步更新，新PDF由CI生成：`03_survey/R8_submission/Survey_R8_Review.pdf`。版面已渲染抽查，但这不改变R7固定阅读稿或main内容。早期提案中的“OPEN/候选”等字样属于历史记录，最新状态VERIFIED见Issue Ledger。
+作者已要求将该窗口全部讨论应用至正式PDF。F1–F5按照已讨论的学术结构与第二版紧凑视觉原则重制为可编辑SVG并替换在R8分支的`01_papers/survey/R5_full_draft/figures/`；五条正文图注同步更新，新PDF由CI生成：`01_papers/survey/R8_submission/Survey_R8_Review.pdf`。版面已渲染抽查，但这不改变R7固定阅读稿或main内容。早期提案中的“OPEN/候选”等字样属于历史记录，最新状态VERIFIED见Issue Ledger。
