@@ -166,15 +166,18 @@ def main(root):
     stub.write_text('#!/bin/sh\nif [ -e "'+str(stub_dir/'first_failed')+'" ]; then exit 0; fi\ntouch "'+str(stub_dir/'first_failed')+'"\nexit 17\n')
     stub.chmod(0o755)
     env=os.environ.copy();env['PATH']=str(stub_dir)+os.pathsep+env.get('PATH','')
-    for expected_status in ('FAILED','QUEUED','ALREADY_QUEUED'):
+    for expected_status in ('FAILED','QUEUED'):
         call('notify','--dir',success,'--codex-thread','synthetic-thread',env=env)
         ledger=json.loads((success/'notification_receipts.json').read_text())
         assert ledger['attempts'][-1]['status']==expected_status
+    prior_attempts=len(ledger['attempts'])
+    call('notify','--dir',success,'--codex-thread','synthetic-thread',env=env)
+    assert len(json.loads((success/'notification_receipts.json').read_text())['attempts'])==prior_attempts
     event_id=json.loads((success/'notification_event.json').read_text())['event_id']
     call('ack','--dir',success,'--channel','codex','--event-id',event_id)
     call('notify','--dir',success,'--codex-thread','synthetic-thread',env=env)
     assert json.loads((success/'notification_receipts.json').read_text())['attempts'][-1]['status']=='CONSUMED'
-    results['codex_retry_idempotence']=['FAILED','QUEUED','ALREADY_QUEUED','CONSUMED']
+    results['codex_retry_idempotence']=['FAILED','QUEUED','SKIPPED','CONSUMED']
     for name,content in [('secret.txt','api_key=abcdefghijklmnop12345'),('private_path.txt','/home/ubuntu/private/file'),('weights.pt','text bytes')]:
         p=root/name;p.write_text(content)
         try:core.scan_upload(p)

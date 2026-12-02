@@ -13,7 +13,7 @@
 
 ## 2. 待处理与边界
 
-- **Windows 通知 BLOCKED**：服务器 Samba `[share]` 和 TCP 445 已核验，脚本与安全事件已放在共享队列。服务器无法确认 Windows 桌面实际弹窗、提示音或用户回执。普通模式的 `DISPLAY_REQUESTED` 仅表示 Windows API 请求，只有 `-ConfirmDisplay` 后用户选择 Yes 才写 `USER_CONFIRMED`。异常退出在弹窗与回执之间可能重显同一事件；已有回执后按 event_id 去重。离线重连补发逻辑已实现，桌面端尚未实测。
+- **Windows 首次桌面验收 PASS，后续可靠性测试 NOT TESTED**：服务器实际读取 Samba QA 事件及 ACK，event_id 与 run 内事件相符，`USER_CONFIRMED` 时间 `2026-12-02T06:17:50.3783421Z`，只找到一份 ACK。离线补发事件已预置，去重、异常退出和网络恢复仍待 Windows 实测；日常 `DISPLAY_REQUESTED` 不等于用户实际看见。
 - **R8 PDF 构建 PASS**：新增只读 GitHub Actions QA，仓库权限为 `contents: read`，不自动 commit/push，也不覆盖历史 PDF。本轮 Actions 已成功完成，详见下节；旧 GPU 服务器的 Chromium 下载故障不再阻止采用 Actions 路径。
 - **正式 GPU 研究任务 NOT TESTED**：本轮按指令不加载真实模型或运行真实样本。真实 5–10 样本/2–5 optimizer step smoke、梯度/显存/保存、科学指标与多 worker 都尚未验收。多 worker 启动被工具禁止；GPU 预留只能协调本工具的任务，并通过 `nvidia-smi` 拒绝已占用资源，不替代人工确认其他科研进程的 GPU 计划。
 - **真实科研归档 NOT TESTED**：PR #84 仅验证合成路径。实际项目还需人工核对许可、脱敏、task approval、模型/数据来源与独立 Draft PR。`publish` 拒绝未经批准的项目名或敏感文件，不能将合成数字作为研究结果。
@@ -24,13 +24,13 @@
 
 ## 4. 需要用户本人完成
 
-在 Windows 桌面按 `windows_notification_client_guide_zh.md` 的命令连接 Samba 共享，运行 `-Once -ConfirmDisplay`，确认弹窗与提示音，并提供 `37d243811506a872cac1c707.ack.json` 的 `USER_CONFIRMED` 结果或失败现象。之后如需持续桌面通知，运行指南中的循环命令；尚未安装自启动服务。
+首次弹窗/声音已由用户完成并获服务器侧 ACK 核验，不需重测。后续只需按更新的 `windows_notification_client_guide_zh.md` 对预置离线事件运行两次客户端，回传 ACK 与第二次去重结果；异常退出、网络恢复及资源占用需另行实测。
 
 ## 5. 正式启用与合并判断
 
-**不建议正式启用自动研究运行或自动删除。** 目录、CPU runner、独立 tmux、SSH 断线、全局规范、Codex 自动恢复和合成 GitHub 归档已有真实测试证据；Windows 桌面闭环及首个批准科研项目的 GPU smoke 未齐。V1.1 可用于继续做合成 QA 与准备已批准任务，不能把合成 PASS 推广为真实 GPU 科学运行通过。
+**不建议正式启用自动研究运行或自动删除。** 首次 Windows 桌面确认已通过，CPU 合成通知生命周期与服务器盘点亦通过；离线/异常/网络端到端及首个批准科研项目的 GPU smoke 仍未齐。V1.1 可用于合成 QA 和准备已批准任务，不能把合成 PASS 推广为真实 GPU 科学运行通过。
 
-**PR #83 暂不满足合并 main 的条件，保持 Draft。** 先收齐 Windows 用户确认，再在首个用户批准的新项目中验收真实 GPU smoke 与归档；如仍有失败，按 acceptance matrix 保留 BLOCKED/FAIL 和恢复步骤，不伪造成功。
+**PR #83 暂不满足合并 main 的条件，保持 Draft。** 待补齐 Windows 可靠性实测和首个用户批准项目的真实 GPU smoke/归档；旧目录迁移另需用户确认，不与本次代码验收混淆。
 
 ## 6. 证据索引
 
@@ -40,3 +40,13 @@
 - `researchops_v11_agents_evidence.json`：三个启动目录的全局规范加载。
 - `researchops_v11_archive_evidence.json`：Draft PR #84 与远端 SHA。
 - `researchops_v11_cleanup_evidence.json`：dry run、远端/依赖/打开文件/软链接边界。
+
+## 7. V1.1-Final 服务器盘点与通知生命周期（2026-12-02）
+
+- 服务器已盘点 73 项路径/类别，详情见 `server_asset_inventory_20261202.md` 与 CSV。旧 `/home/ubuntu/data/project/implicit-content-research` 是 PR #83 主 Git clone，约 37.1 MB；不是本轮重新创建，没有在旧目录开展新科研实验。它与 `my_project` 并存，是因为 V1 仅建立新科研根目录，尚未迁移仓库工作副本。主 clone 关联 R8 detached worktree；另有 PR #84 合成归档独立 clone。
+- 实际逐文件清理本轮生成的两个 Python 字节码和五个失败启动准备文件（回归期间再次生成的字节码也已删除，不重复计入净释放），按分配块统计 **至少 118,272 B 净释放**；意外 QA `--help/` 目录也已逐文件删除，但删除前未记录块数，不计入精确释放量。未删除任何旧 clone、worktree、历史 QA、数据集、模型、正式日志或其他用户文件。待确认的候选上限约 112 MB（QA archive clone 21.6 MB、R8 worktree 73.2 MB、既有 QA 目录约 17.1 MB；后两者含待核查原始证据），不可直接批量清理。
+- 建议只新增 `my_project/repositories/` 作为正式 Git clone 位置，临时 QA 统一用现有 `researchops/` 下的明确临时子目录；无需再新增顶层 `tmp/`。迁移旧 clone 前先提交本轮变更、核对进程/路径、修复 Git linked worktree 元数据与 QA clone origin。Samba 通知共享仍保留原位置，避免破坏 Windows UNC；本轮没有创建提议目录或执行正式迁移。
+- 通知维护复用 `researchops.py notification-maintain`，默认 dry run，7 天可配置。正式任务须显式规定 Windows 有效 ACK；只有合法终态、Windows ACK、Codex CONSUMED、结果审计、GitHub 远端核验、无依赖、保留期到且时钟正常才清理共享队列事件和 ACK，run 内原始证据保留。单个 SQLite 历史库保留去重/审计摘要，已清理 ID 拒绝重发。合成 QA 独立测试删除 1 组（361 B）、保留 10 组，重复清理 0；正式科研文件 `cleanup --apply` 仍禁用。新通知或归档核验可顺带触发维护，未安装常驻服务。
+- Windows 客户端更新为默认 15 秒轮询，网络异常退避至 300 秒，单实例 Mutex，通知对象释放，最多 10000 个已完成 ID 内存缓存，避免重复读取 ACK，不调用大模型且不写持续日志。未获得 Windows CPU/内存实测数值；性能风险主要在未完成事件积压或长时间共享不可用，仍需用户端采样。
+- PR #84 合成树实际 14 个文件（13 个来源文件加 inventory），PR #83 保存流程和远端核验摘要。建议证据审阅完成后再决定关闭 PR #84 和删除测试分支；本轮保留。
+- 详细清理、迁移及需批准事项见 `cleanup_migration_plan_20261202.csv`；Windows 初次 ACK 和合成生命周期证据见 `researchops_notification_final_evidence_20261202.json`。

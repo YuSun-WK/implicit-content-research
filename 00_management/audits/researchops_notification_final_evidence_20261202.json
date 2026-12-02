@@ -1,0 +1,57 @@
+{
+  "checked_at_utc": "2026-12-02T06:45:40.009137+00:00",
+  "windows_initial": {
+    "event_id": "37d243811506a872cac1c707",
+    "server_event_path": "/home/ubuntu/data/samba_share/researchops_notifications/v11_qa/37d243811506a872cac1c707.json",
+    "server_ack_path": "/home/ubuntu/data/samba_share/researchops_notifications/v11_qa/37d243811506a872cac1c707.ack.json",
+    "event_run_id": "qa_success",
+    "event_state": "SUCCEEDED",
+    "event_matches_run_record": true,
+    "ack_matches_event": true,
+    "ack_status": "USER_CONFIRMED",
+    "ack_channel": "windows",
+    "received_at": "2026-12-02T06:17:50.3783421Z",
+    "matching_queue_files": 2,
+    "duplicate_ack_files": 0,
+    "result": "PASS",
+    "server_ledger_status": "USER_CONFIRMED"
+  },
+  "lifecycle_synthetic": {
+    "cases": [
+      "complete",
+      "no_windows",
+      "no_codex",
+      "no_archive",
+      "too_new",
+      "no_policy",
+      "malformed",
+      "no_audit",
+      "future_clock",
+      "symlink_event",
+      "dependent"
+    ],
+    "dry_run_deleted": 0,
+    "apply_deleted": 1,
+    "apply_retained": 10,
+    "apply_released_bytes": 361,
+    "second_apply_deleted": 0,
+    "tombstone_count": 1,
+    "result": "PASS",
+    "evidence_root": "/home/ubuntu/data/my_project/researchops/qa_notification_lifecycle_final7_20261202/queue",
+    "ack_bom_covered": true,
+    "symlink_clock_dependency_audit_covered": true,
+    "dry_run_no_lock_created": true
+  },
+  "windows_followup": {
+    "offline_reconnect": "PENDING_WINDOWS",
+    "duplicate_event": "PENDING_WINDOWS",
+    "abnormal_exit": "PENDING_WINDOWS",
+    "network_unavailable": "PENDING_WINDOWS",
+    "cpu_memory_measurement": "NOT_MEASURED"
+  },
+  "runner_regression": {
+    "cases": 23,
+    "status": "PASS",
+    "root": "/home/ubuntu/data/my_project/researchops/qa_v11_final_retention6_20261202"
+  }
+}

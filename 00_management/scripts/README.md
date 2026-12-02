@@ -29,6 +29,14 @@ python3 researchops.py ack --dir runs/run_001 --channel codex --event-id EVENT_I
 
 Windows 端见 `windows_notification_client_guide_zh.md`；队列 JSON 的唯一 event_id 与 ACK 防重复，离线保留。`codex queue --resume` 只在任务指定会话且已验证 CLI 支持时使用；返回 0 是排队，`codex_consumed_ack.json` 才是实际消费。失败可重新执行 notify，成功排队默认不再发送第二次。
 
+正式任务若配置 Windows 通知，必须显式指定 `notifications.windows_ack` 为 `DISPLAY_REQUESTED` 或 `USER_CONFIRMED`；日常自动通知可用前者，不能据此宣称用户实际看见。`notifications.maintenance_config` 可指向服务器本地配置（包含 `queue`、`run_root`、`dependency_index`、`retention_days`），这样每次通知和远端归档核验后顺带检查旧通知。服务器现有配置位于 `my_project/registry/notification_maintenance.json`。也可手动运行：
+
+```bash
+python3 researchops.py notification-maintain --queue /home/ubuntu/data/samba_share/researchops_notifications --run-root /home/ubuntu/data/my_project --dependency-index /home/ubuntu/data/my_project/registry/notification_dependencies.json
+```
+
+默认 dry run；明确加 `--apply` 后仍需合法终态、匹配的 Windows/Codex 回执、结果审计、已核验归档、无其他任务依赖及默认 7 天保留期。仅删除共享队列事件与 ACK；run 证据保留。已清理 ID 记入单个 SQLite 历史库，重复通知被拒绝。合成 QA 使用 `notification_archive.json` 标记证据已归档；该标记不得替代正式任务的 GitHub `publish_receipt.json`。队列维护与正式实验文件 `cleanup` 是独立安全边界。
+
 `publish` 从显式 allowlist 清单把代码、配置、任务、日志、smoke、manifest、终态、原始与汇总指标、预测、验证、中文报告复制到隔离 checkout，先拒绝权重、原始图像、大文件、凭据和私有绝对路径，再提交独立分支、推送。使用 GitHub 连接器建立 Draft PR；通过 PR 快照、远端 ref 快照、commit SHA 和每个文件哈希运行 `publish --verify`。若 SSH 推送回执断线而远端已成功，使用 `publish --recover` 加远端 ref 快照恢复，不重复提交。V1.1 合成流程已在独立 Draft PR 验收，正式任务仍需人工检查许可和脱敏。
 
 `cleanup` 默认 dry run，要求已结束且科学验证通过、Draft PR 远端核验、依赖索引、无运行进程及显式 `tmp/` 或 `cache/` allowlist，逐文件检查软链接、越界、打开的文件描述符与依赖引用。正式 `research` 模式的 `--apply` 仍被禁止；只在合成 QA 中实测删除。不得清理共享数据、模型、正式日志、代码、指标和未上传证据。

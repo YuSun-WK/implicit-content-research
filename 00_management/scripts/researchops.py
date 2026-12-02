@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """ResearchOps V1.1: conservative single-worker runner; no implicit research execution."""
 import argparse
+from contextlib import nullcontext
 import csv
+import fcntl
 from datetime import datetime, timezone
 import hashlib
 import importlib.metadata
@@ -12,6 +14,7 @@ from pathlib import Path
 import re
 import shutil
 import signal
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -23,7 +26,7 @@ def now():
 
 
 def read(path):
-    return json.loads(Path(path).read_text(encoding="utf-8"))
+    return json.loads(Path(path).read_text(encoding="utf-8-sig"))
 
 
 def atomic(path, value):
@@ -76,6 +79,9 @@ def spec_check(spec):
             raise ValueError(f"explicit {key} argv required")
     if spec["command"] == spec["smoke_command"]:
         raise ValueError("smoke_command must differ from formal command")
+    notifications = spec.get("notifications", {})
+    if spec["mode"] == "research" and notifications.get("windows_queue") and notifications.get("windows_ack") not in ("DISPLAY_REQUESTED", "USER_CONFIRMED"):
+        raise ValueError("notifications.windows_ack must explicitly state the valid Windows receipt")
     if not isinstance(spec.get("cwd"), str) or not Path(spec["cwd"]).is_dir():
         raise ValueError("cwd must exist")
     if not isinstance(spec.get("timeout_seconds"), (int, float)) or spec["timeout_seconds"] <= 0:
@@ -366,7 +372,7 @@ def worker(args):
                  "state": state, "created_at": now(), "run_dir": str(run_dir.resolve())}
         atomic(run_dir / "notification_event.json", event)
         destinations = spec.get("notifications", {})
-        if destinations: notify(argparse.Namespace(dir=str(run_dir), windows_queue=destinations.get("windows_queue"), codex_thread=destinations.get("codex_thread"), resume=False))
+        if destinations: notify(argparse.Namespace(dir=str(run_dir), windows_queue=destinations.get("windows_queue"), codex_thread=destinations.get("codex_thread"), resume=False, maintenance_config=destinations.get("maintenance_config")))
         return 0 if state == "SUCCEEDED" else 1
     finally:
         release_gpu(lock_path, run_dir)
@@ -402,6 +408,8 @@ def launch(args):
         shutil.copyfile(args.smoke, run_dir / "smoke_test.json")
         shutil.copyfile(Path(sm["smoke_dir"]) / "smoke.log", run_dir / "smoke.log")
         atomic(run_dir / "launch_preflight.json", fresh)
+        if spec.get("notifications", {}).get("windows_ack"):
+            atomic(run_dir / "notification_policy.json", {"windows_ack": spec["notifications"]["windows_ack"]})
         if lock_path: atomic(run_dir / "gpu_reservation_path.json", {"path": str(lock_path)})
         atomic(run_dir / "run_manifest.json", {"run_id": args.run_id, "created_at": now(), "spec_sha256": digest(args.spec),
                "git": fresh["git"], "config": fresh["config"], "inputs": fresh["inputs"], "model": fresh["model"],
@@ -478,6 +486,33 @@ def validate(args):
     return 0 if report["scientific_validation_passed"] and report["startup_health_passed"] else 1
 
 
+def queue_windows_event(queue, event):
+    if not queue.is_dir() or queue.is_symlink(): raise ValueError("Windows queue must be a verified existing directory")
+    lock_path = queue / ".notification_maintenance.lock"
+    if lock_path.is_symlink(): raise ValueError("notification lock symlink")
+    with open(lock_path, "a+") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        history = queue / "notification_history.sqlite3"
+        if history.is_symlink(): raise ValueError("notification history symlink")
+        if history.exists():
+            with sqlite3.connect(f"file:{history}?mode=ro", uri=True) as db:
+                if db.execute("SELECT 1 FROM cleaned_events WHERE event_id=?", (event["event_id"],)).fetchone():
+                    raise ValueError("event already cleaned; refusing duplicate delivery")
+        target = queue / (event["event_id"] + ".json")
+        if target.is_symlink(): raise ValueError("notification event symlink")
+        if not target.exists(): atomic(target, event)
+        elif read(target) != event: raise ValueError("event id collision")
+        ack = queue / (event["event_id"] + ".ack.json")
+        if ack.is_symlink(): raise ValueError("notification ACK symlink")
+        if ack.is_file():
+            try:
+                content = read(ack)
+                if content.get("event_id") == event["event_id"] and content.get("channel") == "windows" and content.get("status") in ("DISPLAY_REQUESTED", "USER_CONFIRMED"):
+                    return content["status"]
+            except (ValueError, json.JSONDecodeError): pass
+        return "QUEUED"
+
+
 def notify(args):
     run_dir = Path(args.dir)
     event = read(run_dir / "notification_event.json")
@@ -485,27 +520,18 @@ def notify(args):
     ledger = read(ledger_path) if ledger_path.exists() else {"event_id": event["event_id"], "attempts": []}
     if ledger["event_id"] != event["event_id"]: raise ValueError("notification event mismatch")
     if args.windows_queue:
-        queue = Path(args.windows_queue)
-        if not queue.is_dir() or queue.is_symlink(): raise ValueError("Windows queue must be a verified existing directory")
-        target = queue / (event["event_id"] + ".json")
-        if not target.exists(): atomic(target, event)
-        elif read(target) != event: raise ValueError("event id collision")
-        ack = queue / (event["event_id"] + ".ack.json")
-        valid_ack = False
-        if ack.is_file():
-            try:
-                content = read(ack)
-                valid_ack = content.get("event_id") == event["event_id"] and content.get("status") in ("DISPLAY_REQUESTED", "USER_CONFIRMED")
-            except (ValueError, json.JSONDecodeError): pass
-        ledger["attempts"].append({"channel": "windows", "time": now(), "status": ("USER_CONFIRMED" if valid_ack and content.get("status") == "USER_CONFIRMED" else "DISPLAY_REQUESTED" if valid_ack else "QUEUED"), "event_id": event["event_id"]})
+        win_status = queue_windows_event(Path(args.windows_queue), event)
+        if not any(x.get("channel") == "windows" and x.get("status") == win_status for x in ledger["attempts"]):
+            ledger["attempts"].append({"channel": "windows", "time": now(), "status": win_status, "event_id": event["event_id"]})
     if args.codex_thread:
         ack = run_dir / "codex_consumed_ack.json"
         consumed = ack.is_file() and read(ack).get("event_id") == event["event_id"]
         prior = any(x.get("channel") == "codex" and x.get("status") in ("QUEUED", "CONSUMED") for x in ledger["attempts"])
         if consumed:
-            ledger["attempts"].append({"channel": "codex", "time": now(), "status": "CONSUMED"})
+            if not any(x.get("channel") == "codex" and x.get("status") == "CONSUMED" for x in ledger["attempts"]):
+                ledger["attempts"].append({"channel": "codex", "time": now(), "status": "CONSUMED"})
         elif prior:
-            ledger["attempts"].append({"channel": "codex", "time": now(), "status": "ALREADY_QUEUED"})
+            pass
         else:
             command = ["codex", "queue", "--thread", args.codex_thread,
                        "--message", f"ResearchOps event {event['event_id']}: run {event['run_id']} reached {event['state']}. Audit terminal_status.json and validation_report.json in {event['run_dir']}; then record consume ACK for this event."]
@@ -517,7 +543,20 @@ def notify(args):
                                            "resume_requested": getattr(args, "resume", False), "resume_warning": "failed resume" in proc.stderr.lower()})
             except (OSError, subprocess.TimeoutExpired):
                 ledger["attempts"].append({"channel": "codex", "time": now(), "status": "FAILED", "reason": "queue command unavailable or timed out"})
+    ledger["attempts"] = ledger["attempts"][-100:]
     atomic(ledger_path, ledger)
+    if args.windows_queue and getattr(args, "maintenance_config", None):
+        try:
+            config_path = Path(args.maintenance_config)
+            if not config_path.is_file() or config_path.is_symlink(): raise ValueError("maintenance config unavailable")
+            config = read(config_path)
+            if Path(config["queue"]).resolve() != Path(args.windows_queue).resolve(): raise ValueError("maintenance queue mismatch")
+            notification_maintain(argparse.Namespace(queue=args.windows_queue, run_root=config["run_root"],
+                dependency_index=config["dependency_index"], retention_days=config.get("retention_days", 7), apply=True))
+        except (OSError, ValueError, KeyError, TypeError, sqlite3.Error) as exc:
+            ledger["attempts"].append({"channel": "maintenance", "time": now(), "status": "FAILED", "reason": str(exc)[:200]})
+            ledger["attempts"] = ledger["attempts"][-100:]
+            atomic(ledger_path, ledger)
     print(json.dumps(ledger["attempts"][-2:], ensure_ascii=False))
     return 0
 
@@ -543,6 +582,152 @@ def file_in_use(path):
                 except OSError: continue
         except OSError: continue
     return False
+
+
+def notification_maintain(args):
+    """Conservative queue-only cleanup. Run evidence is never removed here."""
+    def safe_record(path):
+        return read(path) if path.is_file() and not path.is_symlink() else {}
+    queue = Path(args.queue)
+    root = Path(args.run_root).resolve()
+    if not queue.is_dir() or queue.is_symlink() or not root.is_dir() or root.is_symlink():
+        raise ValueError("verified queue and run root required")
+    if args.retention_days < 0: raise ValueError("negative retention")
+    db_path = queue / "notification_history.sqlite3"
+    if db_path.is_symlink(): raise ValueError("history symlink")
+    report = {"time": now(), "dry_run": not args.apply, "retention_days": args.retention_days,
+              "deleted": [], "retained": [], "released_bytes": 0}
+    lock_path = queue / ".notification_maintenance.lock"
+    if lock_path.is_symlink(): raise ValueError("lock symlink")
+    lock_context = open(lock_path, "a+") if args.apply or lock_path.exists() else nullcontext(None)
+    with lock_context as lock:
+        if lock: fcntl.flock(lock, fcntl.LOCK_EX)
+        db = sqlite3.connect(db_path) if args.apply else (sqlite3.connect(f"file:{db_path}?mode=ro", uri=True) if db_path.exists() else None)
+        try:
+            if args.apply:
+                db.execute("CREATE TABLE IF NOT EXISTS cleaned_events (event_id TEXT PRIMARY KEY, run_id TEXT NOT NULL, final_state TEXT NOT NULL, windows_status TEXT NOT NULL, codex_status TEXT NOT NULL, github_status TEXT NOT NULL, completed_at TEXT NOT NULL, cleaned_at TEXT NOT NULL, reason TEXT NOT NULL)")
+                db.commit()
+            tombstones = {}
+            if db:
+                try: tombstones = {r[0]: (r[1], r[2]) for r in db.execute("SELECT event_id,run_id,final_state FROM cleaned_events")}
+                except sqlite3.OperationalError: pass
+            for event_file in sorted(queue.glob("*.json")):
+                event_id = event_file.stem
+                if not re.fullmatch(r"[a-f0-9]{24}", event_id): continue
+                ack_file = queue / (event_id + ".ack.json")
+                reasons = []
+                win = {}
+                if event_file.is_symlink() or ack_file.is_symlink(): reasons.append("symlink")
+                if reasons:
+                    report["retained"].append({"event_id": event_id, "state": "FAILED", "reasons": reasons})
+                    continue
+                try:
+                    event = read(event_file)
+                    if event.get("event_id") != event_id: reasons.append("event id mismatch")
+                    run_dir = Path(event.get("run_dir", "/"))
+                    if (not run_dir.is_absolute() or ".." in run_dir.parts or run_dir.is_symlink()
+                        or not (run_dir.resolve() == root or root in run_dir.resolve().parents)
+                        or any(parent.is_symlink() for parent in (run_dir, *run_dir.parents) if parent != root and root in parent.parents)):
+                        raise ValueError("run outside root or symlink")
+                    run_event = run_dir / "notification_event.json"
+                    if not run_event.is_file() or run_event.is_symlink() or read(run_event) != event: reasons.append("run event mismatch")
+                    terminal = safe_record(run_dir / "terminal_status.json")
+                    if terminal.get("state") not in ("SUCCEEDED", "FAILED", "INCOMPLETE", "INTERRUPTED", "TIMED_OUT"): reasons.append("no legal terminal")
+                    worker_status_path = run_dir / "worker" / "worker_status.json"
+                    if worker_status_path.is_symlink(): reasons.append("worker status symlink")
+                    elif worker_status_path.is_file() and alive(read(worker_status_path)): reasons.append("worker still running")
+                    policy_path = run_dir / "notification_policy.json"
+                    policy = safe_record(policy_path)
+                    required = policy.get("windows_ack")
+                    if required not in ("DISPLAY_REQUESTED", "USER_CONFIRMED"): reasons.append("missing valid notification policy")
+                    win = safe_record(ack_file)
+                    if win.get("event_id") != event_id or win.get("channel") != "windows" or win.get("status") != required: reasons.append("Windows ACK incomplete")
+                    codex_path = run_dir / "codex_consumed_ack.json"
+                    codex = safe_record(codex_path)
+                    if codex.get("event_id") != event_id or codex.get("status") != "CONSUMED": reasons.append("Codex ACK incomplete")
+                    validation = safe_record(run_dir / "validation_report.json")
+                    if validation.get("scientific_validation_passed") is not True: reasons.append("result audit incomplete")
+                    spec = safe_record(run_dir / "spec.json")
+                    if spec.get("mode") == "synthetic":
+                        archive = safe_record(run_dir / "notification_archive.json")
+                        if archive.get("event_id") != event_id or archive.get("archived") is not True: reasons.append("QA evidence not archived")
+                        archive_status = "QA_ARCHIVED"
+                        archive_time = archive.get("archived_at")
+                    else:
+                        receipt = safe_record(run_dir / "publish_receipt.json")
+                        if receipt.get("verified") is not True or receipt.get("draft_pr") is not True: reasons.append("GitHub archive not verified")
+                        archive_status = "GITHUB_VERIFIED" if receipt.get("verified") is True else "UNVERIFIED"
+                        archive_time = receipt.get("verified_at")
+                    index = read(args.dependency_index) if args.dependency_index and Path(args.dependency_index).is_file() else {}
+                    if not args.dependency_index or not Path(args.dependency_index).is_file(): reasons.append("dependency index missing")
+                    if event_id in index.get("referenced_event_ids", []): reasons.append("other task dependency")
+                    timestamps = [datetime.fromisoformat(str(x).replace("Z", "+00:00")) for x in (win.get("received_at"), codex.get("time"), archive_time) if x]
+                    if len(timestamps) != 3: reasons.append("ACK/archive time missing")
+                    else:
+                        completed = max(timestamps)
+                        age = (datetime.now(timezone.utc) - completed).total_seconds()
+                        if age < 0: reasons.append("server clock precedes completion")
+                        if age < args.retention_days * 86400: reasons.append("retention not elapsed")
+                    identities = [(p.stat().st_dev, p.stat().st_ino, p.stat().st_size, p.stat().st_mtime_ns) for p in (event_file, ack_file) if p.is_file()]
+                    if not reasons and any(file_in_use(p) for p in (event_file, ack_file) if p.is_file()): reasons.append("file in use")
+                    if event_id in tombstones and tombstones[event_id] != (event.get("run_id"), event.get("state")):
+                        reasons.append("history collision")
+                except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
+                    reasons.append("invalid or concurrent event: " + type(exc).__name__)
+                if reasons:
+                    state = ("FAILED" if any("mismatch" in x or "invalid" in x or "symlink" in x for x in reasons) else
+                             "ARCHIVED" if reasons == ["retention not elapsed"] else
+                             "CONSUMED" if "Windows ACK incomplete" not in reasons and "Codex ACK incomplete" not in reasons and "GitHub archive not verified" in reasons else
+                             "USER_CONFIRMED" if "Codex ACK incomplete" in reasons and win.get("status") == "USER_CONFIRMED" else
+                             "DISPLAY_REQUESTED" if "Codex ACK incomplete" in reasons and win.get("status") == "DISPLAY_REQUESTED" else
+                             "QUEUED")
+                    report["retained"].append({"event_id": event_id, "state": state, "reasons": reasons})
+                    continue
+                if not args.apply:
+                    report["retained"].append({"event_id": event_id, "state": "CLEANUP_ELIGIBLE", "reasons": ["dry run; cleanup eligible"]})
+                    continue
+                # Recheck stable file identities after parsing; Windows writes ACK by rename.
+                if (not event_file.is_file() or not ack_file.is_file() or event_file.is_symlink() or ack_file.is_symlink()
+                    or identities != [(p.stat().st_dev, p.stat().st_ino, p.stat().st_size, p.stat().st_mtime_ns) for p in (event_file, ack_file)]):
+                    report["retained"].append({"event_id": event_id, "reasons": ["files changed before deletion"]})
+                    continue
+                db.execute("INSERT OR IGNORE INTO cleaned_events VALUES (?,?,?,?,?,?,?,?,?)",
+                           (event_id, event["run_id"], event["state"], win["status"], "CONSUMED", archive_status,
+                            completed.isoformat(), now(), "all ACK/archive/retention gates passed"))
+                db.commit()
+                size = event_file.stat().st_size + ack_file.stat().st_size
+                event_file.unlink(); ack_file.unlink()
+                report["released_bytes"] += size
+                report["deleted"].append({"event_id": event_id, "state": "CLEANED", "bytes": size, "files": [event_file.name, ack_file.name]})
+            for ack_file in sorted(queue.glob("*.ack.json")):
+                event_id = ack_file.name[:-9]
+                if (not re.fullmatch(r"[a-f0-9]{24}", event_id) or event_id not in tombstones
+                    or (queue / (event_id + ".json")).exists() or ack_file.is_symlink() or not ack_file.is_file()):
+                    continue
+                if file_in_use(ack_file): continue
+                if args.apply:
+                    size = ack_file.stat().st_size
+                    ack_file.unlink()
+                    report["released_bytes"] += size
+                    report["deleted"].append({"event_id": event_id, "state": "CLEANED", "bytes": size, "files": [ack_file.name], "reason": "committed tombstone recovery"})
+                else:
+                    report["retained"].append({"event_id": event_id, "state": "CLEANUP_ELIGIBLE", "reasons": ["orphan ACK after committed cleanup; dry run"]})
+            for temp_file in sorted(queue.glob("*.tmp")):
+                if not re.fullmatch(r"[a-f0-9]{24}\.ack\.json\.[0-9]+\.tmp", temp_file.name): continue
+                if temp_file.is_symlink() or not temp_file.is_file() or file_in_use(temp_file): continue
+                age = time.time() - temp_file.stat().st_mtime
+                if age < 86400: continue
+                if args.apply:
+                    size = temp_file.stat().st_size
+                    temp_file.unlink()
+                    report["released_bytes"] += size
+                    report["deleted"].append({"state": "CLEANED", "bytes": size, "files": [temp_file.name], "reason": "stale incomplete ACK temporary"})
+                else:
+                    report["retained"].append({"state": "CLEANUP_ELIGIBLE", "files": [temp_file.name], "reasons": ["stale temporary; dry run"]})
+        finally:
+            if db: db.close()
+    print(json.dumps(report, ensure_ascii=False))
+    return 0
 
 
 def remote_head(remote, branch):
@@ -714,6 +899,11 @@ def publish_verify(args):
                "remote": pending["remote"], "branch": pending["branch"], "commit_sha": pending["commit_sha"],
                "file_count": len(pending["files"]), "verified_at": now()}
     atomic(run_dir / "publish_receipt.json", receipt)
+    spec = read(run_dir / "spec.json")
+    destinations = spec.get("notifications", {})
+    if destinations.get("windows_queue") and destinations.get("maintenance_config"):
+        notify(argparse.Namespace(dir=str(run_dir), windows_queue=destinations["windows_queue"], codex_thread=None,
+                                  resume=False, maintenance_config=destinations["maintenance_config"]))
     print(json.dumps(receipt, ensure_ascii=False))
     return 0
 
@@ -721,7 +911,7 @@ def publish_verify(args):
 def main():
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("preflight", "smoke", "launch", "status", "validate", "notify", "ack", "publish", "cleanup", "_worker"):
+    for name in ("preflight", "smoke", "launch", "status", "validate", "notify", "ack", "publish", "cleanup", "notification-maintain", "_worker"):
         p = commands.add_parser(name)
         if name in ("preflight", "smoke", "launch"): p.add_argument("--spec", required=True)
         if name in ("smoke", "launch"): p.add_argument("--preflight", required=True)
@@ -732,11 +922,16 @@ def main():
         if name in ("smoke", "launch", "status", "validate", "notify", "ack", "publish", "cleanup", "_worker"): p.add_argument("--dir", required=True)
         if name == "notify":
             p.add_argument("--windows-queue"); p.add_argument("--codex-thread"); p.add_argument("--resume", action="store_true")
+            p.add_argument("--maintenance-config")
         if name == "ack":
             p.add_argument("--channel", required=True); p.add_argument("--event-id", required=True)
         if name == "cleanup":
             p.add_argument("--manifest", required=True); p.add_argument("--dependency-index", required=True); p.add_argument("--apply", action="store_true")
             p.add_argument("--ref-snapshot")
+        if name == "notification-maintain":
+            p.add_argument("--queue", required=True); p.add_argument("--run-root", required=True)
+            p.add_argument("--dependency-index", required=True); p.add_argument("--retention-days", type=float, default=7)
+            p.add_argument("--apply", action="store_true")
         if name == "publish":
             p.add_argument("--manifest"); p.add_argument("--checkout", required=True); p.add_argument("--remote"); p.add_argument("--branch"); p.add_argument("--base", default="main")
             p.add_argument("--verify", action="store_true"); p.add_argument("--recover", action="store_true")
@@ -751,6 +946,7 @@ def main():
         if args.command == "notify": return notify(args)
         if args.command == "ack": return ack(args)
         if args.command == "cleanup": return cleanup(args)
+        if args.command == "notification-maintain": return notification_maintain(args)
         if args.command == "publish":
             if args.recover:
                 if not args.remote or not args.branch or not args.ref_snapshot: raise ValueError("--remote/--branch/--ref-snapshot required for recovery")
@@ -761,7 +957,7 @@ def main():
             if not args.manifest or not args.remote or not args.branch: raise ValueError("--manifest/--remote/--branch required")
             return publish_prepare(args)
         if args.command == "_worker": return worker(args)
-    except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError, subprocess.TimeoutExpired, json.JSONDecodeError) as exc:
+    except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError, subprocess.TimeoutExpired, json.JSONDecodeError, sqlite3.Error) as exc:
         print("ResearchOps error: " + str(exc), file=sys.stderr)
         return 2
 

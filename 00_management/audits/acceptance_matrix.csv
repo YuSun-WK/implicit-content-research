@@ -10,12 +10,16 @@ Codex 退出后续跑,PASS,专用 Codex exec 退出时任务 RUNNING，之后 SU
 程序异常与超时,PASS,启动异常、退出 9、超时均有独立终态,服务器重启真实场景未执行
 缺终态与 PID 复用,PASS,PID 启动时钟不匹配时 UNKNOWN,重启真实场景未执行
 结果完整性验证,PASS,缺输出/指标不可复算/启动失败均不算整体完成,真实科学指标验证未执行
-Windows 弹窗声音与回执,BLOCKED,Samba 共享和待处理事件已准备；无 Windows 桌面确认,用户在 Windows 执行指南中的一次性命令
-Windows 离线重连与异常退出,NOT TESTED,队列持久化与脚本重启逻辑实现,需 Windows 端实测并提交 ACK
+Windows 弹窗声音与回执,PASS,服务器实际读取 v11_qa 事件与 ACK；event_id 匹配、USER_CONFIRMED、时间 2026-12-02T06:17:50.3783421Z；无重复 ACK,无需重测弹窗和声音
+Windows 离线重连与异常退出,NOT TESTED,离线事件 1bd84b4075268186569c741c 已预置；待 Windows 实测,用户按 Windows 指南运行 -Once 两次并回传 ACK/去重结果；后续专用异常测试
 Codex 空闲/退出会话自动恢复,PASS,已退出专用会话 queue --resume 自动执行审计并写消费 ACK,需正式任务时配置指定会话
 Codex 失败重试与幂等,PASS,模拟 CLI 失败→重试成功→重复跳过→消费 ACK,CLI 网络故障恢复可继续复测
 GitHub 合成归档与远端核验,PASS,Draft PR #84、13 文件、远端 SHA 与清单验证,真实科研许可与脱敏逐任务复核
 清理安全性,PASS,默认 dry run；远端/依赖/打开文件/软链接/正式输出保护,正式任务 apply 持续禁用
 R8 PDF 构建,PASS,只读 Actions run 46662800705 成功；46 页、17 图表检查页、50 条参考文献；artifact 15495813410,artifact 7 天内下载归档；后续源码变化需重跑
 真实 GPU 模型 smoke,NOT TESTED,本轮未运行科研实验,首个用户批准新项目执行
-正式启用,BLOCKED,R8 已通过；Windows 桌面与真实 GPU smoke 未通过,当前不建议正式启用
+正式启用,BLOCKED,首次 Windows 人工验收通过；真实 GPU smoke 与后续 Windows 可靠性测试未完成,当前不建议正式启用
+通知生命周期清理,PASS,隔离合成 11 场景：删除 1 组、保留 10 组、重复清理 0；释放 361 B；SQLite 去重阻止重发,正式任务删除仍禁用；未来事件按 7 天策略执行
+服务器资产盘点与 A 类清理,PASS,73 行资产清单；逐文件删除本轮临时文件；按分配块至少 118272 B 净释放；旧目录未迁移,B 类 clone/worktree/历史 QA 待用户确认
+Windows 客户端资源实测,NOT TESTED,静态核查 15 秒轮询、退避、单实例、图标释放、限量缓存；无 Windows CPU/内存测量,用户可按指南用 Get-CimInstance 采样
+旧 project 正式迁移,BLOCKED,确认是 PR #83 主 Git 工作副本；迁移建议已形成,需用户批准新增 repositories 与迁移时段

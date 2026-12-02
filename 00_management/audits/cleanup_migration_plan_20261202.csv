@@ -1,0 +1,16 @@
+路径或类别,实测占用或释放字节,分类,本轮处理,依据,风险或批准条件
+00_management/scripts/__pycache__/researchops.cpython-313.pyc,86528,A,已删除并核验不存在,本轮生成且源码可重建,无运行进程引用
+00_management/scripts/__pycache__/test_notification_lifecycle.cpython-313.pyc,8704,A,已删除并核验不存在,本轮生成且源码可重建,无运行进程引用
+my_project/researchops/qa_v11_final_retention_20261202/success/五个准备文件,23040,A,已逐文件删除并核验目录清空,本轮失败启动前生成且无独有测试证据,仅删除精确已知文件
+00_management/scripts/__pycache__/researchops.cpython-313.pyc（第二次生成）,94720,A,已删除并核验不存在,最终编译检查生成且源码可重建,无运行进程引用
+00_management/scripts/__pycache__/test_notification_lifecycle.cpython-313.pyc（第二次生成）,8704,A,已删除并核验不存在,最终编译检查生成且源码可重建,无运行进程引用
+00_management/scripts/__pycache__/researchops.cpython-313.pyc（第三次生成）,94720,A,已删除并核验不存在,最终回归运行重新生成后立即清理,属于过程重复生成不计入净释放
+project/implicit-content-research/--help 意外 QA 目录,未预先记录块数,A,已逐文件删除并核验不存在,本轮误将测试参数作目录且测试未运行,释放量不计入精确总数
+project/implicit-content-research,37124608,B,待批准迁移,PR #83 主工作副本且本轮改动待提交,必须修复 linked worktree 与外部路径
+my_project/researchops/qa_archive_checkout,21613568,B,保留并建议随后审议,独立 clone 仍用于 PR #84 远端验收复核,关闭 PR/删除远端分支须单独批准
+my_project/researchops/r8_build_qa,73152000,B,保留并建议随后审议,detached worktree 且含 R8 本地依赖,移除需先核对 Git worktree 与是否保留复现环境
+my_project/researchops/r8_build_qa 下 node_modules,51742720,B,包含在上一行未重复计数,本地可重建 npm 依赖,需要确认本地 R8 复现需求
+my_project/researchops 既有 QA 子目录,约17145856,B,仅建议逐项归档后清理,部分含 Windows 原始回执/SSH/Codex 测试证据,不能整批删除
+my_project/researchops/dataset_download* 与 triggerbench_download*,约33300000,B,保留,含数据获取恢复与验证记录,未核实远端归档与其他任务依赖
+my_project/datasets 与 models,约8.9GB,B,保留,共享科研输入且本地 registry 已登记,禁止当作临时缓存删除
+samba_share/researchops_notifications 的未回执事件,不足1MB,B,保留,通知尚未完成或未归档,按通知生命周期判断

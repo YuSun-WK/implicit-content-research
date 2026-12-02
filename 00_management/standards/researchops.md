@@ -25,3 +25,10 @@
 ## 落地状态
 
 本规范是批准的目标，不是服务器部署证明。运行工具、Windows/Codex 双通知、全局规范加载和 GPU/SSH 断开验收必须实测；见迁移审计。未通过不得在正式实验启用自动执行/删除。
+
+## V1.1 通知生命周期与文件节制
+
+- `notifications.windows_ack` 必须由正式任务显式设置为 `DISPLAY_REQUESTED` 或 `USER_CONFIRMED`；前者仅表示 Windows 已请求显示，不证明用户实际看见。人工 QA 使用 `USER_CONFIRMED`，日常任务不要求逐条人工确认。Codex 仅以匹配 event_id 的 `CONSUMED` 回执为完成。
+- 通知事件、Windows ACK 保留在 Samba 队列；run 内保留终态、通知事件、消费回执及审计。`researchops.py notification-maintain` 默认 dry run，只有合法终态、双端规定回执、结果审计、GitHub 归档核验（合成 QA 为证据归档）、无其他任务引用及默认 7 天保留期全部满足才清理队列事件与 ACK。失败与异常保留。SQLite 单文件保留轻量去重摘要；已清理 event_id 拒绝重新入队。正式研究文件的 `cleanup --apply` 禁令不变。
+- 可在批准任务的通知配置中指定服务器本地 `maintenance_config`，使后续通知及归档核验时顺带执行轻量清理；没有新事件时可手工运行同一子命令。未安装常驻清理进程或定时服务。保留期与依赖索引在本地 registry 配置；删除前检查软链接、打开文件与时钟异常。
+- 创建新目录、重复 clone、下载或生成同类报告前先查 registry、现有路径与 worktree。临时文件使用明确路径；任务完成后核对可再生性和依赖，正式结果归档且远端核验后执行清理检查。日志限量或轮转。不得为了整理目录迁移共享 Samba 路径或正在使用的科研文件；正式数据与证据验收前不自动删除。
