@@ -11,7 +11,7 @@ Codex 退出后续跑,PASS,专用 Codex exec 退出时任务 RUNNING，之后 SU
 缺终态与 PID 复用,PASS,PID 启动时钟不匹配时 UNKNOWN,重启真实场景未执行
 结果完整性验证,PASS,缺输出/指标不可复算/启动失败均不算整体完成,真实科学指标验证未执行
 Windows 弹窗声音与回执,PASS,服务器实际读取 v11_qa 事件与 ACK；event_id 匹配、USER_CONFIRMED、时间 2026-12-02T06:17:50.3783421Z；无重复 ACK,无需重测弹窗和声音
-Windows 离线重连与异常退出,NOT TESTED,离线事件 1bd84b4075268186569c741c 已预置；待 Windows 实测,用户按 Windows 指南运行 -Once 两次并回传 ACK/去重结果；后续专用异常测试
+Windows 离线重连、去重、异常退出与网络恢复,NOT TESTED,离线事件 1bd84b4075268186569c741c 已预置；待 Windows 实测,用户按 Windows 指南运行 -Once 两次并回传 ACK/去重结果；后续专用异常与网络测试
 Codex 空闲/退出会话自动恢复,PASS,已退出专用会话 queue --resume 自动执行审计并写消费 ACK,需正式任务时配置指定会话
 Codex 失败重试与幂等,PASS,模拟 CLI 失败→重试成功→重复跳过→消费 ACK,CLI 网络故障恢复可继续复测
 GitHub 合成归档与远端核验,PASS,Draft PR #84、13 文件、远端 SHA 与清单验证,真实科研许可与脱敏逐任务复核
