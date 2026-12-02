@@ -29,7 +29,7 @@ python3 researchops.py ack --dir runs/run_001 --channel codex --event-id EVENT_I
 
 Windows 端见 `windows_notification_client_guide_zh.md`；队列 JSON 的唯一 event_id 与 ACK 防重复，离线保留。`codex queue --resume` 只在任务指定会话且已验证 CLI 支持时使用；返回 0 是排队，`codex_consumed_ack.json` 才是实际消费。失败可重新执行 notify，成功排队默认不再发送第二次。
 
-正式任务若配置 Windows 通知，必须显式指定 `notifications.windows_ack` 为 `DISPLAY_REQUESTED` 或 `USER_CONFIRMED`；日常自动通知可用前者，不能据此宣称用户实际看见。`notifications.maintenance_config` 可指向服务器本地配置（包含 `queue`、`run_root`、`dependency_index`、`retention_days`），这样每次通知和远端归档核验后顺带检查旧通知。服务器现有配置位于 `my_project/registry/notification_maintenance.json`。也可手动运行：
+正式任务若配置 Windows 通知，必须显式指定 `notifications.windows_ack` 为 `DISPLAY_REQUESTED` 或 `USER_CONFIRMED`；日常自动通知可用前者，不能据此宣称用户实际看见。`notifications.maintenance_config` 可指向服务器本地配置（包含 `queue`、`run_root`、`dependency_index`、`retention_days`），这样每次通知和远端归档核验后顺带检查旧通知。仓库内有 `notification_maintenance.example.json`，服务器实际配置位于 `my_project/registry/notification_maintenance.json`，依赖索引为同目录的 `notification_dependencies.json`（`referenced_event_ids` 数组）。也可手动运行：
 
 ```bash
 python3 researchops.py notification-maintain --queue /home/ubuntu/data/samba_share/researchops_notifications --run-root /home/ubuntu/data/my_project --dependency-index /home/ubuntu/data/my_project/registry/notification_dependencies.json
