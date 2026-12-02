@@ -1,10 +1,14 @@
-# ResearchOps V1 通用工具
+# ResearchOps V1.1 运行工具
 
-`researchops.py` 使用 Python 标准库，部署副本在服务器 `researchops/`。仅接受已批准任务的 JSON spec；本轮测试使用无 GPU 合成命令，没有启动科研实验。子命令：`preflight`、`smoke`、`launch`、`status`、`validate`、`notify`、`publish`、`cleanup`。
+`researchops.py` 是单 worker、标准库实现的保守运行器。当前只用 CPU 合成任务验收；正式科研任务还需要用户批准具体项目、数据、模型、GPU 和任务协议，并完成真实 GPU smoke。本工具拒绝多 worker。
 
-spec 最小字段：`command`（argv 数组）、`cwd`、`timeout_seconds`、`expected_outputs`（相对 run 目录）。可加 `smoke_command`、`smoke_timeout_seconds`、`startup_marker`（首批有效计算后写入的相对文件）、`inputs`（路径与 SHA256）、`min_disk_free_bytes`、`dependencies`（Python 模块名数组）、`gpu_index`、`min_gpu_free_mib`、`notifications.windows_queue`、`notifications.codex_thread`。调用者负责对任务特定的数据、模型、GPU、样本数和指标建立额外门槛；没有这些证据不得用于正式研究运行。
+## Spec 门槛
 
-示例流程：
+JSON 必须显式提供 `mode` (`synthetic`/`research`)、`task_kind` (`inference`/`training`)、`cwd`、不同的 `command` 与 `smoke_command` argv 数组、两个正数 timeout、`startup_marker` 相对路径、`smoke_expect` 与 `result_expect`。各 expect 包括 `summary_path`、非空 `outputs`（路径、格式 `json/jsonl/csv/text`、最少记录数）、`min_samples` 或 `min_optimizer_steps`、可选 `required_metrics`。任务进程在 `RESEARCHOPS_OUTPUT_DIR` 指定的独立目录写输出，summary JSON 必须含 `format_ok: true`、样本数或优化步数、指标和逐项原始指标；汇总均值按容差复算。正式研究推理 smoke 至少 5 个样本，训练至少 2 个 optimizer step。训练任务还需自行记录反传、梯度、显存和保存证据；未做真实 GPU 验收前不得正式启用。
+
+`research` 模式还要求已批准项目名与批准记录、固定 `expected_git_sha`、干净 Git 树、配置 SHA256、每个输入版本与 SHA256、模型版本与 manifest SHA256、GPU index 与最低空闲显存。可配置 Python 依赖和 GPU 既有计算进程上限。launch 重新做 preflight 并比较 Git、配置、输入、模型、Python 环境及依赖，GPU 预留文件采用原子创建。已有预留或资源不达标时拒绝启动，预留残留需人工审计后处理。
+
+## 运行与状态
 
 ```bash
 python3 researchops.py preflight --spec task.json --output preflight.json
@@ -12,11 +16,19 @@ python3 researchops.py smoke --spec task.json --preflight preflight.json --dir s
 python3 researchops.py launch --spec task.json --preflight preflight.json --smoke smoke_001/smoke_test.json --dir runs/run_001 --run-id run_001
 python3 researchops.py status --dir runs/run_001
 python3 researchops.py validate --dir runs/run_001
-python3 researchops.py notify --dir runs/run_001 --windows-queue /path/to/shared/queue --codex-thread SESSION_UUID
-python3 researchops.py publish --dir runs/run_001
-python3 researchops.py cleanup --dir runs/run_001 --manifest cleanup_allowlist.json
 ```
 
-`launch` 在独立 tmux 会话启动，见到 `startup_marker` 或到达有限等待时返回。终态写 `terminal_status.json`；退出码为 0 仍须验证预期输出。通知事件写 `notification_event.json`；Windows 客户端运行 `windows_notify.ps1 -QueueDirectory <共享路径>`，显示后写 `.ack.json`。无 ACK 时只能称 `QUEUED`。Codex 使用该 CLI 版本支持的 `codex queue --thread`，投递成功不等于会话已经处理。失败事件可重复调用 `notify` 以重试；`event_id` 保持不变。
+启动 marker 是任务在首个有效样本或优化步完成后写入的 JSON，含 `run_id` 与 `completed_samples` / `completed_optimizer_steps`。launch 在有限时间内检查 marker、PID 的 Linux 启动时钟身份、终态及短暂存活窗口；失败返回非零并保留同一 run 的证据，不自动重试。tmux 会话 `researchops_<run_id>` 独立运行。worker 原子记录终态；无终态时 status 通过 PID 身份区分 RUNNING 与 UNKNOWN，不根据 PID 号存在直接推断成功。`validate` 独立核对退出码、产物、指标和启动健康；GitHub 上传另有状态。
 
-清理只接受已完成 run 中显式列出的 `tmp/`、`cache/` 普通文件；默认 dry run，`--apply` 才删除。软链接、越界路径、正式输出和无终态 run 被跳过。`test_researchops.py` 运行 CPU 合成端到端测试。
+## 通知与归档
+
+```bash
+python3 researchops.py notify --dir runs/run_001 --windows-queue /path/to/verified/share --codex-thread THREAD_ID --resume
+python3 researchops.py ack --dir runs/run_001 --channel codex --event-id EVENT_ID
+```
+
+Windows 端见 `windows_notification_client_guide_zh.md`；队列 JSON 的唯一 event_id 与 ACK 防重复，离线保留。`codex queue --resume` 只在任务指定会话且已验证 CLI 支持时使用；返回 0 是排队，`codex_consumed_ack.json` 才是实际消费。失败可重新执行 notify，成功排队默认不再发送第二次。
+
+`publish` 从显式 allowlist 清单把代码、配置、任务、日志、smoke、manifest、终态、原始与汇总指标、预测、验证、中文报告复制到隔离 checkout，先拒绝权重、原始图像、大文件、凭据和私有绝对路径，再提交独立分支、推送。使用 GitHub 连接器建立 Draft PR；通过 PR 快照、远端 ref 快照、commit SHA 和每个文件哈希运行 `publish --verify`。若 SSH 推送回执断线而远端已成功，使用 `publish --recover` 加远端 ref 快照恢复，不重复提交。V1.1 合成流程已在独立 Draft PR 验收，正式任务仍需人工检查许可和脱敏。
+
+`cleanup` 默认 dry run，要求已结束且科学验证通过、Draft PR 远端核验、依赖索引、无运行进程及显式 `tmp/` 或 `cache/` allowlist，逐文件检查软链接、越界、打开的文件描述符与依赖引用。正式 `research` 模式的 `--apply` 仍被禁止；只在合成 QA 中实测删除。不得清理共享数据、模型、正式日志、代码、指标和未上传证据。

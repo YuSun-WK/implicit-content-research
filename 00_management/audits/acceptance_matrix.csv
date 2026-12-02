@@ -1,0 +1,21 @@
+验收项,状态,证据,剩余步骤
+目录与注册表,PASS,五目录存在；本地 registry 为空且与共享元数据一致,无已批准新项目资产
+全局规范加载,PASS,三处 Codex exec 返回全局标记和 registry 路径；doctor 4/4,后续 CLI 版本变更需复测
+Smoke 成功与失败,PASS,23 项 CPU 合成回归；样本数/格式/指标错误阻止 launch,真实 GPU smoke 留待首个批准项目
+正式启动健康检查,PASS,marker、PID 身份、终态与短暂存活窗口；缺失/延迟/立即退出拒绝,仅合成任务
+版本固定与 GPU 分配,PASS,launch 重做 preflight；配置/输入变化与 GPU 预留冲突被拒绝,真实科研资源窗口未验收
+独立 tmux,PASS,合成任务独立 tmux 执行,正式任务未启动
+SSH 断线续跑,PASS,专用 SSH 关闭后重连看到 RUNNING，最终 SUCCEEDED,仅 CPU 合成任务
+Codex 退出后续跑,PASS,专用 Codex exec 退出时任务 RUNNING，之后 SUCCEEDED,仅 CPU 合成任务
+程序异常与超时,PASS,启动异常、退出 9、超时均有独立终态,服务器重启真实场景未执行
+缺终态与 PID 复用,PASS,PID 启动时钟不匹配时 UNKNOWN,重启真实场景未执行
+结果完整性验证,PASS,缺输出/指标不可复算/启动失败均不算整体完成,真实科学指标验证未执行
+Windows 弹窗声音与回执,BLOCKED,Samba 共享和待处理事件已准备；无 Windows 桌面确认,用户在 Windows 执行指南中的一次性命令
+Windows 离线重连与异常退出,NOT TESTED,队列持久化与脚本重启逻辑实现,需 Windows 端实测并提交 ACK
+Codex 空闲/退出会话自动恢复,PASS,已退出专用会话 queue --resume 自动执行审计并写消费 ACK,需正式任务时配置指定会话
+Codex 失败重试与幂等,PASS,模拟 CLI 失败→重试成功→重复跳过→消费 ACK,CLI 网络故障恢复可继续复测
+GitHub 合成归档与远端核验,PASS,Draft PR #84、13 文件、远端 SHA 与清单验证,真实科研许可与脱敏逐任务复核
+清理安全性,PASS,默认 dry run；远端/依赖/打开文件/软链接/正式输出保护,正式任务 apply 持续禁用
+R8 PDF 构建,PASS,只读 Actions run 46662800705 成功；46 页、17 图表检查页、50 条参考文献；artifact 15495813410,artifact 7 天内下载归档；后续源码变化需重跑
+真实 GPU 模型 smoke,NOT TESTED,本轮未运行科研实验,首个用户批准新项目执行
+正式启用,BLOCKED,R8 已通过；Windows 桌面与真实 GPU smoke 未通过,当前不建议正式启用

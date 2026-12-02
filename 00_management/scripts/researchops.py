@@ -201,6 +201,18 @@ def alive(record):
     return bool(pid and record.get("pid_start_ticks") and pid_identity(pid) == record["pid_start_ticks"])
 
 
+def live_group_members(pgid):
+    members = []
+    for path in Path("/proc").iterdir():
+        if not path.name.isdigit(): continue
+        try:
+            if path.stat().st_uid != os.getuid(): continue
+            fields = (path / "stat").read_text().rsplit(") ", 1)[1].split()
+            if int(fields[2]) == pgid and fields[0] != "Z": members.append(int(path.name))
+        except (OSError, ValueError, IndexError): continue
+    return members
+
+
 def file_records(path, fmt):
     if fmt == "json":
         value = read(path)
@@ -283,6 +295,17 @@ def execute(command, cwd, timeout, base, label, env_extra=None):
                 os.killpg(proc.pid, signal.SIGTERM)
                 proc.wait()
                 code, state = proc.returncode, "INTERRUPTED"
+            residual = live_group_members(proc.pid)
+            if residual:
+                record["residual_group_detected"] = True
+                try: os.killpg(proc.pid, signal.SIGTERM)
+                except ProcessLookupError: pass
+                time.sleep(.2)
+                if live_group_members(proc.pid):
+                    try: os.killpg(proc.pid, signal.SIGKILL)
+                    except ProcessLookupError: pass
+                record["residual_group_after_kill"] = bool(live_group_members(proc.pid))
+                if state == "SUCCEEDED": state = "INCOMPLETE"
     except OSError as exc:
         code, state = None, "FAILED"
         record["reason"] = f"process spawn failed: {exc}"

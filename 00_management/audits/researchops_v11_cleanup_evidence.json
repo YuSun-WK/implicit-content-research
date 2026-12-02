@@ -13,5 +13,6 @@
     "../protected.txt": "outside temporary allowlist"
   },
   "without_remote_snapshot_exit": 1,
-  "formal_result_preserved": true
+  "formal_result_preserved": true,
+  "bad_remote_sha_blocked": true
 }
