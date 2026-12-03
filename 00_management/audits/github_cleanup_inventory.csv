@@ -1,4 +1,4 @@
-branch,pre_sha,pr,pr_state,merged_at,ancestor_of_pr83,post_merge_commits,worktree,category,decision,remote_after_cleanup,remote_current_sha
+branch,pre_sha,pr,pr_state,merged_at,ancestor_of_pr83,post_merge_commits,worktree,category,decision,remote_after_cleanup,remote_sha_at_postmerge_audit
 add-multimodal-safety-reading-queue-2026-11-02,31712b5be6d9f2ac9fe79ec18f70f72d76172bf4,#26,MERGED,2026-11-02T08:36:24Z,0,0,无,已合并改写历史/后续演进,已删除远端引用；来源 Commit/PR 历史保留,DELETED,
 audit/sija-defense-feasibility-20261116,508cca52ec7b7a87c0028c4a8756e62ebd690152,#74,CLOSED,,0,0,无,未合并开放PR,已删除远端引用；来源 Commit/PR 历史保留,DELETED,
 docs/finalize-p013-concreteness-20261031,ef6b3838878b87ceed8aa3c3ebcb8b8cff0a7937,#21,MERGED,2026-10-31T03:21:02Z,1,0,无,已合并直接祖先,已删除远端引用；来源 Commit/PR 历史保留,DELETED,
@@ -20,7 +20,7 @@ finalize-p039-thinkingguard-20261103,eb0ccbdc99dddc0bb837a588c4585ee4c6b113e4,#3
 finalize-p040-meerkat-vl-20261103,1d48210db7f4ce27db7cf167eb1f1483561b390b,#31,MERGED,2026-11-03T07:22:57Z,0,0,无,已合并改写历史/后续演进,已删除远端引用；来源 Commit/PR 历史保留,DELETED,
 finalize-p041-siuo-20261102,91e4c444a98cf391a41abc55666789302f69048d,#27,MERGED,2026-11-02T10:33:05Z,0,0,无,已合并改写历史/后续演进,已删除远端引用；来源 Commit/PR 历史保留,DELETED,
 infrastructure/historical-workflow-audit-20261126,e19f7f0e126eaf166d2e926b463a2cad09d7adec,#82,CLOSED,,0,0,无,未合并开放PR,已删除远端引用；来源 Commit/PR 历史保留,DELETED,
-infrastructure/researchops-reorganization-20261201,f02b7509ee3c826fba4631c442661b70a9ae4977,#83,OPEN,,1,0,主worktree,活动PR,保留：PR83 活动中,PRESENT,ee61c7f64df466c5b99ee88ee78a1160a827ec1e
+infrastructure/researchops-reorganization-20261201,f02b7509ee3c826fba4631c442661b70a9ae4977,#83,MERGED,,1,0,主worktree,已合并并关闭,PR83 已合并 main；工作分支远端及本地均删除,DELETED,
 initialize-research-knowledge-base,8b70f5b6ea24c2478c26b6c31869385bf3fd6417,#1,MERGED,2026-10-26T03:38:40Z,1,0,无,已合并直接祖先,已删除远端引用；来源 Commit/PR 历史保留,DELETED,
 literature/p011-pragmatics-final-and-window-management,cf364a95530f5eedf705a3748189dcb9983067ca,#2,MERGED,2026-10-26T11:38:19Z,1,0,无,已合并直接祖先,已删除远端引用；来源 Commit/PR 历史保留,DELETED,
 literature/p020-reopen-method-audit,5352928df5f25edc6fc9f08f08aab1ecf629eac4,#5,MERGED,2026-10-26T12:21:06Z,1,0,无,已合并直接祖先,已删除远端引用；来源 Commit/PR 历史保留,DELETED,
@@ -30,7 +30,7 @@ literature/p024-conela-final-20261027,7dfab855250e280c935a6e13e8d8bc7c894795e7,#
 literature/p030-smarter-final-20261027,f5ae499823d5fd53a54b3ea9a62c6d4f09bb9c3a,#11,MERGED,2026-10-27T07:11:06Z,0,0,无,已合并改写历史/后续演进,已删除远端引用；来源 Commit/PR 历史保留,DELETED,
 literature/p032-impcon-final-20261027,e08e98e897f480e7d8154bcc3b3b3da087ab51a3,#7,MERGED,2026-10-27T03:51:58Z,0,0,无,已合并改写历史/后续演进,已删除远端引用；来源 Commit/PR 历史保留,DELETED,
 literature/p042-sija-full-reading-20261116,e37ea2a9774b3f5fb669063a0d12fd00dc60cf77,#73,CLOSED,,0,0,无,未合并开放PR,已删除远端引用；来源 Commit/PR 历史保留,DELETED,
-main,87311c53596ee5dde2b83f7683bf12ec35b6a923,,,,1,0,无,正式主分支,保留：main 正式分支,PRESENT,87311c53596ee5dde2b83f7683bf12ec35b6a923
+main,87311c53596ee5dde2b83f7683bf12ec35b6a923,,,,1,0,无,正式主分支,正式 main；保留,PRESENT,b860b4168a9b588993b146df49b4a2d39d7fef96
 maintenance/zotero-pr9-reconcile-progress-20261029,52b5b64acb921af0745d0f41f0b41bc56936b7c9,#15,MERGED,2026-10-29T03:20:01Z,0,0,无,已合并改写历史/后续演进,已删除远端引用；来源 Commit/PR 历史保留,DELETED,
 paper/p026-ra-hmd-final-20261104,6b8a47c837a89f2bc63bc64b5c127737cbcbffe3,#32,MERGED,2026-11-04T05:37:48Z,0,0,无,已合并改写历史/后续演进,已删除远端引用；来源 Commit/PR 历史保留,DELETED,
 r2b-b1-03-negation-implicature-20261108,1ad6482cb719efb0134f289fcae91caa8d9db235,#35,MERGED,2026-11-08T05:51:54Z,0,0,无,已合并改写历史/后续演进,已删除远端引用；来源 Commit/PR 历史保留,DELETED,
