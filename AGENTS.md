@@ -2,6 +2,8 @@
 
 适用于本仓库及同步部署的服务器科研项目。先读 00_management/standards/researchops.md；从非仓库目录启动时，显式加载规范与本地注册表。禁止把本文件存在当作自动加载成功的证据。
 
+- 研究任务开始前读取 main 最新 `00_management/research/research_goal.md`（用户当前研究意图与约束）及相关 `decision_log.md`；用户明确要求记住、调整研究想法时更新现有当前页与日期化决策记录，区分用户决定、待验证假设和助手建议，不新增重复版本，不自动立项。
+
 - 用户批准后才创建项目名、数据集名、重要实验名；英文小写下划线，固定技术文件名无需逐一确认。先查注册表，不重复下载或 clone。
 - 服务器根目录 /home/ubuntu/data/my_project；项目 projects/<name>，公共 datasets/<name>/<version>，公共 models/；GitHub 科研知识库主工作副本统一在 repositories/implicit-content-research/。本地 registry 解析实际路径。实际部署前验证目录、权限和既有进程。
 - 正式运行：preflight → 独立 smoke test → 固定代码/配置/数据/模型 → 独立 tmux → 首批有效计算及日志健康检查 → 返回 Run ID，停止模型轮询。失败先修复，重试用新 run_id，不覆盖旧结果。

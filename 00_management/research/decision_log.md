@@ -46,3 +46,14 @@
 - **Verified fact / source-framework static code audit:** NeurIPS 2025 D&B *SpuriVerse* 官方代码有数据构建/推理/微调接口，但完整构造依赖人工核验和多种 API，当前复现代价较高（https://github.com/Anderson-Lee-Git/SpuriVerse）；NeurIPS 2025 Main *ARDS* 官方代码有 worst-subgroup 检索、选择、LLaVA 训练/评测，但训练数据与原始工程较重（https://github.com/xyang583/ARDS）；EMNLP 2026 Findings *Counterfactual Tests for Measuring Chain-of-Thought Faithfulness in Visual Language Models* 有代码/分析脚本，但不附原始及编辑后的图片（https://github.com/neuralisa/cct-vlm）。
 - **Interpretation:** “联合风险首次被发现”“有风险归因/反事实即创新”“动态政策+图文评测即创新”“换一套 worst-group 数据采样即新任务”目前都存在显著直接或近邻 novelty collision；VLSU 严格联合升级小样本、作者协议/图片可达性等问题使部分源框架无法满足低成本可信验证门槛。
 - **Decision:** 本轮**未选出新的 Scientific GO / Weak GO shortlist**；不是对所有研究空间的穷尽性否定。不生成新方法、不启动 Codex、不做训练，不用 SBD 结论覆盖本项目。若未来重开某候选，首先证明 (i) 独立金标和充分数量的目标样本，(ii) 与前述 2025–26 直接竞品的明确差异，(iii) 源仓库训练/评测主路径及单卡预算，(iv) 预注册负对照和 24–48h kill gate。工程易行与科学可发表必须分别判定。
+
+## 2026-12-03：研究主线收窄与方法探索偏好（用户明确陈述）
+
+- **方向调整（当前有效）：** 从广义隐晦信息检测收窄到多模态大模型安全中的图文联合隐含风险输入检测，重点 T Safe + I Safe → T+I Unsafe；最终目标为独立 External Guard Model。广义 R8 综述仅供导师了解，不投稿，降为历史参考资料。
+- **选题策略（用户判断，待核验）：** 利用近两年新公开数据集的研究窗口，优先在现有数据集上做方法研究；数据集新、独立后续研究少及发文机会均不直接视为已证实的创新性。
+- **模型偏好：** 最终 guard 优先使用开源 MLLM 或 MLLM 加辅助模型，不优先大规模 RL/重训练；轻量化、低显存、短推理及效率提升可以作为实证贡献方向。
+- **路线 A（未立项）：** 将原用于 MLLM 安全响应的表示层对齐、校准和 internal hidden-state detection 迁移到独立 guard 的 Safe/Unsafe 判别，验证表示机制能否改善严格联合风险检测；不能把对齐收益直接当作分类收益。
+- **路线 B（未立项）：** 复用已有广义图文安全检测方法在隐含风险数据集上建立基线，根据实际失败和任务特性设计小而有效的模块。具体模块尚未确定；先实验诊断、查重与 kill test，避免只换数据集或拼模块。
+- **资源约束：** 用户明确共享服务器规划最多按四张 GPU 计算，并非独占；截图中可见 RTX 4090 D 每卡报告 49,140 MiB，实际可用资源须动态核验。以往单卡低成本和短运行预算先按保守目标沿用。
+- **长期记录规则：** 用户明确要求记录、记住或改变研究想法时，更新 [research_goal.md](research_goal.md) 的当前状态，并在本日志记录变更；不新增重复版本，不把助手建议或未验证假设写成用户已确认结论。
+- **未授权事项：** 本次仅记录用户研究意图，不启动实验、不提出已经验证的创新点、不删除历史文献、不改变服务器目录或正式运行安全限制。
