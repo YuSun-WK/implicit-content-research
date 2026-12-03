@@ -53,18 +53,18 @@ survey/author-reading-review,a136925a7e7fde8773545abba2e671b6f99c5d53,#70,MERGED
 survey/r2b-b2a-fetch-draft-20261108,0c3d30d8188ef1b00c8192e5402719859844ae7f,#38,MERGED,2026-11-08T06:33:08Z,0,0,无,已合并改写历史/后续演进,已删除远端引用；来源 Commit/PR 历史保留,DELETED,
 survey/r2b-b2a-hidden-chasm-draft-20261108,d2037bc66123c3df3de182b2c65a37fd6e6fe010,#39,MERGED,2026-11-08T06:42:28Z,0,0,无,已合并改写历史/后续演进,已删除远端引用；来源 Commit/PR 历史保留,DELETED,
 survey/r2b-b2a-silent-signals-draft-20261108,b6c3095cbbdfd9dc9da0eb4cae13b8766a41cd45,#37,MERGED,2026-11-08T06:25:18Z,0,0,无,已合并改写历史/后续演进,已删除远端引用；来源 Commit/PR 历史保留,DELETED,
-survey/r2b-b2a-synthesis-draft-20261108,6122b606c9bbe8d59e4bbe7cfc7458b9ba6748a8,,,,0,0,无,无PR分支,保留待学术内容审阅：草稿与后续正式稿并非逐字等价,PRESENT,6122b606c9bbe8d59e4bbe7cfc7458b9ba6748a8
-survey/r2b-b2b-setox-draft-20261108,77f11417eb1c10c044cf4d9d8a54505fa7ec5c7b,,,,0,0,无,无PR分支,保留待学术内容审阅：草稿与后续正式稿并非逐字等价,PRESENT,77f11417eb1c10c044cf4d9d8a54505fa7ec5c7b
+survey/r2b-b2a-synthesis-draft-20261108,6122b606c9bbe8d59e4bbe7cfc7458b9ba6748a8,,,,0,0,无,无PR分支,用户确认历史综述草稿无需保留；远端删除，正式R8和学术索引不变,DELETED,
+survey/r2b-b2b-setox-draft-20261108,77f11417eb1c10c044cf4d9d8a54505fa7ec5c7b,,,,0,0,无,无PR分支,用户确认历史综述草稿无需保留；远端删除，正式R8和学术索引不变,DELETED,
 survey/r2b-b4a-mmsafeaware-draft-20261108,9a8af9526f55a9a52f0f477c0dd0408fcdcdd0f7,#44,MERGED,2026-11-08T12:47:50Z,0,0,无,已合并改写历史/后续演进,已删除远端引用；来源 Commit/PR 历史保留,DELETED,
 survey/r2b-b4a-mossbench-draft-20261108,d023deb543b0e39e95daeae1d779a373f3e4015e,#42,MERGED,2026-11-08T12:41:02Z,0,0,无,已合并改写历史/后续演进,已删除远端引用；来源 Commit/PR 历史保留,DELETED,
 survey/r2b-b4a-mssbench-draft-20261108,4e4b4618c0b088044a629d10660d2d1a881c1490,#40,MERGED,2026-11-08T12:33:56Z,0,0,无,已合并改写历史/后续演进,已删除远端引用；来源 Commit/PR 历史保留,DELETED,
-survey/r2b-b4a-synthesis-draft-20261108,fee168acdb6ac81856e437f025e5512facb683b3,,,,0,0,无,无PR分支,保留待学术内容审阅：草稿与后续正式稿并非逐字等价,PRESENT,fee168acdb6ac81856e437f025e5512facb683b3
+survey/r2b-b4a-synthesis-draft-20261108,fee168acdb6ac81856e437f025e5512facb683b3,,,,0,0,无,无PR分支,用户确认历史综述草稿无需保留；远端删除，正式R8和学术索引不变,DELETED,
 survey/r3-a1-a3-final-20261109,29e6ce920e836933730ddbe806204ae25eb0d889,#52,MERGED,2026-11-09T01:52:41Z,0,0,无,已合并改写历史/后续演进,已删除远端引用；来源 Commit/PR 历史保留,DELETED,
 survey/r3-a1-evolution-draft-20261108,2e1d33eac35aa3fa51b1c11c7298bf87e8a629a6,#48,MERGED,2026-11-08T14:07:05Z,0,0,无,已合并改写历史/后续演进,已删除远端引用；来源 Commit/PR 历史保留,DELETED,
-survey/r3-a3-narrative-review-20261108,6de9f6d3479f04e9e22fb14dd9beabf3d98a6dd0,,,,0,0,无,无PR分支,保留待学术内容审阅：草稿与后续正式稿并非逐字等价,PRESENT,6de9f6d3479f04e9e22fb14dd9beabf3d98a6dd0
-survey/r3-a4-evidence-audit-review-20261108,947573db6c9db60cb534b0bd23b01e33e1e257ec,,,,0,0,无,无PR分支,保留待学术内容审阅：草稿与后续正式稿并非逐字等价,PRESENT,947573db6c9db60cb534b0bd23b01e33e1e257ec
+survey/r3-a3-narrative-review-20261108,6de9f6d3479f04e9e22fb14dd9beabf3d98a6dd0,,,,0,0,无,无PR分支,用户确认历史综述草稿无需保留；远端删除，正式R8和学术索引不变,DELETED,
+survey/r3-a4-evidence-audit-review-20261108,947573db6c9db60cb534b0bd23b01e33e1e257ec,,,,0,0,无,无PR分支,用户确认历史综述草稿无需保留；远端删除，正式R8和学术索引不变,DELETED,
 survey/r3-a4-final-only-20261109,90da533f865ad85d1ba76515e00fc11415c8d0bc,#50,MERGED,2026-11-09T01:47:49Z,0,0,无,已合并改写历史/后续演进,已删除远端引用；来源 Commit/PR 历史保留,DELETED,
-survey/r4-outline-paper-map-figures-review-20261108,4dea686d0187273bfd41be7ca7a3043558ec7bf8,,,,0,0,无,无PR分支,保留待学术内容审阅：草稿与后续正式稿并非逐字等价,PRESENT,4dea686d0187273bfd41be7ca7a3043558ec7bf8
+survey/r4-outline-paper-map-figures-review-20261108,4dea686d0187273bfd41be7ca7a3043558ec7bf8,,,,0,0,无,无PR分支,用户确认历史综述草稿无需保留；远端删除，正式R8和学术索引不变,DELETED,
 survey/r4-revision-main-aligned-20261109,50faad6245280148ee26f2696979c9266ecf2806,#53,MERGED,2026-11-09T03:12:44Z,1,0,无,已合并直接祖先,已删除远端引用；来源 Commit/PR 历史保留,DELETED,
 survey/r5-evidence-audit-20261109,a4ae16cf4b5de013cee3d0813eaabbd92304ba62,#55,MERGED,2026-11-09T08:38:16Z,1,0,无,已合并直接祖先,已删除远端引用；来源 Commit/PR 历史保留,DELETED,
 survey/r5a-ch03-ch05-draft-20261109,9f222f78e55d98d6ba4d023557879985cbab2285,#54,MERGED,2026-11-09T08:38:50Z,1,0,无,已合并直接祖先,已删除远端引用；来源 Commit/PR 历史保留,DELETED,
