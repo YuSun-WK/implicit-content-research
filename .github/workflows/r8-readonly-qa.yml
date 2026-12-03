@@ -1,0 +1,80 @@
+name: R8 read-only migration QA
+
+on:
+  push:
+    branches:
+      - infrastructure/researchops-reorganization-20261201
+      - main
+    paths:
+      - .github/workflows/r8-readonly-qa.yml
+      - 01_papers/survey/R7_submission/source/**
+      - 01_papers/survey/R5_full_draft/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: r8-readonly-qa-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install local QA dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc fonts-noto-cjk poppler-utils
+          cd 01_papers/survey/R7_submission/source
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Build and inspect PDF
+        env:
+          REQUIRE_PANDOC: '1'
+        run: |
+          set -euo pipefail
+          cd 01_papers/survey/R7_submission/source
+          npm run build 2>&1 | tee r8_qa_build.log
+          node check_pages.cjs 2>&1 | tee r8_qa_pages.log
+          pdfinfo ../Survey_Final_Review.pdf > r8_qa_pdfinfo.txt
+          pdftotext -layout ../Survey_Final_Review.pdf r8_qa_text.txt
+          pages=$(awk '/^Pages:/ {print $2}' r8_qa_pdfinfo.txt)
+          test "$pages" -gt 0
+          for phrase in '广义隐晦信息的理解与检测' '在实际语言交际中' '研究任务与实验协议的双层描述' '跨子域方法族' '从规则推断到大模型后训练' '研究进展与主要认识' '代表性研究的任务设定与评价协议' '文献检索、选择与综述方法'; do
+            grep -Fq "$phrase" r8_qa_text.txt
+          done
+          for forbidden in '可随稿公开的最小源码' '三条可以使用现有公开资源检验的研究议程' '章节顺序是编辑组织'; do
+            if grep -Fq "$forbidden" r8_qa_text.txt; then exit 1; fi
+          done
+          test -s ../Figure_Table_Check_Pages.pdf
+          test -s ../R7_Reference_Numbering_QA.md
+          cat > r8_readonly_qa_report.md <<EOF
+          # R8 只读构建 QA
+
+          - 源提交：${GITHUB_SHA}
+          - 页数：${pages}
+          - 图 1–5、表 1–7、九章、附录 A/B、50 条有序参考文献：通过 check_pages.cjs
+          - 指定正文短语与排除短语：通过 PDF 提取文本检查
+          - PDF 为 Actions 临时产物；未提交回仓库
+          EOF
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r8-readonly-qa-${{ github.run_id }}
+          path: |
+            01_papers/survey/R7_submission/Survey_Final_Review.pdf
+            01_papers/survey/R7_submission/Figure_Table_Check_Pages.pdf
+            01_papers/survey/R7_submission/R7_Reference_Numbering_QA.md
+            01_papers/survey/R7_submission/source/r8_readonly_qa_report.md
+            01_papers/survey/R7_submission/source/r8_qa_build.log
+            01_papers/survey/R7_submission/source/r8_qa_pages.log
+            01_papers/survey/R7_submission/source/r8_qa_pdfinfo.txt
+          retention-days: 7

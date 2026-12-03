@@ -1,0 +1,69 @@
+[
+  {
+    "branch": "experiments/h1-k0-triggerbench-20261106",
+    "expected_sha": "0a043abbf575d6b21f8d4095dbdfba7bad880465",
+    "before_sha": "0a043abbf575d6b21f8d4095dbdfba7bad880465",
+    "before_exit": 0,
+    "delete_exit": 128,
+    "delete_result": "client_loop: send disconnect: Broken pipe\nsend-pack: unexpected disconnect while reading sideband packet\nfatal: the remote end hung up unexpectedly",
+    "after_sha": null,
+    "after_exit": 0
+  },
+  {
+    "branch": "experiments/h1-k3-review-prep-20261117",
+    "expected_sha": "4eb98bee31a6182bcf8e1ee724679460da008686",
+    "before_sha": "4eb98bee31a6182bcf8e1ee724679460da008686",
+    "before_exit": 0,
+    "delete_exit": 128,
+    "delete_result": "ssh_dispatch_run_fatal: Connection to 20.205.243.166 port 22: Connection timed out\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.",
+    "after_sha": null,
+    "after_exit": 128
+  },
+  {
+    "branch": "repro/trace-aaai2026-20261119",
+    "expected_sha": "0f50a5fccd88a0e95186734e708bac11038f1687",
+    "before_sha": "0f50a5fccd88a0e95186734e708bac11038f1687",
+    "before_exit": 0,
+    "delete_exit": 128,
+    "delete_result": "client_loop: send disconnect: Broken pipe\nfatal: the remote end hung up upon initial contact",
+    "after_sha": null,
+    "after_exit": 128
+  },
+  {
+    "branch": "repro/vlsu-original-20261119",
+    "expected_sha": "9b9ac304ff9b854c092c168268658caf4a336271",
+    "before_sha": "9b9ac304ff9b854c092c168268658caf4a336271",
+    "before_exit": 0,
+    "delete_exit": 128,
+    "delete_result": "client_loop: send disconnect: Broken pipe\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.",
+    "after_sha": null,
+    "after_exit": 128
+  },
+  {
+    "branch": "repro/thinkingguard-full-20261119",
+    "expected_sha": "b4f4a58243091f1d782681f46f69ce052bd696ad",
+    "before_sha": "b4f4a58243091f1d782681f46f69ce052bd696ad",
+    "before_exit": 0,
+    "delete_exit": 128,
+    "delete_result": "ssh_dispatch_run_fatal: Connection to 20.6.7.17 port 22: Connection timed out\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.",
+    "after_sha": "b4f4a58243091f1d782681f46f69ce052bd696ad",
+    "after_exit": 0
+  },
+  {
+    "branch": "repro/mssbench-multiagent-20261119",
+    "expected_sha": "0de6e8950075439e14486f8c99fc485ea0f0bb54",
+    "before_sha": "0de6e8950075439e14486f8c99fc485ea0f0bb54",
+    "before_exit": 0,
+    "delete_exit": 0,
+    "delete_result": "success",
+    "after_sha": null,
+    "after_exit": 128
+  },
+  {
+    "branch": "experiment/sija-post-reconstruction-gap-20261117",
+    "expected_sha": "aa3174262ee2ab5692912f0e10eebeba8682dc29",
+    "before_sha": null,
+    "before_exit": 0,
+    "delete_result": "SKIPPED SHA mismatch or remote read failure"
+  }
+]

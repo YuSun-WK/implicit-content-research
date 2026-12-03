@@ -12,3 +12,17 @@ __pycache__/
 models/
 checkpoints/
 datasets/
+# ResearchOps local resources and large artifacts (tracked historical survey PDFs remain tracked)
+04_experiments/**/data/
+04_experiments/**/checkpoints/
+04_experiments/**/runs/**/raw/
+04_experiments/**/runs/**/cache/
+*.safetensors
+*.ckpt
+*.pth
+*.pt
+*.onnx
+*.parquet
+.venv/
+node_modules/
+.playwright/

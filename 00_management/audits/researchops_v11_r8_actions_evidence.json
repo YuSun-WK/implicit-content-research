@@ -1,0 +1,15 @@
+{
+  "workflow_run_id": 46662800705,
+  "status": "completed",
+  "conclusion": "success",
+  "job_id": 142696584420,
+  "steps_all_success": true,
+  "pdf_pages": 46,
+  "figure_table_check_pages": 17,
+  "reference_labels": "1-50 once and in order",
+  "artifact_id": 15495813410,
+  "artifact_size_bytes": 3934662,
+  "artifact_retention_days": 7,
+  "main_sha_unchanged": "87311c53596ee5dde2b83f7683bf12ec35b6a923",
+  "pr_head_after_run": "0b7a2b1b2fb819134d8b00d3ec69660b01bc7a0e"
+}

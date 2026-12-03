@@ -1,0 +1,12 @@
+{
+  "cli_version": "0.169.0",
+  "proxy_doctor": "4 ok, 0 warn, 0 fail",
+  "method": "Codex exec read-only with no-tool prompt returned startup instruction marker and registry path",
+  "locations": {
+    "server_root": "PASS",
+    "projects_isolated_non_git": "PASS",
+    "outside_tree_non_git": "PASS"
+  },
+  "marker": "RESEARCHOPS_GLOBAL_V11_20261201",
+  "registry": "/home/ubuntu/data/my_project/registry/local_assets.json"
+}

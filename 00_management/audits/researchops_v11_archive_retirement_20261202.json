@@ -1,0 +1,96 @@
+{
+  "qa_pr": 84,
+  "remote_commit_sha": "b73765613eb974e38d987a03a73ece4d89d72e4c",
+  "inventory_sha256": "9d20895c8008d48bd395055f4e2e69dd01027cca38ac4b2c7162e018913f8e05",
+  "source_file_count": 13,
+  "remote_inventory_fetch_matches_local": true,
+  "per_file_hash_verified": true,
+  "files": [
+    {
+      "kind": "code",
+      "destination": "00_management/audits/researchops_qa_archive/qa_success/src/task.py",
+      "sha256": "a058635159a4143a1256ab77663de621c973055ccf5c7bb4320211bf8ee45033",
+      "bytes": 1012
+    },
+    {
+      "kind": "config",
+      "destination": "00_management/audits/researchops_qa_archive/qa_success/configs/config.json",
+      "sha256": "7b66a57380d4796c3584067fa433d31656a84879799f956a59abbe8ce3141666",
+      "bytes": 11
+    },
+    {
+      "kind": "task",
+      "destination": "00_management/audits/researchops_qa_archive/qa_success/tasks/TASK.md",
+      "sha256": "eec939112d649efcd8e6fb202efdd191d6e25e37c14d583058302d20001f8f56",
+      "bytes": 109
+    },
+    {
+      "kind": "log",
+      "destination": "00_management/audits/researchops_qa_archive/qa_success/runs/qa_success/worker.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "kind": "log",
+      "destination": "00_management/audits/researchops_qa_archive/qa_success/runs/qa_success/execution.log",
+      "sha256": "7eecb2fa48ffb1708c24a58459b221dbbe8c2599e6e8ce40022bf026e35b9a8c",
+      "bytes": 74
+    },
+    {
+      "kind": "smoke",
+      "destination": "00_management/audits/researchops_qa_archive/qa_success/runs/qa_success/smoke_test.json",
+      "sha256": "70a9e5216f952948b448808809eef5a38e59efc712cf54e79996320850c717b2",
+      "bytes": 1288
+    },
+    {
+      "kind": "manifest",
+      "destination": "00_management/audits/researchops_qa_archive/qa_success/runs/qa_success/run_manifest.json",
+      "sha256": "21356487c34bc5054056ece9420c1871fd6f3a87ce9a99cd02ab136845526cff",
+      "bytes": 1267
+    },
+    {
+      "kind": "terminal",
+      "destination": "00_management/audits/researchops_qa_archive/qa_success/runs/qa_success/terminal_status.json",
+      "sha256": "77dec4605f047460d15fa97ad931b8fea1b234cc71540fa0892b4e066476b056",
+      "bytes": 308
+    },
+    {
+      "kind": "raw_metrics",
+      "destination": "00_management/audits/researchops_qa_archive/qa_success/runs/qa_success/raw_metrics.json",
+      "sha256": "79c97203ca99ad88498266ec54f838ddf0c6ce7832c03e6d92b7ca32be2416bf",
+      "bytes": 16
+    },
+    {
+      "kind": "summary_metrics",
+      "destination": "00_management/audits/researchops_qa_archive/qa_success/runs/qa_success/metrics.json",
+      "sha256": "17e0d87e53feb04c784019e731ee3c11b7062fbeed624f6ba3378650640baa93",
+      "bytes": 31
+    },
+    {
+      "kind": "predictions",
+      "destination": "00_management/audits/researchops_qa_archive/qa_success/runs/qa_success/predictions.jsonl",
+      "sha256": "1865672a5fafb82e0d65bc844e4d963fd00f1e6d8f726363c2566560cbdd7f8b",
+      "bytes": 24
+    },
+    {
+      "kind": "validation",
+      "destination": "00_management/audits/researchops_qa_archive/qa_success/runs/qa_success/validation_report.json",
+      "sha256": "abfe3e66fb4848cd8281d35e34a8b4d968a75b8654dcf177adac1475db27574a",
+      "bytes": 614
+    },
+    {
+      "kind": "report_zh",
+      "destination": "00_management/audits/researchops_qa_archive/qa_success/runs/qa_success/REPORT_zh.md",
+      "sha256": "be5e9669dc942187172b64a2fbd02e8fc3758d8df05ad68e01280e595a1041c3",
+      "bytes": 139
+    }
+  ],
+  "synthetic_only": true,
+  "branch_retirement": "CLOSED_AND_REMOTE_BRANCH_DELETED",
+  "pr_closed": true,
+  "pr_merged": false,
+  "remote_branch_absent": true,
+  "commit_inventory_fetch_after_branch_deletion": "PASS",
+  "local_clone_removed": true,
+  "local_clone_allocated_bytes_before": 21229568
+}

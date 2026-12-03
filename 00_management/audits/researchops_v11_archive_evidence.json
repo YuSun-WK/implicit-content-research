@@ -1,0 +1,13 @@
+{
+  "qa_pr": 84,
+  "draft": true,
+  "archive_branch": "infrastructure/researchops-qa-archive-20261201-v11",
+  "remote_commit_sha": "b73765613eb974e38d987a03a73ece4d89d72e4c",
+  "file_count": 13,
+  "required_kinds_present": 12,
+  "inventory_remote_fetch": "PASS",
+  "push_client_exit": 128,
+  "push_remote_applied": true,
+  "recovery_and_verify": "PASS",
+  "synthetic_only": true
+}

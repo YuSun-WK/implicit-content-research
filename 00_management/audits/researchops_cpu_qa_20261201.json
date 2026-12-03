@@ -1,0 +1,25 @@
+{
+  "case_states": {
+    "success": "SUCCEEDED",
+    "failure": "FAILED",
+    "timeout": "TIMED_OUT"
+  },
+  "case_exit_codes": {
+    "success": 0,
+    "failure": 7,
+    "timeout": -15
+  },
+  "notification_queue_files": 3,
+  "cleanup_deleted": [
+    "tmp/temporary.txt"
+  ],
+  "cleanup_skipped": [
+    "outside-link",
+    "../protected.txt",
+    "result.txt"
+  ],
+  "startup_marker_and_worker_survival": "asserted by test_researchops.py",
+  "codex_duplicate": "ALREADY_QUEUED after earlier exit-code-0 queue receipt; no second CLI delivery",
+  "source": "CPU-only synthetic QA; private absolute paths omitted",
+  "codex_delivery": "event 1f674acacf7f542f5021794d reached the current conversation; no automatic processing acknowledgement"
+}

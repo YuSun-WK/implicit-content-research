@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "queue": "/home/ubuntu/data/samba_share/researchops_notifications",
+  "run_root": "/home/ubuntu/data/my_project",
+  "dependency_index": "/home/ubuntu/data/my_project/registry/notification_dependencies.json",
+  "retention_days": 7
+}

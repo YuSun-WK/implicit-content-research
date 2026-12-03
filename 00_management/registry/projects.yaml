@@ -1,0 +1,3 @@
+schema_version: 1
+# 用户确认后注册；没有已确认的新项目。
+projects: []
