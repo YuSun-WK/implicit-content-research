@@ -26,3 +26,14 @@ Windows 客户端资源实测,NOT TESTED,静态核查 15 秒轮询、退避、�
 旧 project 正式迁移,PASS,主 clone 搬至 my_project/repositories/implicit-content-research；worktree 正常移除；旧 project 为空并 rmdir；Git SHA/分支/status 与全局规范验证通过,禁止重新使用旧 project 路径
 PR #84 合成测试收尾,PASS,必要 inventory 与逐文件 SHA256 已在 PR #83；PR #84 closed 未合并，远端测试分支已删，本地 clone 已清理,无
 通知维护配置实际生效,PASS,正式与 QA 队列 dry run/apply 均未删除未满足条件事件；正式队列经 notify 配置触发维护；7 天与 SQLite 保持,正式科研文件 cleanup --apply 仍禁用
+GitHub 五级目录与正式资料,PASS,PR83 的 00_management 至 04_experiments 结构；P042 和关键研究结论迁入；旧实验无新增,合并后在 main 复查
+GitHub 重要科研证据保护,PASS,#82 的 13 文件同哈希；#73-78 固定来源 Commit 删除分支后仍可读取；R8 PDF SHA 一致,六个无 PR 草稿与 H1 分支保留待学术审阅
+GitHub 全部分支与 PR 分类,PASS,GitHub 分页取得 86 分支/84 PR；逐项 SHA/PR/合并后提交/worktree 分类见 github_cleanup_inventory.csv,仓库新分支出现时重新盘点
+GitHub 历史冗余分支清理,PASS,删除 77 分支后 API 复查剩 9；均逐名核验 SHA 与依赖,PR83 合并后删除其工作分支
+GitHub 历史开放 PR 收尾,PASS,#73 #74 #76 #77 #78 #82 已关闭；#84 仍关闭；仅 #83 开放,PR83 合并后复查 PR 状态
+GitHub 文件去重与目录引用,PASS,删除 6 份 R5 被替代草稿；README 22 链接有效；Markdown 仅 legacy 原 README 有 2 个历史旧链接；6 条已删分支链接改固定 SHA,其余 R2/R3/R4 草稿需独立学术审阅
+GitHub R8 正式综述构建,PASS,只读 Actions run 47057625755 通过：46 页/5 图/7 表/50 参考文献/17 QA 页,main 上源文件变化时重跑
+Chat Work Codex 长期协作规范,PASS,根 AGENTS.md 与 researchops.md 加入 main/PR/复用分支/并发校验/文件生命周期规则,服务器全局入口同步后复测
+PR83 最终差异与合并冲突,PASS,PR83 变更未加入旧实验；本地 main 与工作分支无冲突；Actions QA 成功,Ready 后按仓库保护和审批规则合并
+PR83 合并与 main 首页,NOT TESTED,撰写本轮矩阵时 PR83 仍 Draft,完成 Ready、合并、远端首页核验
+服务器主 clone 与全局规范同步,NOT TESTED,撰写本轮矩阵时仍在 PR83 分支,合并后切 main，同步部署副本并用新 CLI 验证

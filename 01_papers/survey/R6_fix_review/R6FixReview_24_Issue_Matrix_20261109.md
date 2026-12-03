@@ -2,7 +2,7 @@
 
 > **冻结PR#61稿**：`c125c6358c655951d07286763f3b7a3eed6e9275`；**审稿单独分支，只记录判决**。R6-A4的24项由原A0=11、A1=14、A2=18、A3=17合计60历史编号唯一映射，本表**复用相同主归属，不新生P0编号**。  
 > **结果**：3 P0→1 CLOSED/2 PARTIAL；17 P1→11 CLOSED/6 PARTIAL；4 P2→4 CLOSED。合计**16 CLOSED/8 PARTIAL**。闭环标准必须就原A4目标审核，原始论文/公开代码不可证部分可以保留O，不强迫伪证。  
-> **参考**：[PR#61修订](https://github.com/YuSun-WK/implicit-content-research/pull/61)、[R6-A4全稿24项根因](https://github.com/YuSun-WK/implicit-content-research/blob/survey/r6a-academic-review-20261109/03_survey/R6_review/R6A4_Deduplicated_Issue_Register.md)、[本轮独立Verdict](R6FixReview_Independent_Verdict_20261109.md)；“CLOSED”为学术问题目标满足，**并非**给PR/论文提交通过的同义词。
+> **参考**：[PR#61修订](https://github.com/YuSun-WK/implicit-content-research/pull/61)、[R6-A4全稿24项根因](https://github.com/YuSun-WK/implicit-content-research/blob/ecefe7114d335003c1e444ad64513088cfd7eb29/03_survey/R6_review/R6A4_Deduplicated_Issue_Register.md)、[本轮独立Verdict](R6FixReview_Independent_Verdict_20261109.md)；“CLOSED”为学术问题目标满足，**并非**给PR/论文提交通过的同义词。
 
 | 整改单元 | 对应所有历史编号 | 学术判定 | PR#61真实修订定位 | 判定理由（证据P/S/H/O保持原分层） | 若未关闭，必须怎样改 |
 |---|---|---|---|---|---|
@@ -33,7 +33,7 @@
 
 ## 复核前置要件与稿件级状态
 
-**不能先合并后复查**。优先执行两项P0的精确增量，联动P1-01/P1-03/P1-05/P1-08/P1-12/P1-16，其余已CLOSED的科学内容不再被机械重写。所有实改须更新[24项源追踪Ledger](https://github.com/YuSun-WK/implicit-content-research/blob/survey/r6fix-full-draft-major-revision-20261109/03_survey/R6_fix/R6Fix_Source_and_Change_Ledger.md)的新commit/行，避免只在审稿表标CLOSED而稿件仍旧。
+**不能先合并后复查**。优先执行两项P0的精确增量，联动P1-01/P1-03/P1-05/P1-08/P1-12/P1-16，其余已CLOSED的科学内容不再被机械重写。所有实改须更新[24项源追踪Ledger](https://github.com/YuSun-WK/implicit-content-research/blob/c125c6358c655951d07286763f3b7a3eed6e9275/03_survey/R6_fix/R6Fix_Source_and_Change_Ledger.md)的新commit/行，避免只在审稿表标CLOSED而稿件仍旧。
 
 **外部数据/正式实验仍O**：VLSU公开CSV与正式论文版本差、AUTALIC受限CSV的真实类别统计、ThinkingGuard配对单因素严格度与出版社最终Track、MMSafeAware公开发布图像、Meerkat来源Parquet及训练run配置、MCIB条件loss真实batch shape。它们不会因24项审稿进度而转为作者违规或已复现的结论。
 

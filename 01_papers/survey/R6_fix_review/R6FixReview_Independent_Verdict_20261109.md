@@ -1,7 +1,7 @@
 # R6-Fix-Review｜PR #61正式独立学术复审与修订关闭裁决
 
 > **独立审核记录：2026-11-09；REVISION-REVIEW COMPLETE，SOURCE PATCH NOT MODIFIED**  
-> **审核对象固定**：PR [#61](https://github.com/YuSun-WK/implicit-content-research/pull/61)，R6-Fix稿固定commit `c125c6358c655951d07286763f3b7a3eed6e9275`（九章正文、T2–T7、Bib 48条、R6_fix四份审计文件）；源稿PR #57固定`c04d6a23e864923acd64c192c8b05dc597c2bb90`。原R6-A4整改要求见[24项根因表](https://github.com/YuSun-WK/implicit-content-research/blob/survey/r6a-academic-review-20261109/03_survey/R6_review/R6A4_Deduplicated_Issue_Register.md)。  
+> **审核对象固定**：PR [#61](https://github.com/YuSun-WK/implicit-content-research/pull/61)，R6-Fix稿固定commit `c125c6358c655951d07286763f3b7a3eed6e9275`（九章正文、T2–T7、Bib 48条、R6_fix四份审计文件）；源稿PR #57固定`c04d6a23e864923acd64c192c8b05dc597c2bb90`。原R6-A4整改要求见[24项根因表](https://github.com/YuSun-WK/implicit-content-research/blob/ecefe7114d335003c1e444ad64513088cfd7eb29/03_survey/R6_review/R6A4_Deduplicated_Issue_Register.md)。
 > **职责**：只审学术质量、声明与证据；不直接修改R6-Fix、R5-C、R6-A的科学正文或合并PR；不替代R6-V的PDF/SVG实渲染、BibTeX编译和目标会议格式验收。若后续源稿变更，本裁决必须重新对新commit核验。  
 > **学术证据类型**：F正式出处；P作者论文报告结果/GT（未独立复现）；S固定公开代码/发布数据静态观察；H跨论文综合；O尚未闭合。各题材为评价指南，不把R6-Fix内部自述当成果成立的证据。
 
@@ -35,7 +35,7 @@
 
 ### P0-02｜PARTIAL：固定作者源代码可复核，但“外部审稿人可直接访问完整证据”尚不成立
 
-**正面**：本轮对[固定索引](https://github.com/YuSun-WK/implicit-content-research/blob/survey/r6fix-full-draft-major-revision-20261109/03_survey/R6_fix/R6Fix_Public_Code_Evidence_Index.md)的几处高风险静态证据重新独立访问**作者公开仓库固定commit**：
+**正面**：本轮对[固定索引](https://github.com/YuSun-WK/implicit-content-research/blob/c125c6358c655951d07286763f3b7a3eed6e9275/03_survey/R6_fix/R6Fix_Public_Code_Evidence_Index.md)的几处高风险静态证据重新独立访问**作者公开仓库固定commit**：
 - [RV-HATE ppo_eval.py@acfe053 L155–180](https://github.com/leeyejin1231/RV-HATE/blob/acfe053172a7266c8dde3759551882701478cdac/ppo_eval.py#L155-L180)与[L33–67](https://github.com/leeyejin1231/RV-HATE/blob/acfe053172a7266c8dde3759551882701478cdac/ppo_eval.py#L33-L67)确有`EnsembleEnv(test_data,...)`及标签宏F1 reward；这是**公开脚本入口**事实，不能无对应正式训练记录断言作者发表的模型权重真实这样训练。
 - [CADET dataloader@1f1a25 L119–142](https://github.com/Shu-Wan/cadet/blob/1f1a25d56907c9aa83f9285ce32753a6945097f6/src/cadet/datasets/dataloader.py#L119-L142)和[L257–313](https://github.com/Shu-Wan/cadet/blob/1f1a25d56907c9aa83f9285ce32753a6945097f6/src/cadet/datasets/dataloader.py#L257-L313)返回`train,test,test`，结合[trainer L219–252](https://github.com/Shu-Wan/cadet/blob/1f1a25d56907c9aa83f9285ce32753a6945097f6/src/cadet/training/cadet_trainer.py#L219-L252)会对所传val调F1用于模型选择；正式训练run mapping仍O。
 - [MultiMM data_utils@33a01f L67–100](https://github.com/DUTIR-YSQ/MultiMM/blob/33a01f111208b2ddbacdb06a667828c1246cc42b/code_metaphor/data_utils.py#L67-L100)明确对train/val/test取CSV第六列构造`senti`；这证明公开检测路径的测试辅助输入，**不等于独立判定所有正式论文表格使用同一运行入口**。

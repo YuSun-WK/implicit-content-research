@@ -35,3 +35,25 @@ Samba `[share]` 实际映射 `/home/ubuntu/data/samba_share`，正式通知队�
 逐项状态见 `acceptance_matrix.csv`。用户本人只需完成一次合并的 Windows 网络/异常退出/资源采样测试，并回传 ACK 与观测值；无须重复已通过的弹窗、声音或离线补发测试。真实 GPU 模型 smoke、科学指标和正式科研归档仅在首个用户批准的新项目中执行。本轮未启动 GPU 科研任务。
 
 **目前仍不建议正式启用自动科研运行，不满足合并 main 条件。PR #83 保持 Draft。**
+
+## 2026-12-03｜GitHub 仓库专项整理与合并门槛
+
+本节仅更新 GitHub 仓库状态；上文 2026-12-02 的“PR #83 不合并 main”是当时的执行决定。用户本轮明确调整了**仓库目录合并**门槛；它不解除正式科研运行的 GPU、通知及清理验收门槛。
+
+### 远端引用与 PR
+
+从 GitHub 分页 API 重新取得 86 个分支、84 个 PR（7 个开放）。逐分支固定原 SHA、对应 PR、最后合并时间、是否为 PR #83 祖先、是否在合并后追加提交及本地 worktree，见 [完整清单](github_cleanup_inventory.csv)。删除前唯一活动 worktree 是 PR #83 主工作副本。已合并 PR 的 64 个冗余分支（包括 squash/rebase 后非祖先分支）无最后合并后的新增提交；其 PR 历史及固定 Commit 保留。另有 6 个旧研究/审计开放 PR（#73、#74、#76、#77、#78、#82）关闭而未合并旧目录；对应分支删除前已迁移正式阅读卡、关键研究决策或逐哈希同一审计资料，删后六个固定来源 Commit 均可经 GitHub API 读取。已关闭未合并的综述/Zotero PR #9、#59、#61–#64、#72 的 7 个旧工作分支，按当前正式综述、图件、索引和对应 PR 历史核对后删除。共删除 **77 个远端分支**，复查剩 **9 个**；PR 开放数为 **1 个（#83）**。#84 仍为已关闭、未合并，来源 Commit 与清单证据保持可读。
+
+保留 main、PR #83；`research/h1-k2-novelty-mechanism-audit-20261117` 含独有历史实验与机制审计证据，不迁入正式实验目录；另外 6 个无 PR 的 R2/R3/R4 综述草稿/审阅分支与当前正式稿并非逐字等价，尚不能证明全部独有学术细节已保留，故先留待内容审阅。**不为了进一步降低数量而强删这些分支。** PR #83 合并且没有独有后续提交后，其分支可再删除，预计只剩 8 个引用。历史文档中的分支名称作为当时证据不改写。
+
+### 文件处理及正式入口
+
+本轮处理前 PR #83 工作树追踪文件 **278** 个；提交后的工作树 **276** 个。删除 6 份已被完整正式综述正文取代、构建不读取的 R5 分章草稿（原件可由 `f02b7509ee3c826fba4631c442661b70a9ae4977` 恢复）；保留 R5 引文/开放问题、R6/R8 学术审计、PDF 与正式构建源码。没有删除具有引用或独立 QA 用途的历史 PDF。将 #73 的 P042 全文阅读卡及唯一 Paper ID/来源记录迁入 `01_papers/literature/`，状态明确为“待用户审阅、未独立复现”。将 #74/#76/#77 的 SIJA 结论与否证门槛合为一份 `02_research_ideas/rejected/SIJA_Research_Decisions.md`，将 #78 的 VLSU 条件性方案归为一份 `02_research_ideas/candidates/VLSU_Research_Decision.md`；原始审计仍通过固定 Commit 可查，旧 `06_experiments/` 内容未导入正式实验区。#82 的 13 个文件与现有 `00_management/audits/historical_workflow_audit/` 逐项同哈希，无重复导入。根 README 改为中文总索引，22 个相对入口已核验存在。
+
+正式综述为 [`Survey_R8_Full_Rewrite.pdf`](../../01_papers/survey/R8_submission/Survey_R8_Full_Rewrite.pdf)，当前源码为 `01_papers/survey/R5_full_draft/Survey_Full_Draft.md` 与 `R7_submission/source/`。本轮提交 `ee61c7f64df466c5b99ee88ee78a1160a827ec1e` 的只读 Actions [run 47057625755](https://github.com/YuSun-WK/implicit-content-research/actions/runs/47057625755) 成功：46 页、5 图、7 表、50 条有序参考文献、17 页图表抽查；PDF 与日志为 7 天临时 artifact，未自动推送或覆盖正式 PDF。既有正式 R8 PDF SHA256 `c76b40a3882d2e445c44e45bd0740f90950f375a6779b4f5b8453c40adb19958`。
+
+### 长期协作与剩余事项
+
+`AGENTS.md` 和 `00_management/standards/researchops.md` 现规定 main 是已确认资料的正式入口；已定稿小改动可在授权和保护规则允许时直入 main，重大实验、科研结论、代码、目录迁移、大量删除使用 PR。同一活动项目复用一个分支和 PR；写入前核对远端 SHA、工作区及并发修改；持续报告优先更新原文件，独立实验轮次证据不得覆盖。完成后检查合并、首页、证据及废弃分支。服务器唯一主 clone 与全局入口同步另行实际核验。
+
+本轮 GitHub 目录合并已具备内容与 R8 QA 证据；**截至本节撰写时 PR #83 仍待最终合并操作**。ResearchOps 验收矩阵中的真实 GPU smoke、Windows 网络/客户端异常恢复和资源采样仍未完成；正式自动科研运行与科研文件自动删除保持禁用。用户本人仅需按既有指南完成一次 Windows 合并测试；真实 GPU smoke 留待首次获批准的新科研项目。
