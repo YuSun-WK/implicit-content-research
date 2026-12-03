@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - infrastructure/researchops-reorganization-20261201
+      - main
     paths:
       - .github/workflows/r8-readonly-qa.yml
       - 01_papers/survey/R7_submission/source/**
