@@ -86,5 +86,11 @@
     }
   ],
   "synthetic_only": true,
-  "branch_retirement": "PENDING"
+  "branch_retirement": "CLOSED_AND_REMOTE_BRANCH_DELETED",
+  "pr_closed": true,
+  "pr_merged": false,
+  "remote_branch_absent": true,
+  "commit_inventory_fetch_after_branch_deletion": "PASS",
+  "local_clone_removed": true,
+  "local_clone_allocated_bytes_before": 21229568
 }

@@ -3,7 +3,7 @@
 适用于本仓库及同步部署的服务器科研项目。先读 00_management/standards/researchops.md；从非仓库目录启动时，显式加载规范与本地注册表。禁止把本文件存在当作自动加载成功的证据。
 
 - 用户批准后才创建项目名、数据集名、重要实验名；英文小写下划线，固定技术文件名无需逐一确认。先查注册表，不重复下载或 clone。
-- 服务器根目录 /home/ubuntu/data/my_project；项目 projects/<name>，公共 datasets/<name>/<version>，公共 models/；本地 registry 解析实际路径。实际部署前验证目录、权限和既有进程。
+- 服务器根目录 /home/ubuntu/data/my_project；项目 projects/<name>，公共 datasets/<name>/<version>，公共 models/；GitHub 科研知识库主工作副本统一在 repositories/implicit-content-research/。本地 registry 解析实际路径。实际部署前验证目录、权限和既有进程。
 - 正式运行：preflight → 独立 smoke test → 固定代码/配置/数据/模型 → 独立 tmux → 首批有效计算及日志健康检查 → 返回 Run ID，停止模型轮询。失败先修复，重试用新 run_id，不覆盖旧结果。
 - Runner 捕获逐 worker 状态、退出码、时间、超时和日志；结果验证与进程退出是不同状态。用户通知和 Codex 通知须实测，失败保留事件及人工恢复说明。
 - 新实验统一 04_experiments/<project_name>/；先生成任务、配置、运行证据、脱敏指标/预测和报告，按 allowlist 提交独立 Draft PR；禁止自动合并 main。不要提交原始数据、权重、凭据或私有绝对路径。
@@ -11,4 +11,5 @@
 - 文献和综述历史内容保真；不得把历史快照当现况，不得用不存在的实验结果支持论文主张。
 - 创建目录、checkout、数据或模型副本前，先查本地注册表、现有文件、Git worktree 和进程依赖；未经确认不重复下载或 clone。临时内容放入明确的 QA/临时工作目录，结束后检查并记录保留或清理决定。
 - 正式结果归档且远端核验后运行清理检查；通知按回执、审计、归档及保留期限管理，已确认事件保留紧凑去重摘要。日志限量或轮转，复用现有脚本与报告，不重复生成职责相同的文件。
-- 正式科研数据、日志及证据验收前禁止自动删除。已确认的目录命名与 Samba 路径未经用户批准不得改变；旧 `project/` 工作副本迁移须先完成 Git worktree 和依赖核验。
+- 正式科研数据、日志及证据验收前禁止自动删除。已确认的目录命名与 Samba 路径未经用户批准不得改变；旧 `/home/ubuntu/data/project/` 已迁出并取消，禁止在该路径创建科研项目、临时 checkout 或工作副本。
+- 临时 ResearchOps QA 只放在 `researchops/` 下的明确目录；完成并归档证据后检查运行依赖，精确清理重复 QA、可再生缓存与中间产物。不新增顶层 `tmp/`，不复制整个 QA 目录保存证据。

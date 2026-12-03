@@ -28,17 +28,17 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$queue\windows_notify.p
 
 当前未安装自启动服务或计划任务。完成桌面验收后，是否将客户端加入 Windows 自启动可另行决定；在那之前关闭 PowerShell 窗口就停止通知客户端，服务器事件仍保留。
 
-## 离线补发和去重（待 Windows 实测）
+## 离线补发和去重（已通过，以下为追溯命令）
 
-服务器已在现有 QA 队列预置事件 `1bd84b4075268186569c741c`。先关闭原 QA 客户端，再运行以下命令；把 `<服务器地址>` 换成上次可用地址。第二次运行不应再次显示相同事件，也不应改写 ACK。
+服务器实际读取事件及 ACK：event_id 一致，状态 `DISPLAY_REQUESTED`，时间 `2026-12-02T07:56:54.3543833Z`。用户报告两次运行的 ACK 修改时间不变，服务器仅一份回执；该事件的文件去重通过，无需重做。
 
 ```powershell
-$q='\\\\<服务器地址>\\share\\researchops_notifications\\v11_qa'
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$q\\windows_notify.ps1" -QueueDirectory $q -Once
-Get-Content -LiteralPath "$q\\1bd84b4075268186569c741c.ack.json" -Raw
-$before=(Get-Item -LiteralPath "$q\\1bd84b4075268186569c741c.ack.json").LastWriteTimeUtc
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$q\\windows_notify.ps1" -QueueDirectory $q -Once
-$before; (Get-Item -LiteralPath "$q\\1bd84b4075268186569c741c.ack.json").LastWriteTimeUtc
+$q='\\<服务器地址>\share\researchops_notifications\v11_qa'
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$q\windows_notify.ps1" -QueueDirectory $q -Once
+Get-Content -LiteralPath "$q\1bd84b4075268186569c741c.ack.json" -Raw
+$before=(Get-Item -LiteralPath "$q\1bd84b4075268186569c741c.ack.json").LastWriteTimeUtc
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$q\windows_notify.ps1" -QueueDirectory $q -Once
+$before; (Get-Item -LiteralPath "$q\1bd84b4075268186569c741c.ack.json").LastWriteTimeUtc
 ```
 
 `DISPLAY_REQUESTED` 只说明 Windows 接受显示请求，本次不要求再次人工确认声音或弹窗。异常退出和网络恢复仍待专用事件实测。
@@ -50,3 +50,31 @@ Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" | Where-Object { $
 ```
 
 未经用户批准，不设置开机自启动、计划任务或服务。
+
+## 最后一次合并测试（网络/异常退出/资源，待用户执行）
+
+专用事件 `0067e985234fe8a324461612` 已在同一 QA 队列排队。以下整段只结束自身启动的两个测试进程；先从共享复制客户端，因此断网后仍能启动。按提示手动断开、恢复网络，不修改 Windows 网络配置。完成后回传 ACK、两次资源值和是否重复通知。
+
+```powershell
+$q='\\<服务器地址>\share\researchops_notifications\v11_qa'
+$local=Join-Path $env:TEMP 'researchops_notify_v11.ps1'
+Copy-Item -LiteralPath "$q\windows_notify.ps1" -Destination $local -Force
+Read-Host '请先断开 Windows 网络，再按 Enter'
+$arguments='-NoProfile -ExecutionPolicy Bypass -File "'+$local+'" -QueueDirectory "'+$q+'"'
+$p1=Start-Process powershell.exe -ArgumentList $arguments -PassThru
+Start-Sleep -Seconds 5
+Stop-Process -Id $p1.Id -Force
+$p2=Start-Process powershell.exe -ArgumentList $arguments -PassThru
+try {
+  Read-Host '请恢复网络，确认共享可访问后按 Enter'
+  $before=Get-Process -Id $p2.Id | Select-Object Id,CPU,WorkingSet64
+  Start-Sleep -Seconds 120
+  $after=Get-Process -Id $p2.Id | Select-Object Id,CPU,WorkingSet64
+  $before; $after
+  Get-Content -LiteralPath "$q\0067e985234fe8a324461612.ack.json" -Raw
+} finally {
+  Stop-Process -Id $p2.Id -Force -ErrorAction SilentlyContinue
+}
+```
+
+该事件日常有效回执是 `DISPLAY_REQUESTED`，无需人工重复确认弹窗或声音。若 ACK 缺失，保留原始队列与客户端窗口错误信息，不标记通过。

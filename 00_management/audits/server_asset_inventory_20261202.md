@@ -1,4 +1,6 @@
-# 服务器文件资产盘点（2026-12-02 UTC）
+# 服务器文件资产盘点（迁移前快照，2026-12-02 UTC）
+
+> 本盘点保留旧路径作为迁移前证据；当前目录、占用和清理结果见 `ResearchOps_FINAL_REPORT_zh.md`。
 
 逐项清单见同目录 `server_asset_inventory_20261202.csv`：73 行，记录绝对路径、实际占用块数、条目数、mtime、可得的 birthtime、来源、用途、依赖、GitHub 状态、可再生性、重复性、建议与风险。大小按 `st_blocks × 512` 汇总，目录行包含子树，**上下级不可相加**。只盘点 `/home/ubuntu/data/project`、`my_project`、ResearchOps 通知共享及本人全局 AGENTS/QA 探针；未进入其他成员的私有实验目录。Linux 部分文件的创建时间不可得，表内标为 unavailable；mtime 不等于创建时间。
 

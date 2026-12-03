@@ -1,10 +1,12 @@
 # ResearchOps V1.1｜可靠性加固与正式启用验收报告
 
+> 本文件记录迁移前的 V1.1 阶段性验收；2026-12-02 目录迁移、PR #84 收尾及 Windows 离线补发后的当前结论以 `ResearchOps_FINAL_REPORT_zh.md` 和 `acceptance_matrix.csv` 为准。
+
 日期：2026-12-01—02。基线为 PR #83 的 `4605b130fcd7477aeb8e2d56a4fca2df01aa4d72`。本轮保持五目录布局，没有恢复旧实验、下载数据或模型、启动新的正式科研实验，未干扰其他训练进程。完整逐项结果见 `acceptance_matrix.csv`；下述 PASS 仅指已执行的合成或环境测试。
 
 ## 1. 实际可用功能
 
-- 目录与注册表：已批准的五目录保持原状；本地 registry 仍为空。Codex CLI 0.169.0 的网络 doctor 为 4/4 通过。从标准根目录、projects 隔离目录和树外非 Git 目录执行只读 Codex，均准确返回全局 AGENTS QA 标记与本地 registry 路径，确认本机的全局入口实际被加载。
+- 目录与注册表：已批准的五目录保持原状；本地 registry 当时尚无已批准项目/模型；当前已登记 3 个实存数据集版本与主仓库位置。Codex CLI 0.169.0 的网络 doctor 为 4/4 通过。从标准根目录、projects 隔离目录和树外非 Git 目录执行只读 Codex，均准确返回全局 AGENTS QA 标记与本地 registry 路径，确认本机的全局入口实际被加载。
 - 单 worker CPU 合成 runner：`preflight → smoke → launch → status/validate`。23 项回归及独立残留进程测试覆盖 smoke 缺失、样本数、格式、可复算指标、启动 marker 缺失/延迟/立即退出、启动异常、退出码、超时、子进程残留、过期配置和输入、GPU 预留、PID 复用、清理边界及通知幂等。smoke 与正式输出目录隔离；launch 前重做 Git、配置、数据、模型 manifest、Python/依赖及 GPU 资源检查；多个本工具任务对同一 GPU 的原子预留发生冲突时拒绝后者。多 worker 明确拒绝。
 - 独立运行：专用测试 SSH 连接中启动短 CPU 合成任务，连接关闭时 worker 仍 RUNNING；重新连接后取得 SUCCEEDED、退出码 0、日志和完整结果。临时 SSH QA 公钥已从 `authorized_keys` 移除。另用专用 Codex exec 会话启动 55 秒 CPU 合成任务；该会话退出时任务仍 RUNNING，之后 SUCCEEDED。两个测试均未终止当前主会话。
 - Codex 通知：CLI 正式支持 `queue --thread --resume`。向已退出的独立测试会话投递合成终态事件后，会话自动恢复，检查终态和验证报告，并写匹配 event_id 的 `CONSUMED` 回执。模拟 CLI 故障测试通过失败重试、已排队去重及消费确认；不向 tmux pane 输入命令。

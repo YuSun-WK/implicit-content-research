@@ -2,7 +2,7 @@
 
 ## 目录与命名
 
-服务器 /home/ubuntu/data/my_project/ 下统一 projects/、datasets/、models/、researchops/、registry/、AGENTS.md。数据集目录为复数 datasets，按数据集与固定版本共享；项目可用 data/ 下软链接，解析 realpath 后只读使用，不允许清理脚本跟随软链接删除目标。项目、数据集、重要实验名称先提出英文小写下划线名称供用户批准。项目内部 src/、configs/、scripts/、tasks/、runs/、checkpoints/；Run ID 唯一，失败重试新 ID。注册表的共享 ID、版本、相对路径以 GitHub 为准，服务器实际可用性、绝对路径、运行状态以本地验证为准，不双向覆盖。
+服务器 /home/ubuntu/data/my_project/ 下统一 projects/、datasets/、models/、repositories/、researchops/、registry/、AGENTS.md。主 GitHub 科研知识库工作副本置于 repositories/implicit-content-research/；不再使用旧 project/，不新增顶层 tmp/。临时 QA 在 researchops/ 内建立明确目录，证据归档后精确清理。数据集目录为复数 datasets，按数据集与固定版本共享；项目可用 data/ 下软链接，解析 realpath 后只读使用，不允许清理脚本跟随软链接删除目标。项目、数据集、重要实验名称先提出英文小写下划线名称供用户批准。项目内部 src/、configs/、scripts/、tasks/、runs/、checkpoints/；Run ID 唯一，失败重试新 ID。注册表的共享 ID、版本、相对路径以 GitHub 为准，服务器实际可用性、绝对路径、运行状态以本地验证为准，不双向覆盖。
 
 ## 运行门槛
 

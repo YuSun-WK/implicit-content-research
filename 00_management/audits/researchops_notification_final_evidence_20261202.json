@@ -43,11 +43,20 @@
     "dry_run_no_lock_created": true
   },
   "windows_followup": {
-    "offline_reconnect": "PENDING_WINDOWS",
-    "duplicate_event": "PENDING_WINDOWS",
+    "offline_reconnect": "PASS_EVENT_QUEUED_WHILE_CLIENT_OFFLINE_AND_ACK_PRESENT",
+    "duplicate_event": "PASS_ACK_FILE_UNCHANGED_PER_WINDOWS_TWO_RUN_REPORT",
     "abnormal_exit": "PENDING_WINDOWS",
     "network_unavailable": "PENDING_WINDOWS",
-    "cpu_memory_measurement": "NOT_MEASURED"
+    "cpu_memory_measurement": "NOT_MEASURED",
+    "event_id": "1bd84b4075268186569c741c",
+    "server_event_matches_run": true,
+    "server_ack_status": "DISPLAY_REQUESTED",
+    "server_ack_received_at": "2026-12-02T07:56:54.3543833Z",
+    "server_ack_file_mtime_utc": "2026-12-02T07:56:54.203496+00:00",
+    "server_matching_ack_file_count": 1,
+    "server_ledger_status": "DISPLAY_REQUESTED",
+    "windows_reported_ack_unchanged": true,
+    "desktop_display_confirmation_for_this_event": "NOT_REQUESTED; DISPLAY_REQUESTED is not USER_CONFIRMED"
   },
   "runner_regression": {
     "cases": 23,

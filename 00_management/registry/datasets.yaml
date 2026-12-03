@@ -1,3 +1,18 @@
 schema_version: 1
-# 共享版本元数据；本地路径/可用性在服务器验证。
-datasets: []
+# 共享版本元数据；状态是 2026-12-02 的服务器快照，使用前仍须读本地 registry 核验。
+datasets:
+  - id: vlsu
+    version: cbe363a26d2129ff1b526c283af0a2b7aa3d9b28
+    source: https://github.com/apple-aiml-research/ml-vlsu
+    relative_path: datasets/vlsu/cbe363a26d2129ff1b526c283af0a2b7aa3d9b28
+    server_status_at_audit: images_partially_downloaded
+  - id: impforge
+    version: fe2f480133fa314723f9ab75383e52973035ec39
+    source: https://github.com/ZhangXu0963/CrossGuard
+    relative_path: datasets/impforge/fe2f480133fa314723f9ab75383e52973035ec39
+    server_status_at_audit: source_input_and_author_images
+  - id: triggerbench
+    version: 3ac26e778db94a282711f463f22ba6db99643bee
+    source: https://huggingface.co/datasets/Sandy124/TriggerBench
+    relative_path: datasets/triggerbench/3ac26e778db94a282711f463f22ba6db99643bee
+    server_status_at_audit: complete

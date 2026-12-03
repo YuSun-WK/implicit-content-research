@@ -1,0 +1,204 @@
+{
+  "time_utc": "2026-12-02T08:12:51.241809+00:00",
+  "policy": "exact approved QA directories; no symlink following; no Git worktree; no open file; no queue reference",
+  "removed": [
+    {
+      "path": "/home/ubuntu/data/my_project/researchops/qa_20261201_v1",
+      "allocated_bytes_before": 255488,
+      "files_removed": 45
+    },
+    {
+      "path": "/home/ubuntu/data/my_project/researchops/qa_20261201_v3",
+      "allocated_bytes_before": 301056,
+      "files_removed": 53
+    },
+    {
+      "path": "/home/ubuntu/data/my_project/researchops/qa_20261201_v4",
+      "allocated_bytes_before": 301056,
+      "files_removed": 53
+    },
+    {
+      "path": "/home/ubuntu/data/my_project/researchops/qa_20261201_v5",
+      "allocated_bytes_before": 301056,
+      "files_removed": 53
+    },
+    {
+      "path": "/home/ubuntu/data/my_project/researchops/qa_20261201_v6",
+      "allocated_bytes_before": 301056,
+      "files_removed": 53
+    },
+    {
+      "path": "/home/ubuntu/data/my_project/researchops/qa_codex_exit_26cdd0ff",
+      "allocated_bytes_before": 147968,
+      "files_removed": 27
+    },
+    {
+      "path": "/home/ubuntu/data/my_project/researchops/qa_instruction_external",
+      "allocated_bytes_before": 512,
+      "files_removed": 0
+    },
+    {
+      "path": "/home/ubuntu/data/my_project/researchops/qa_notification_lifecycle_20261202",
+      "allocated_bytes_before": 364032,
+      "files_removed": 61
+    },
+    {
+      "path": "/home/ubuntu/data/my_project/researchops/qa_notification_lifecycle_final2_20261202",
+      "allocated_bytes_before": 364032,
+      "files_removed": 61
+    },
+    {
+      "path": "/home/ubuntu/data/my_project/researchops/qa_notification_lifecycle_final3_20261202",
+      "allocated_bytes_before": 364032,
+      "files_removed": 61
+    },
+    {
+      "path": "/home/ubuntu/data/my_project/researchops/qa_notification_lifecycle_final4_20261202",
+      "allocated_bytes_before": 560640,
+      "files_removed": 97
+    },
+    {
+      "path": "/home/ubuntu/data/my_project/researchops/qa_notification_lifecycle_final5_20261202",
+      "allocated_bytes_before": 560640,
+      "files_removed": 97
+    },
+    {
+      "path": "/home/ubuntu/data/my_project/researchops/qa_notification_lifecycle_final6_20261202",
+      "allocated_bytes_before": 560640,
+      "files_removed": 97
+    },
+    {
+      "path": "/home/ubuntu/data/my_project/researchops/qa_notification_lifecycle_final_20261202",
+      "allocated_bytes_before": 364032,
+      "files_removed": 61
+    },
+    {
+      "path": "/home/ubuntu/data/my_project/researchops/qa_ssh_1550dcb1",
+      "allocated_bytes_before": 65024,
+      "files_removed": 11
+    },
+    {
+      "path": "/home/ubuntu/data/my_project/researchops/qa_v11_20261201_120043",
+      "allocated_bytes_before": 391168,
+      "files_removed": 70
+    },
+    {
+      "path": "/home/ubuntu/data/my_project/researchops/qa_v11_final_20261201_120133",
+      "allocated_bytes_before": 1180160,
+      "files_removed": 214
+    },
+    {
+      "path": "/home/ubuntu/data/my_project/researchops/qa_v11_final_20261202_003526",
+      "allocated_bytes_before": 1763840,
+      "files_removed": 323
+    },
+    {
+      "path": "/home/ubuntu/data/my_project/researchops/qa_v11_final_retention2_20261202",
+      "allocated_bytes_before": 1763840,
+      "files_removed": 323
+    },
+    {
+      "path": "/home/ubuntu/data/my_project/researchops/qa_v11_final_retention3_20261202",
+      "allocated_bytes_before": 1694720,
+      "files_removed": 310
+    },
+    {
+      "path": "/home/ubuntu/data/my_project/researchops/qa_v11_final_retention4_20261202",
+      "allocated_bytes_before": 1763840,
+      "files_removed": 323
+    },
+    {
+      "path": "/home/ubuntu/data/my_project/researchops/qa_v11_final_retention5_20261202",
+      "allocated_bytes_before": 1763840,
+      "files_removed": 323
+    },
+    {
+      "path": "/home/ubuntu/data/my_project/researchops/qa_v11_regression3_20261201_134400",
+      "allocated_bytes_before": 1763840,
+      "files_removed": 323
+    },
+    {
+      "path": "/home/ubuntu/data/my_project/researchops/qa_v11_regression_20261201_120235",
+      "allocated_bytes_before": 1794048,
+      "files_removed": 328
+    },
+    {
+      "path": "/home/ubuntu/data/my_project/researchops/qa_v11_retry_20261201_120102",
+      "allocated_bytes_before": 777728,
+      "files_removed": 141
+    }
+  ],
+  "retained": [],
+  "removed_allocated_bytes": 19468288,
+  "removed_intermediate_stdout": [
+    {
+      "path": "/home/ubuntu/data/my_project/researchops/qa_notification_lifecycle_final2_20261202_stdout.jsonl",
+      "allocated_bytes_before": 4608
+    },
+    {
+      "path": "/home/ubuntu/data/my_project/researchops/qa_notification_lifecycle_final3_20261202_stdout.jsonl",
+      "allocated_bytes_before": 4608
+    },
+    {
+      "path": "/home/ubuntu/data/my_project/researchops/qa_notification_lifecycle_final4_20261202_stdout.jsonl",
+      "allocated_bytes_before": 8704
+    },
+    {
+      "path": "/home/ubuntu/data/my_project/researchops/qa_notification_lifecycle_final5_20261202_stdout.jsonl",
+      "allocated_bytes_before": 8704
+    },
+    {
+      "path": "/home/ubuntu/data/my_project/researchops/qa_notification_lifecycle_final6_20261202_stdout.jsonl",
+      "allocated_bytes_before": 8704
+    },
+    {
+      "path": "/home/ubuntu/data/my_project/researchops/qa_notification_lifecycle_final_20261202_stdout.jsonl",
+      "allocated_bytes_before": 4608
+    }
+  ],
+  "removed_tmp_empty_probe": true,
+  "removed_intermediate_stdout_bytes": 39936,
+  "removed_worktree": {
+    "path": "/home/ubuntu/data/my_project/researchops/r8_build_qa",
+    "method": "delete only untracked regenerable node_modules, then git worktree remove (without force)",
+    "allocated_bytes_before": 71791616,
+    "node_modules_file_blocks": 49745408,
+    "verified_absent": true
+  },
+  "removed_archive_clone": {
+    "path": "/home/ubuntu/data/my_project/researchops/qa_archive_checkout",
+    "method": "exact clean independent clone; bottom-up unlink without following symlinks",
+    "allocated_bytes_before": 21229568,
+    "files_removed": 281,
+    "verified_absent": true
+  },
+  "removed_python_cache": {
+    "path": "/home/ubuntu/data/my_project/repositories/implicit-content-research/00_management/scripts/__pycache__/test_researchops.cpython-313.pyc",
+    "allocated_file_blocks": 16896,
+    "verified_absent": true
+  },
+  "migration": {
+    "old": "/home/ubuntu/data/project/implicit-content-research",
+    "new": "/home/ubuntu/data/my_project/repositories/implicit-content-research",
+    "old_parent_removed": true,
+    "method": "mv on same filesystem after linked worktree removal; git worktree repair",
+    "git_head_preserved": "b4e2f0e4562c892d6f682573fcde06cee95b7f32"
+  },
+  "total_removed_allocated_bytes_before": 112546816,
+  "retained_qa_roots": [
+    "qa_20261201_v2",
+    "qa_ssh_2c146cd5",
+    "qa_v11_regression2_20261201_133702",
+    "qa_windows_lifecycle_20261202",
+    "qa_windows_recovery_20261202",
+    "qa_codex_exit_83ed9402",
+    "qa_codex_queue",
+    "qa_v11_final_retention6_20261202",
+    "qa_notification_lifecycle_final7_20261202"
+  ],
+  "removed_projects_empty_probe": {
+    "path": "/home/ubuntu/data/my_project/projects/researchops_qa_instruction_probe",
+    "allocated_bytes_before": 512,
+    "method": "rmdir empty directory"
+  }
+}
