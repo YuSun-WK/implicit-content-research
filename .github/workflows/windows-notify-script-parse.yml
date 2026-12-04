@@ -31,7 +31,10 @@ jobs:
             $errors = $null
             [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $file), [ref]$tokens, [ref]$errors) | Out-Null
             if ($errors.Count -gt 0) {
-              $errors | Format-List *
+              $errors | ForEach-Object {
+                Write-Host "ParseError=$($_.ErrorId) Message=$($_.Message) Line=$($_.Extent.StartLineNumber) Column=$($_.Extent.StartColumnNumber)"
+                Write-Host "Extent=$($_.Extent.Text)"
+              }
               throw "PowerShell parse failed: $file"
             }
             Write-Host "PARSE PASS: $file"
