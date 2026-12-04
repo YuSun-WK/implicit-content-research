@@ -16,10 +16,14 @@ function Show-Client([System.Diagnostics.Process]$Process, [string]$Label) {
   $Process.Refresh()
   $exited = $Process.HasExited
   if ($exited) { $Process.WaitForExit() }
-  [Console]::WriteLine("$Label PID=$($Process.Id) Started=$($Process.StartTime.ToUniversalTime().ToString('o')) Exited=$exited ExitCode=$(if ($exited) {$Process.ExitCode} else {'RUNNING'})")
+  $started = $Process.StartTime.ToUniversalTime().ToString('o')
+  $exitText = if ($exited) { [string]$Process.ExitCode } else { 'RUNNING' }
+  [Console]::WriteLine($Label + ' PID=' + $Process.Id + ' Started=' + $started + ' Exited=' + $exited + ' ExitCode=' + $exitText)
   if ($Process.PSObject.Properties['CapturedStdout']) {
-    [Console]::WriteLine("$Label stdout: $(@($Process.CapturedStdout.ToArray()) -join ' | ')")
-    [Console]::WriteLine("$Label stderr: $(@($Process.CapturedStderr.ToArray()) -join ' | ')")
+    $stdoutText = @($Process.CapturedStdout.ToArray()) -join ' | '
+    [Console]::WriteLine($Label + ' stdout: ' + $stdoutText)
+    $stderrText = @($Process.CapturedStderr.ToArray()) -join ' | '
+    [Console]::WriteLine($Label + ' stderr: ' + $stderrText)
   }
 }
 function Start-Client([string]$File, [string]$Queue) {
@@ -48,31 +52,31 @@ function Start-Client([string]$File, [string]$Queue) {
   if (-not $process.Start()) { throw 'Client process did not start' }
   $process.BeginOutputReadLine()
   $process.BeginErrorReadLine()
-  [Console]::WriteLine("Start PID=$($process.Id) Arguments=$($start.Arguments)")
+  [Console]::WriteLine('Start PID=' + $process.Id + ' Arguments=' + $start.Arguments)
   return $process
 }
 function Wait-ClientReady([System.Diagnostics.Process]$Process, [string]$Label, [int]$TimeoutSeconds = 20) {
   $deadline = (Get-Date).AddSeconds($TimeoutSeconds)
-  $prefix = "ResearchOps client started: pid=$($Process.Id) mutex=Local\ResearchOpsNotify_"
+  $prefix = 'ResearchOps client started: pid=' + $Process.Id + ' mutex=Local\ResearchOpsNotify_'
   while ((Get-Date) -lt $deadline) {
     $Process.Refresh()
     $readyLine = @($Process.CapturedStdout.ToArray()) | Where-Object { $_.StartsWith($prefix, [System.StringComparison]::OrdinalIgnoreCase) } | Select-Object -First 1
     if ($readyLine) {
-      [Console]::WriteLine("$Label READY: $readyLine")
+      [Console]::WriteLine($Label + ' READY: ' + $readyLine)
       return
     }
     if ($Process.HasExited) {
-      Show-Client $Process "$Label startup failure"
-      throw "$Label exited before emitting its successful startup banner (ExitCode=$($Process.ExitCode))"
+      Show-Client $Process ($Label + ' startup failure')
+      throw ($Label + ' exited before emitting its successful startup banner (ExitCode=' + $Process.ExitCode + ')')
     }
     Start-Sleep -Milliseconds 250
   }
-  Show-Client $Process "$Label startup timeout"
-  throw "$Label did not emit the successful startup banner within $TimeoutSeconds seconds"
+  Show-Client $Process ($Label + ' startup timeout')
+  throw ($Label + ' did not emit the successful startup banner within ' + $TimeoutSeconds + ' seconds')
 }
 function Sample([System.Diagnostics.Process]$Process,[string]$Phase) {
   $Process.Refresh()
-  if ($Process.HasExited) { Show-Client $Process $Phase; throw "$Phase client exited" }
+  if ($Process.HasExited) { Show-Client $Process $Phase; throw ($Phase + ' client exited') }
   $s=Get-Process -Id $Process.Id -ErrorAction Stop
   [pscustomobject]@{Phase=$Phase; PID=$Process.Id; UTC=(Get-Date).ToUniversalTime().ToString('o'); CPUSeconds=$s.CPU; WorkingSetBytes=$s.WorkingSet64; PrivateBytes=$s.PrivateMemorySize64}
 }
@@ -80,13 +84,13 @@ function Check-Mutex([string]$Queue) {
   $sha=[System.Security.Cryptography.SHA256]::Create()
   try { $key=[BitConverter]::ToString($sha.ComputeHash([System.Text.Encoding]::UTF8.GetBytes($Queue.ToLowerInvariant()))).Replace('-','').Substring(0,24) }
   finally { $sha.Dispose() }
-  $name="Local\ResearchOpsNotify_$key"
+  $name = 'Local\ResearchOpsNotify_' + $key
   $mutex=New-Object System.Threading.Mutex($false,$name)
   $owned=$false
   try {
     try { $owned=$mutex.WaitOne(0) }
     catch [System.Threading.AbandonedMutexException] { $owned=$true }
-    [Console]::WriteLine("MutexProbe Name=$name Acquired=$owned")
+    [Console]::WriteLine('MutexProbe Name=' + $name + ' Acquired=' + $owned)
     if (-not $owned) { throw 'Mutex is held after P1 exit; P2 will not start' }
   } finally {
     if ($owned) { $mutex.ReleaseMutex() }
@@ -97,7 +101,7 @@ function Assert-MutexHeld([string]$Queue) {
   $sha=[System.Security.Cryptography.SHA256]::Create()
   try { $key=[BitConverter]::ToString($sha.ComputeHash([System.Text.Encoding]::UTF8.GetBytes($Queue.ToLowerInvariant()))).Replace('-','').Substring(0,24) }
   finally { $sha.Dispose() }
-  $name="Local\ResearchOpsNotify_$key"
+  $name = 'Local\ResearchOpsNotify_' + $key
   $mutex=New-Object System.Threading.Mutex($false,$name)
   $owned=$false
   $abandoned=$false
@@ -109,7 +113,7 @@ function Assert-MutexHeld([string]$Queue) {
       if ($abandoned) { throw 'P1 mutex was abandoned; no live P1 process owns it' }
       throw 'P1 emitted a startup banner but does not hold the queue mutex'
     }
-    [Console]::WriteLine("MutexProbe Name=$name Acquired=False P1OwnsMutex=True")
+    [Console]::WriteLine('MutexProbe Name=' + $name + ' Acquired=False P1OwnsMutex=True')
   } finally {
     $mutex.Dispose()
   }
@@ -121,7 +125,7 @@ try {
   $clientHash=(Get-FileHash -LiteralPath $client -Algorithm SHA256).Hash
   $localClient=Join-Path $env:TEMP ('researchops_notify_'+$EventId+'.ps1')
   Copy-Item -LiteralPath $client -Destination $localClient -Force
-  [Console]::WriteLine("EventId=$EventId Queue=$QueueDirectory ScriptSHA256=$clientHash LocalClient=$localClient")
+  [Console]::WriteLine('EventId=' + $EventId + ' Queue=' + $QueueDirectory + ' ScriptSHA256=' + $clientHash + ' LocalClient=' + $localClient)
   $others=Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" | Where-Object { $_.CommandLine -like "*$QueueDirectory*" -and $_.CommandLine -like '*windows_notify*' }
   if ($others) { $others | Select-Object ProcessId,ParentProcessId,CommandLine | Format-List; throw 'Existing client uses this QA queue; no process was stopped' }
   Check-Mutex $QueueDirectory
@@ -133,10 +137,10 @@ try {
   Show-Client $p1 'P1'
   Check-Mutex $QueueDirectory
   Move-Item -LiteralPath $staged -Destination $event -ErrorAction Stop
-  [Console]::WriteLine("Event promoted to $event; no client is running")
+  [Console]::WriteLine('Event promoted to ' + $event + '; no client is running')
   Read-Host '请手动断开 Windows 网络，然后按 Enter 启动持续客户端 P2'
-  if (Test-Path -LiteralPath $QueueDirectory) { throw "Queue remains accessible; network outage was not established" }
-  [Console]::WriteLine("QueueAccessibleOffline=False")
+  if (Test-Path -LiteralPath $QueueDirectory) { throw 'Queue remains accessible; network outage was not established' }
+  [Console]::WriteLine('QueueAccessibleOffline=False')
   $p2=Start-Client $localClient $QueueDirectory
   Wait-ClientReady $p2 'P2' 20
   $off1=Sample $p2 'offline-1'
@@ -144,8 +148,8 @@ try {
   $off2=Sample $p2 'offline-2'
   $off1 | Format-List; $off2 | Format-List
   Read-Host '请手动恢复网络，确认共享可访问后按 Enter；不要重启 P2'
-  if (-not (Test-Path -LiteralPath $QueueDirectory)) { throw "Queue still inaccessible after reported recovery" }
-  [Console]::WriteLine("QueueAccessibleOnline=True")
+  if (-not (Test-Path -LiteralPath $QueueDirectory)) { throw 'Queue still inaccessible after reported recovery' }
+  [Console]::WriteLine('QueueAccessibleOnline=True')
   $on1=Sample $p2 'online-1'
   $deadline=(Get-Date).AddSeconds(330)
   while ((Get-Date) -lt $deadline) {
