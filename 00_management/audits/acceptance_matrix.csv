@@ -39,3 +39,4 @@ PR83 合并与 main 首页,PASS,PR83 merged；main 合并 SHA b860b4168a9b588993
 服务器主 clone 与全局规范同步,PASS,主 clone main 跟踪 origin/main；部署 AGENTS/researchops 与 main 同字节；本地 registry 分支 main；Codex CLI 0.169.0 从根目录只读加载 marker/路径/数据集状态及禁令，exit 0,CLI 版本或部署规范变化时复测
 H1 核心结论保留与七历史分支删除,PASS,legacy_branch_conclusions_20261201.md 已保存 H1 核心数字及 PIVOT/NO-GO；main 远端核验；6 综述+H1 分支删除后远端只剩 main 与 PR85 活动分支,不恢复旧实验；PR85 待 Windows 验收
 GitHub 仓库精简（2026-12-04）,DRAFT,独立分支 maintenance/repository-slimdown-20261204；从 main 2024af32e41ad45e1b51ab7794c7d4d0a2a8befd 创建；删除 23 个过时工作流/过程文档/一次性预览产物，合并 7 份历史工作流审计说明，更新进度与导航；正式 R8 PDF、可编辑源码、论文卡和必要 CSV 证据保留,等待 Draft PR 静态链接核验与人工审阅；不影响 PR #85 和正式科研运行状态
+七份历史综述候选内容审计,PASS,逐项检查7份候选；R0原始库存、B1跨论文综合、Review_Progress历史快照保留；R1两稿完整合并为一份；R4两章全文合并为一份；更新删除候选清单和归档导航,不再将历史快照当作当前研究状态

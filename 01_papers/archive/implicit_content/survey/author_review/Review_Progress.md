@@ -1,3 +1,5 @@
+> **历史快照说明（2026-12-04）**：本文件冻结保存 2026-11-10 当时的 R8 作者阅读进度与恢复锚点。文件中出现的活动分支、旧版 PDF 路径、页数和“待应用”状态均属于当时记录，不得作为当前仓库状态使用。当前正式正文以 `../R5_full_draft/Survey_Full_Draft.md` 为准，正式 R8 PDF 以 `../R8_submission/Survey_R8_Full_Rewrite.pdf` 为准，构建/验收状态以 `../R8_submission/R8_Full_Rewrite_QA_Report.md` 及仓库现行 ResearchOps 记录为准。此文件保留为历史作者审阅轨迹，不表示全文已由作者逐段审完。
+
 # R8｜作者阅读进度与基线
 
 ## 基线（初始化：2026-11-10）

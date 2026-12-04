@@ -80,3 +80,15 @@ PR #83 已转 Ready 并按仓库规则成功合并，合并提交为 `b860b4168a
 - main 未改变；本次整理分支只待静态链接核验与人工审阅。PR #85 的 Windows 网络恢复测试仍是独立未完成事项；真实 GPU smoke 仍未测试，正式科研自动运行与科研文件自动删除继续禁用。
 
 分支 literature/current-multimodal-safety-20261204 是 PR #86 已合并后残留的引用；当前 GitHub 连接能力未提供删除 branch/ref 的操作，本轮不通过改写引用或伪造删除状态处理。
+
+## 2026-12-04｜七份历史综述候选文件内容审计与合并
+
+用户要求逐项审阅此前暂缓删除的七份候选。审阅结论：不做盲目删除，按内容性质分别保留或合并。
+
+- 保留 `R0_inventory/Literature_Inventory.xlsx`：它是59篇历史去重文献库存的原始工作簿，R1逐篇任务映射仍引用它；没有用当前45条论文索引覆盖它。
+- 将 `R1_Working_Framework_DRAFT.md` 与 `R1C_Task_Mapping_DRAFT.md` 完整合并为 `R1_Framework_and_59_Paper_Mapping_ARCHIVE.md`。保留工作性定义、T1–T6任务、五轴框架、59篇逐篇映射、分类计数、修订边界与来源；原两个独立文件删除，原 Git 历史仍可追溯。
+- 保留 `R2B_B1_Synthesis_DRAFT.md`：其对 DRInQ、VAGUE、Negation-vs-Implicature、Rhetorical Questions 的比较、GT边界、公开实现疑点和B2阅读决策具有独立价值。
+- 将 `R4_05_Ch1_Introduction_DRAFT.md` 与 `R4_06_Ch2_Concepts_and_Tasks_DRAFT.md` 的全文、临时引用、审稿问题和历史说明完整合并至 `R4_Chapter1_2_Drafts_Combined_ARCHIVE.md`。逐段与当前 `R5_full_draft/Survey_Full_Draft.md` 比对，主要章节内容已进入后续正式稿；该正式源文件是当前正文权威。本归档保留 R4 原文，原两个独立草稿删除，全文并未丢弃。
+- 保留 `author_review/Review_Progress.md`，在文件开头加冻结说明，明确它是2026-11-10历史进度快照，不再作为当前分支、PDF路径或审阅状态的权威来源。
+
+七份候选中：3份保留原文件，4份原文件合并后删除；新增2份合并归档。删除候选清单和历史归档入口已同步更新。
