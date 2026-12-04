@@ -56,7 +56,7 @@ Samba `[share]` 实际映射 `/home/ubuntu/data/samba_share`，正式通知队�
 
 `AGENTS.md` 和 `00_management/standards/researchops.md` 现规定 main 是已确认资料的正式入口；已定稿小改动可在授权和保护规则允许时直入 main，重大实验、科研结论、代码、目录迁移、大量删除使用 PR。同一活动项目复用一个分支和 PR；写入前核对远端 SHA、工作区及并发修改；持续报告优先更新原文件，独立实验轮次证据不得覆盖。完成后检查合并、首页、证据及废弃分支。服务器唯一主 clone 与全局入口同步另行实际核验。
 
-PR #83 已转 Ready 并按仓库规则成功合并，合并提交为 `b860b4168a9b588993b146df49b4a2d39d7fef96`；远端 main 的 README 和五个一级目录可读，服务器唯一主 clone 已切换并跟踪 main。仓库规范源文件为 main 的 `AGENTS.md` 与 `00_management/standards/researchops.md`；部署副本分别是服务器根 `AGENTS.md` 与 `researchops/researchops.md`，二者逐字一致。全局入口 `/home/ubuntu/.codex/AGENTS.md` 指向这两份部署副本与唯一 clone；新启动的只读 Codex CLI（0.169.0）从服务器根目录实际返回全局标记、main、registry、VLSU/ImpForge/TriggerBench 状态及两项正式禁令，exit 0。ResearchOps 验收矩阵中的真实 GPU smoke、Windows 网络/客户端异常恢复和资源采样仍未完成；正式自动科研运行与科研文件自动删除保持禁用。用户本人仅需按既有指南完成一次 Windows 合并测试；真实 GPU smoke 留待首次获批准的新科研项目。
+PR #83 已转 Ready 并按仓库规则成功合并，合并提交为 `b860b4168a9b588993b146df49b4a2d39d7fef96`；远端 main 的 README 和五个一级目录可读，服务器唯一主 clone 已切换并跟踪 main。仓库规范源文件为 main 的 `AGENTS.md` 与 `00_management/standards/researchops.md`；部署副本分别是服务器根 `AGENTS.md` 与 `researchops/researchops.md`，二者逐字一致。全局入口 `/home/ubuntu/.codex/AGENTS.md` 指向这两份部署副本与唯一 clone；新启动的只读 Codex CLI（0.169.0）从服务器根目录实际返回全局标记、main、registry、VLSU/ImpForge/TriggerBench 状态及两项正式禁令，exit 0。ResearchOps 验收矩阵中的 Windows 网络/客户端异常恢复和短时资源实测已于 2026-12-04 在 Windows 本机完成；真实 GPU smoke 仍未执行，正式自动科研运行与科研文件自动删除保持禁用。详见下方最新验收记录。
 
 ## 2026-12-04｜历史分支与 Windows 通知收尾状态
 
@@ -75,4 +75,15 @@ PR #83 已转 Ready 并按仓库规则成功合并，合并提交为 `b860b4168a
 
 PR #85 的分阶段测试脚本此前仅等待 P1 存活 3 秒便强制终止，未证明 P1 已完成启动并取得目标 Mutex，存在“尚未拿锁就被杀掉”的假阳性风险。本次改为等待客户端成功启动横幅，显式验证 P1 持有 Mutex 后再终止；P1 退出后重新获取 Mutex，P2 启动后也必须先输出成功横幅才开始离线采样。stdout/stderr 改为异步捕获，避免重定向管道阻塞。为兼容无 BOM 的 Windows PowerShell 5.1 文件读取，测试脚本内提示文本改为 ASCII。
 
-新增 Windows PowerShell 5.1 语法检查 Actions；run [47324348184](https://github.com/YuSun-WK/implicit-content-research/actions/runs/47324348184) 对正式通知脚本与 QA 脚本均返回 PARSE PASS，结论 success。此结果只证明语法可解析，不代表 Windows 本机的 SMB 断网恢复、Mutex 运行时、弹窗或资源采样已经通过。实际 Windows 网络中断/恢复与 ACK 仍为 NOT TESTED；PR #85 继续保持 Draft，正式队列脚本未替换。
+新增 Windows PowerShell 5.1 语法检查 Actions；run [47324348184](https://github.com/YuSun-WK/implicit-content-research/actions/runs/47324348184) 对正式通知脚本与 QA 脚本均返回 PARSE PASS，结论 success。此结果只证明语法可解析，不代表 Windows 本机的 SMB 断网恢复、Mutex 运行时、弹窗或资源采样已经通过。此段是修正脚本时的静态验收快照；之后的 Windows 本机实测结果见下节。PR #85 继续保持 Draft，正式队列脚本未替换。
+
+
+## 2026-12-04｜Windows 本机 SMB 诊断与 P1/P2 恢复验收
+
+Windows PowerShell 5.1 在交互式本机桌面运行 PR #85 QA 脚本。指定 SMB 共享曾间歇性不可达；Windows 到目标 22/445 超时时，跳板机到目标两端口可连。目标 `smbd` active、445 监听、`testparm -s` 的 `[share]` 路径正确，QA 目录存在。该现象指向 Windows→目标 ZeroTier 直连路径不稳定，底层原因尚未定位；没有修改网络、Samba 或防火墙配置。连接恢复后，Windows 实际读取隔离 QA 目录；目标事件最初为 `.pending`、无旧 ACK。共享客户端和 PR 文件 SHA256 同为 `A3BADBB6ECA466FC283E031378BC1C008D1F3AB92C449B7EF3E404208EA0C08B`。
+
+首轮测试控制脚本的 PowerShell 异步回调触发 `PSInvalidOperation` / `ScriptBlock.GetContextFromTLS`，ExitCode=2，事件未消费。已仅修复 QA 脚本的输出捕获，提交 `f0939287c9929b8bfb384d09141258c5a917b608`；PowerShell 5.1 语法和独立 stdout/stderr 捕获验证通过。实际运行的 QA 脚本 SHA256 为 `A3F64109D9D5A8B385643C089B2C9566043E81EB29B598F26D3F8E20952B8BA9`。
+
+最终测试 ExitCode=0。P1 PID 21928 成功启动并确实持有目标 Mutex，强制退出 ExitCode=-1 后 Mutex 可重新获取。用户手动断开 ZeroTier，Windows 确认 QA 共享不可达；P2 PID 4624 离线启动并持续运行。用户手动恢复连接后，共享再次可达，同一 P2 PID 自动写入 `event_id=77648ee1722ba332776e9f56`、`channel=windows`、`status=DISPLAY_REQUESTED`、`received_at=2026-12-04T11:58:02.9525625Z` 的唯一 ACK。事后两 PID 均不存在，Mutex 可重新获取。
+
+P2 离线平均 CPU 0.013%、在线 0.074%；离线 WorkingSet 82.16→82.20 MiB、PrivateBytes 68.86→68.83 MiB；在线 WorkingSet 77.38→85.59 MiB、PrivateBytes 63.60→65.63 MiB。短时未见异常 CPU、持续明显内存增长或进程泄漏，不能据此证明长期无内存泄漏。`DISPLAY_REQUESTED` 不代表本次人工再次确认弹窗/声音。Windows P1/P2 恢复与短时资源项目改为 PASS；ZeroTier 直连持续稳定性仍失败，真实 GPU smoke 仍为 NOT TESTED，正式启用维持 BLOCKED。详情与关键输出见 [Windows 本机诊断与验收](windows_notify_recovery_qa_20261204.md)及[输出证据](windows_notify_recovery_qa_20261204_evidence.txt)。PR #85 保持 Draft，未合并、未关闭；正式通知队列未替换。
