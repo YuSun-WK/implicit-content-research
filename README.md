@@ -7,6 +7,8 @@
 | 当前执行与协作规范 | [AGENTS.md](AGENTS.md) · [ResearchOps 统一规范](00_management/standards/researchops.md) |
 | 研究目标、进度与决策 | [科研管理](00_management/README.md) · [研究目标](00_management/research/research_goal.md) · [进度](00_management/research/progress.md) |
 | 论文阅读卡与文献索引 | [当前论文索引](01_papers/current/papers.csv) · [六篇正式阅读卡](01_papers/current/cards/) · [文献导航](01_papers/README.md) |
+| 近两年图文风险检测基线筛选（尚未选定） | [当前文献库与候选筛选条件](01_papers/current/README.md) · [统一索引](01_papers/current/papers.csv) |
+| 表示检测、安全对齐与框架迁移 | [方法迁移条目](01_papers/current/papers.csv) · [研究路线](00_management/research/research_goal.md) |
 | 跨论文综合 | [当前研究综合入口](01_papers/current/synthesis/) |
 | 历史广义隐晦信息检测资料 | [归档入口](01_papers/archive/implicit_content/README.md) |
 | 创新点与否决结论 | [研究思路目录](02_research_ideas/README.md) · [SIJA 决策](02_research_ideas/rejected/SIJA_Research_Decisions.md) · [VLSU 候选](02_research_ideas/candidates/VLSU_Research_Decision.md) |

@@ -7,3 +7,7 @@
 - [跨论文综合](synthesis/)：当前研究的综合材料放在此处；已有历史综合见[归档](../archive/implicit_content/synthesis/)。
 
 `Beaver-Guard-V / Safe RLHF-V`、`PerspectiveVision / UnsafeBench`、`OMNIGUARD / MULTIGUARD` 等条目的简称与作品身份可能混用，核验前暂保留用户原始组合，不拆成重复论文。先筛选 2025–2026 年正式 CCF-A、开放训练与推理代码且能适配 TriggerBench 的论文；索引里未确认的字段不能用于基线决策。
+
+## 基线筛选入口
+
+直接检测方向先核查 P034 CrossGuard、P039 ThinkingGuard、P043 ShieldVLM 的正式论文、开放训练与推理代码、权重、Safe 对照和 TriggerBench 标签映射。它们只是筛选对象，**尚无已确认可在本服务器复现的 2025–2026 CCF-A 基线**；不在此页决定最终基线。路线 A 可从表示检测与对齐类别筛选，路线 B 可从成熟图文检测框架类别筛选。
