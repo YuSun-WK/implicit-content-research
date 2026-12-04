@@ -69,3 +69,10 @@ PR #83 已转 Ready 并按仓库规则成功合并，合并提交为 `b860b4168a
 ## 2026-12-04 Windows Mutex 诊断更新
 
 上次用户测试的 P2 stderr 明确显示同队列 Mutex 获取失败，客户端按单实例保护主动拒绝启动；当时锁持有者没有捕获，不能推断是网络异常或永久残留。服务器核验 `f9cc8f1c355afa6d2b560ef1` 事件存在且无 ACK。现有 PR #85 增加启动 PID/Mutex 诊断与隔离 QA 脚本；新队列和事件见 Windows 指南。异常退出后释锁、同 PID 自动网络恢复及 CPU/内存实测仍为 NOT TESTED，等待 Windows 实测。正式队列未部署该修改。
+
+
+### 2026-12-04｜Windows QA 脚本竞态修正与静态验收
+
+PR #85 的分阶段测试脚本此前仅等待 P1 存活 3 秒便强制终止，未证明 P1 已完成启动并取得目标 Mutex，存在“尚未拿锁就被杀掉”的假阳性风险。本次改为等待客户端成功启动横幅，显式验证 P1 持有 Mutex 后再终止；P1 退出后重新获取 Mutex，P2 启动后也必须先输出成功横幅才开始离线采样。stdout/stderr 改为异步捕获，避免重定向管道阻塞。为兼容无 BOM 的 Windows PowerShell 5.1 文件读取，测试脚本内提示文本改为 ASCII。
+
+新增 Windows PowerShell 5.1 语法检查 Actions；run [47324207754](https://github.com/YuSun-WK/implicit-content-research/actions/runs/47324207754) 对正式通知脚本与 QA 脚本均返回 PARSE PASS，结论 success。此结果只证明语法可解析，不代表 Windows 本机的 SMB 断网恢复、Mutex 运行时、弹窗或资源采样已经通过。实际 Windows 网络中断/恢复与 ACK 仍为 NOT TESTED；PR #85 继续保持 Draft，正式队列脚本未替换。
