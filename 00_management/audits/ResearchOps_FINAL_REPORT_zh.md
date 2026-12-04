@@ -76,7 +76,7 @@ PR #83 已转 Ready 并按仓库规则成功合并，合并提交为 `b860b4168a
 - 将历史工作流审计的执行摘要、执行方式、产物对账、服务器环境、风险、改进建议和调查状态合并进 historical_workflow_audit/REPORT_zh.md；原始 CSV 证据登记、执行矩阵、产物完整性矩阵、实验清单及流程图保留。删除已被合并的 7 份分散说明文件。
 - 删除已完成任务书 SERVER_IMPLEMENTATION_TASK.md、被最终验收报告覆盖的 reorganization_20261201.md，以及已迁移有效阅读讲解偏好的旧 window_management.md。偏好已写入 literature_review.md，现行研究顺序写入 progress.md 和 workflow.md。
 - 当前进度以 research_goal.md 为权威，progress.md 改为 2026-12-04 当前快照；根 README、历史资料入口、R7/R8 归档说明和删除候选表同步更新。
-- 其余 7 个含潜在独有学术内容的旧综述 XLSX/Markdown 候选未删除，继续等待逐项内容比对。没有删除任何正式阅读卡、研究决策、R8 正式 PDF、数据注册表或原始实验记录。
+- 当时将 7 个可能含独有学术内容的旧综述候选暂留；后续逐项审计与处理见本报告后续“七份历史综述候选文件内容审计与合并”节。没有删除任何正式阅读卡、研究决策、R8 正式 PDF、数据注册表或原始实验记录。
 - main 未改变；本次整理分支只待静态链接核验与人工审阅。PR #85 的 Windows 网络恢复测试仍是独立未完成事项；真实 GPU smoke 仍未测试，正式科研自动运行与科研文件自动删除继续禁用。
 
 分支 literature/current-multimodal-safety-20261204 是 PR #86 已合并后残留的引用；当前 GitHub 连接能力未提供删除 branch/ref 的操作，本轮不通过改写引用或伪造删除状态处理。
