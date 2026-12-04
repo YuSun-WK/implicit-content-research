@@ -57,3 +57,7 @@ Samba `[share]` 实际映射 `/home/ubuntu/data/samba_share`，正式通知队�
 `AGENTS.md` 和 `00_management/standards/researchops.md` 现规定 main 是已确认资料的正式入口；已定稿小改动可在授权和保护规则允许时直入 main，重大实验、科研结论、代码、目录迁移、大量删除使用 PR。同一活动项目复用一个分支和 PR；写入前核对远端 SHA、工作区及并发修改；持续报告优先更新原文件，独立实验轮次证据不得覆盖。完成后检查合并、首页、证据及废弃分支。服务器唯一主 clone 与全局入口同步另行实际核验。
 
 PR #83 已转 Ready 并按仓库规则成功合并，合并提交为 `b860b4168a9b588993b146df49b4a2d39d7fef96`；远端 main 的 README 和五个一级目录可读，服务器唯一主 clone 已切换并跟踪 main。仓库规范源文件为 main 的 `AGENTS.md` 与 `00_management/standards/researchops.md`；部署副本分别是服务器根 `AGENTS.md` 与 `researchops/researchops.md`，二者逐字一致。全局入口 `/home/ubuntu/.codex/AGENTS.md` 指向这两份部署副本与唯一 clone；新启动的只读 Codex CLI（0.169.0）从服务器根目录实际返回全局标记、main、registry、VLSU/ImpForge/TriggerBench 状态及两项正式禁令，exit 0。ResearchOps 验收矩阵中的真实 GPU smoke、Windows 网络/客户端异常恢复和资源采样仍未完成；正式自动科研运行与科研文件自动删除保持禁用。用户本人仅需按既有指南完成一次 Windows 合并测试；真实 GPU smoke 留待首次获批准的新科研项目。
+
+## 2026-12-04 Windows Mutex 诊断更新
+
+上次用户测试的 P2 stderr 明确显示同队列 Mutex 获取失败，客户端按单实例保护主动拒绝启动；当时锁持有者没有捕获，不能推断是网络异常或永久残留。服务器核验 `f9cc8f1c355afa6d2b560ef1` 事件存在且无 ACK。现有 PR #85 增加启动 PID/Mutex 诊断与隔离 QA 脚本；新队列和事件见 Windows 指南。异常退出后释锁、同 PID 自动网络恢复及 CPU/内存实测仍为 NOT TESTED，等待 Windows 实测。正式队列未部署该修改。

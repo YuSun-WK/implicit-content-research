@@ -6,21 +6,24 @@ param(
 $ErrorActionPreference = 'Stop'
 $singleInstance = $null
 $acquired = $false
+$mutexName = $null
 try {
   Add-Type -AssemblyName System.Windows.Forms
   if (-not [Environment]::UserInteractive) { throw 'Run in an interactive Windows desktop session.' }
   $sha = [System.Security.Cryptography.SHA256]::Create()
   try { $queueKey = [BitConverter]::ToString($sha.ComputeHash([System.Text.Encoding]::UTF8.GetBytes($QueueDirectory.ToLowerInvariant()))).Replace('-', '').Substring(0, 24) }
   finally { $sha.Dispose() }
-  $singleInstance = New-Object System.Threading.Mutex($false, "Local\ResearchOpsNotify_$queueKey")
+  $mutexName = "Local\ResearchOpsNotify_$queueKey"
+  $singleInstance = New-Object System.Threading.Mutex($false, $mutexName)
   try { $acquired = $singleInstance.WaitOne(0) }
   catch [System.Threading.AbandonedMutexException] { $acquired = $true }
-  if (-not $acquired) { throw "A ResearchOps notification client is already running for $QueueDirectory" }
+  if (-not $acquired) { throw "A ResearchOps notification client is already running for $QueueDirectory (mutex=$mutexName, contender_pid=$PID). Check the active client before restarting." }
 } catch {
   [Console]::Error.WriteLine("ResearchOps startup failed: $($_.Exception.ToString())")
   if ($singleInstance) { $singleInstance.Dispose() }
   exit 1
 }
+[Console]::Out.WriteLine("ResearchOps client started: pid=$PID mutex=$mutexName queue=$QueueDirectory")
 function Write-AtomicJson([string]$Path, [object]$Value) {
   $temporary = "$Path.$PID.tmp"
   try {

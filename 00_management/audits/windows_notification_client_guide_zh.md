@@ -51,72 +51,16 @@ Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" | Where-Object { $
 
 未经用户批准，不设置开机自启动、计划任务或服务。
 
-## 2026-12-04｜一次诊断网络与异常恢复（待 Windows 实测）
+## 2026-12-04｜单实例恢复与断网续跑专项 QA（待 Windows 实测）
 
-事件 `0067e985234fe8a324461612` 的服务器事件与 `DISPLAY_REQUESTED` ACK 已核对，时间为 `2026-12-03T11:58:52.8597957Z`。联网后手动 `-Once` 成功只能证明积压通知可处理；此前持续运行子进程 ExitCode=1 的根因仍未知。原命令在结束第一个进程后立即启动第二个进程，存在单实例 Mutex 尚未释放的可能，但没有 stderr 证据，不能定论。
+上次事件 `f9cc8f1c355afa6d2b560ef1` **没有 ACK**。P2 的 stderr 明确显示同队列 Mutex 已被占用，故 P2 主动拒绝启动；失败当时的持锁进程尚未识别，后来的空进程列表无法回推当时状态。原测试将 P1 终止、P2 重启和断网合在一起，且没有独立队列与显式锁探针，不能据此认定网络异常是原因。现保留原事件供审计，不用它重复证明恢复。
 
-新事件 `f9cc8f1c355afa6d2b560ef1` 已在原 QA 队列排队。新脚本将初始化错误写入 stderr；正式队列脚本暂未更换。请在**已登录的 Windows 桌面 PowerShell** 一次复制下面整段。网络由您手动断开及恢复，命令只停止自己启动的两个进程，不改网络设置。过程可能等候最多约 6 分钟以覆盖 300 秒退避；若第二客户端提前退出，会立即显示错误，不空等。输出中的命令行可能包含本机 TEMP 路径，回传前可遮盖用户名；不含账号密码。
+新的隔离队列只用于本次 QA：`\\192.168.191.243\share\researchops_notifications\v11_qa\qa_mutex_20261204_7f4e`，事件 `77648ee1722ba332776e9f56`。服务器将事件预置为 `.pending`；测试脚本先在联网状态启动 P1、仅终止 P1、确认其退出和锁可获取，然后启用事件并提示您手动断网。P2 在断网期间启动并持续运行；恢复网络后等待**同一 PID**自动生成 ACK。脚本捕获真实 ExitCode、stdout、stderr、进程参数、脚本 SHA256，并在断网和联网阶段分别两次采样 CPU/内存。若任何前置条件失败，它会立即停止，不继续混测。它只会结束自己启动的 P1/P2，不停止其他进程；不修改网络设置。客户端与测试脚本均已复制到独立 QA 目录，正式队列脚本未替换。
+
+在已登录的 Windows 桌面 PowerShell 复制下面**一段**；按两次提示手动断网、恢复网络。若队列已经存在 ACK，脚本会拒绝复测，避免把旧回执算作新证据。请回传命令输出，包含 `MutexProbe`、P1/P2 PID 与 ExitCode、两组资源采样、`QueueAccessible`、ACK 和错误信息（可遮盖本机用户名）。
 
 ```powershell
-$q='\\192.168.191.243\share\researchops_notifications\v11_qa'
-$id='f9cc8f1c355afa6d2b560ef1'
-$local=Join-Path $env:TEMP 'researchops_notify_recovery_qa.ps1'
-Copy-Item -LiteralPath (Join-Path $q 'windows_notify.ps1') -Destination $local -Force
-$sha=(Get-FileHash -LiteralPath $local -Algorithm SHA256).Hash
-$stamp=Get-Date -Format 'yyyyMMdd_HHmmss'
-$out1=Join-Path $env:TEMP "researchops_qa_${stamp}_p1.out"
-$err1=Join-Path $env:TEMP "researchops_qa_${stamp}_p1.err"
-$out2=Join-Path $env:TEMP "researchops_qa_${stamp}_p2.out"
-$err2=Join-Path $env:TEMP "researchops_qa_${stamp}_p2.err"
-$argv=@('-NoProfile','-ExecutionPolicy','Bypass','-File',('"'+$local+'"'),'-QueueDirectory',('"'+$q+'"'))
-Write-Host "ScriptSHA256=$sha Args=$($argv -join ' ')"
-Read-Host '请手动断开 Windows 网络，然后按 Enter'
-$p1=Start-Process powershell.exe -ArgumentList $argv -PassThru -RedirectStandardOutput $out1 -RedirectStandardError $err1
-Write-Host "P1 PID=$($p1.Id) Start=$($p1.StartTime)"
-Start-Sleep -Seconds 5
-Stop-Process -Id $p1.Id -Force -ErrorAction SilentlyContinue
-if (-not $p1.WaitForExit(10000)) { throw 'P1 did not exit; P2 was not started' }
-Write-Host "P1 Exit=$($p1.ExitCode)"
-$p2=Start-Process powershell.exe -ArgumentList $argv -PassThru -RedirectStandardOutput $out2 -RedirectStandardError $err2
-Write-Host "P2 PID=$($p2.Id) Start=$($p2.StartTime)"
-try {
-  Start-Sleep -Seconds 15
-  $p2.Refresh()
-  if ($p2.HasExited) { Write-Host "P2 early exit=$($p2.ExitCode)" }
-  else {
-    $a=Get-Process -Id $p2.Id
-    $t1=Get-Date
-    Start-Sleep -Seconds 15
-    $p2.Refresh()
-    if ($p2.HasExited) { Write-Host "P2 exit during offline sampling=$($p2.ExitCode)" }
-    else {
-      $b=Get-Process -Id $p2.Id
-      $t2=Get-Date
-      $avg=(($b.CPU-$a.CPU)/($t2-$t1).TotalSeconds/[Environment]::ProcessorCount)*100
-      Write-Host "OfflineSamples PID=$($p2.Id) Seconds=$([Math]::Round(($t2-$t1).TotalSeconds,1)) CPU1=$($a.CPU) CPU2=$($b.CPU) AvgCPUPercent=$([Math]::Round($avg,3)) WorkingSet1=$($a.WorkingSet64) WorkingSet2=$($b.WorkingSet64) Private1=$($a.PrivateMemorySize64) Private2=$($b.PrivateMemorySize64)"
-    }
-  }
-  Read-Host '请手动恢复网络，确认共享可访问后按 Enter'
-  Write-Host "QueueAccessible=$(Test-Path -LiteralPath $q)"
-  $ack=Join-Path $q ($id+'.ack.json')
-  $deadline=(Get-Date).AddSeconds(330)
-  while ((Get-Date) -lt $deadline) {
-    $p2.Refresh()
-    if ($p2.HasExited) { Write-Host "P2 exit=$($p2.ExitCode)"; break }
-    if (Test-Path -LiteralPath $ack) { Write-Host 'ACK found'; Get-Content -LiteralPath $ack -Raw; break }
-    Start-Sleep -Seconds 5
-  }
-  if (-not (Test-Path -LiteralPath $ack)) { Write-Host 'ACK missing after recovery window' }
-  if (-not $p2.HasExited) { $c=Get-Process -Id $p2.Id; Write-Host "OnlineSample PID=$($p2.Id) CPU=$($c.CPU) WorkingSet=$($c.WorkingSet64) Private=$($c.PrivateMemorySize64)" }
-} finally {
-  $p2.Refresh()
-  if (-not $p2.HasExited) { Stop-Process -Id $p2.Id -Force -ErrorAction SilentlyContinue; $p2.WaitForExit(10000) | Out-Null }
-  Write-Host "P1 stderr:"; if (Test-Path $err1) { Get-Content $err1 }
-  Write-Host "P2 stderr:"; if (Test-Path $err2) { Get-Content $err2 }
-  Write-Host "P2 stdout:"; if (Test-Path $out2) { Get-Content $out2 }
-  Write-Host "P2 final Exit=$($p2.ExitCode)"
-  Remove-Item -LiteralPath $out1,$err1,$out2,$err2 -Force -ErrorAction SilentlyContinue
-}
+$q='\\192.168.191.243\share\researchops_notifications\v11_qa\qa_mutex_20261204_7f4e'; $t=Join-Path $env:TEMP 'researchops_notify_recovery_qa.ps1'; Copy-Item -LiteralPath (Join-Path $q 'test_windows_notify_recovery.ps1') -Destination $t -Force; powershell.exe -NoProfile -ExecutionPolicy Bypass -File $t -QueueDirectory $q -EventId '77648ee1722ba332776e9f56'; $LASTEXITCODE
 ```
 
-请回传这段输出中 `ScriptSHA256`、两个 PID/Exit、`P2 stderr`、`QueueAccessible`、ACK 与资源采样行。`DISPLAY_REQUESTED` 只证明显示请求，不是人工实际看见；首次弹窗与声音早已通过，无须再次确认。短时 CPU/内存采样只能评价本次资源占用，不能证明长期无内存泄漏。若新事件已有 ACK，先告知，不用重复运行；正式客户端、自启动、服务和计划任务均不改动。
+本次短时资源采样可判断当时是否明显占用 CPU/内存，不能证明长期无内存泄漏。首次弹窗、声音、人工确认、普通离线补发和 ACK 去重已经通过，不重复测试。未获批准前不配置开机自启动。

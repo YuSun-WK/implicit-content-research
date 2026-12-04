@@ -12,7 +12,7 @@ Codex 退出后续跑,PASS,专用 Codex exec 退出时任务 RUNNING，之后 SU
 结果完整性验证,PASS,缺输出/指标不可复算/启动失败均不算整体完成,真实科学指标验证未执行
 Windows 弹窗声音与回执,PASS,服务器实际读取 v11_qa 事件与 ACK；event_id 匹配、USER_CONFIRMED、时间 2026-12-02T06:17:50.3783421Z；无重复 ACK,无需重测弹窗和声音
 Windows 离线补发与 ACK 去重,PASS,服务器事件与 ACK 匹配；DISPLAY_REQUESTED 时间 2026-12-02T07:56:54.3543833Z；用户两次运行 ACK mtime 不变；服务器仅一份 ACK,DISPLAY_REQUESTED 不等于桌面实际确认；已完成的首次 USER_CONFIRMED 另见上一行
-Windows 网络异常与客户端异常退出恢复,NOT TESTED,专用事件 0067e985234fe8a324461612 已预置，尚无 Windows ACK,用户按单次合并测试命令执行并回传 ACK 与现象
+Windows 网络异常与客户端异常退出恢复,NOT TESTED,上次 f9cc8f1c355afa6d2b560ef1 无 ACK；P2 stderr 证实同队列 Mutex 被占用但持锁者未确认；独立 QA 事件 77648ee1722ba332776e9f56 待实测,按更新指南先验证 P1 退出与 Mutex 释锁再测 P2 同 PID 断网恢复
 Codex 空闲/退出会话自动恢复,PASS,已退出专用会话 queue --resume 自动执行审计并写消费 ACK,需正式任务时配置指定会话
 Codex 失败重试与幂等,PASS,模拟 CLI 失败→重试成功→重复跳过→消费 ACK,CLI 网络故障恢复可继续复测
 GitHub 合成归档与远端核验,PASS,PR #84 远端 SHA b737656... 与 13 来源文件哈希、inventory 已保存 PR #83；关闭后 commit 文件仍可按 SHA 读取,真实科研许可与脱敏逐任务复核
