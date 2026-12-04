@@ -46,4 +46,4 @@
 5. R2A-011 When People are Floods（ACL 2025 Main, A）：非人化隐喻；
 6. R2A-012 Sheep's Skin, Wolf's Deeds（ACL 2025 Main, A）：隐喻隐式仇恨的生成/检测与安全诊断。
 
-依据：[R2-A候选清单](../R2A_Candidate_Ledger.md)、[R1工作框架](../../R1_taxonomy/R1_Working_Framework_DRAFT.md)，以及本文件四篇已定稿精读卡。
+依据：[R2-A候选清单](../R2A_Candidate_Ledger.md)、[R1历史概念框架与59篇映射](../../R1_taxonomy/R1_Framework_and_59_Paper_Mapping_ARCHIVE.md)，以及本文件四篇已定稿精读卡。

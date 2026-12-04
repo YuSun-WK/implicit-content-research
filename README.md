@@ -15,8 +15,8 @@
 | 数据集 | [数据集说明](03_datasets/README.md) · [版本注册表](00_management/registry/datasets.yaml) |
 | 正式实验 | [实验入口](04_experiments/README.md)；当前无正式新项目结果 |
 
-**当前状态。** 历史阶段已完成 27 篇正式定稿阅读卡及 R8 综述；当前研究清单已登记 45 条，其中六篇复用正式阅读卡；R8 不作为当前主攻方向或投稿成果。[P042 SIJA](01_papers/archive/implicit_content/literature/cards/P042_SIJA.md) 已全文精读，仍待用户审阅，不能算已批准定稿。SIJA 研究路线存在明确 NO-GO 和数据门阻塞；VLSU 闭环安全分类仅获有界数据审计的条件性建议，尚未验证创新收益。服务器共享资产登记有 VLSU（部分图像）、ImpForge（来源输入与作者图像）、TriggerBench（完整）；使用前核对本地 registry 当前状态。
+**当前状态（2026-12-04）。** 历史阶段已完成 27 篇正式定稿阅读卡及 R8 综述；当前研究清单登记 45 条，其中六篇多模态方向论文有正式阅读卡。R8 仅供导师了解前期调研，不作为当前主攻方向或投稿成果。[P042 SIJA](01_papers/archive/implicit_content/literature/cards/P042_SIJA.md) 已全文精读，仍待用户审阅，不能算已批准定稿。SIJA 研究路线存在明确 NO-GO 和数据门阻塞；VLSU 闭环安全分类仅获有界数据审计的条件性建议，尚未验证创新收益。
 
-**运行状态。** [ResearchOps 验收矩阵](00_management/audits/acceptance_matrix.csv) 中的 CPU 合成测试不等于真实 GPU 模型验收。正式科研自动运行、正式科研文件自动删除仍禁用。最新未完成的研究任务通过[活动 PR 列表](https://github.com/YuSun-WK/implicit-content-research/pulls)进入；任务结束后更新此处或项目原有任务记录。
+**当前执行顺序。** 先筛选一篇 2025–2026 年 CCF-A 轻量图文风险检测基础框架（尚未选定），再以 TriggerBench 建立开发基线、分析失败机制，之后才决定路线 A/B；后续再扩展 ImpForge 与 VLSU。不要把 CrossGuard、ThinkingGuard、ShieldVLM 等直接相关复杂方法误当作默认首篇复现对象。详细门槛见 [研究目标](00_management/research/research_goal.md)。
 
-原始数据、模型权重、checkpoint、凭据和无独有价值的临时文件不入库。历史版本与审计路径可通过 Git Commit 查看；不得以旧快照替代当前验收状态。
+**运行状态。** [ResearchOps 验收矩阵](00_management/audits/acceptance_matrix.csv) 中的 CPU 合成测试不等于真实 GPU 模型验收。正式科研自动运行、正式科研文件自动删除仍禁用。PR #85 是独立的 Windows 通知恢复诊断 Draft PR；科研仓库精简另走独立 PR。原始数据、模型权重、checkpoint、凭据和无独有价值的临时文件不入库。

@@ -65,3 +65,30 @@ PR #83 已转 Ready 并按仓库规则成功合并，合并提交为 `b860b4168a
 旧 Windows QA 事件 `0067e985234fe8a324461612` 的服务器事件与 ACK 实测匹配：`channel=windows`、`status=DISPLAY_REQUESTED`、`received_at=2026-12-03T11:58:52.8597957Z`。它证明联网后手动运行 `-Once` 处理积压事件，**不证明持续运行客户端断网自动恢复**。旧测试第二客户端 ExitCode=1，但未捕获 stderr；潜在原因包括启动参数或第一客户端尚未完全退出时的 Mutex 竞争，当前不能定论。旧版脚本的正式队列与 QA 队列 SHA 相同。新 [Draft PR #85](https://github.com/YuSun-WK/implicit-content-research/pull/85) 将启动异常写入 stderr，并在测试指南中明确等待第一进程结束、捕获第二进程 PID/参数/SHA/stdout/stderr/ACK 与同 PID CPU/内存。QA 队列已部署该版本；正式队列脚本暂未更换。新事件 `f9cc8f1c355afa6d2b560ef1` 已排队，**Windows 端自动网络恢复、异常恢复及资源采样仍待一次真实测试**。该事件不能用旧事件 ACK 代替。
 
 本轮未启用 Windows 自启动、正式科研自动运行或正式科研文件自动删除。真实 GPU smoke 留待获批的新科研项目。GitHub 历史分支已清至 main；为等待 Windows 实测，当前另有一个通知诊断活动分支和 Draft PR #85，不能将其当作无意义历史分支删除。
+
+
+## 2026-12-04｜GitHub 仓库最后一次精简（独立 Draft 整理分支）
+
+本节记录本次仓库精简提案，尚未合并 main。基准 main 为 2024af32e41ad45e1b51ab7794c7d4d0a2a8befd；PR #86 已合并到该 commit，PR #85 仍为独立 Windows 通知诊断 Draft，本次未修改 PR #85、服务器文件、数据集、模型或实验代码。
+
+- 删除三个已过时且具有写回权限的旧综述 Actions：r7-typeset.yml、r8-typeset.yml、r8-full-rewrite.yml；保留只读的 r8-readonly-qa.yml。
+- 删除 7 个旧 R6/R7/R8 PDF/HTML 过程性输出及 3 张一次性参考文献截图，工作树释放约 **14,195,692 B（约 13.54 MiB）**。正式 Survey_R8_Full_Rewrite.pdf、R5 可编辑正文、BibTeX、SVG 图、表格和 R7 构建源码均保留。Git 历史未重写，因此删除不会清除历史对象。
+- 将历史工作流审计的执行摘要、执行方式、产物对账、服务器环境、风险、改进建议和调查状态合并进 historical_workflow_audit/REPORT_zh.md；原始 CSV 证据登记、执行矩阵、产物完整性矩阵、实验清单及流程图保留。删除已被合并的 7 份分散说明文件。
+- 删除已完成任务书 SERVER_IMPLEMENTATION_TASK.md、被最终验收报告覆盖的 reorganization_20261201.md，以及已迁移有效阅读讲解偏好的旧 window_management.md。偏好已写入 literature_review.md，现行研究顺序写入 progress.md 和 workflow.md。
+- 当前进度以 research_goal.md 为权威，progress.md 改为 2026-12-04 当前快照；根 README、历史资料入口、R7/R8 归档说明和删除候选表同步更新。
+- 当时将 7 个可能含独有学术内容的旧综述候选暂留；后续逐项审计与处理见本报告后续“七份历史综述候选文件内容审计与合并”节。没有删除任何正式阅读卡、研究决策、R8 正式 PDF、数据注册表或原始实验记录。
+- main 未改变；本次整理分支只待静态链接核验与人工审阅。PR #85 的 Windows 网络恢复测试仍是独立未完成事项；真实 GPU smoke 仍未测试，正式科研自动运行与科研文件自动删除继续禁用。
+
+PR #86 的残留分支 literature/current-multimodal-safety-20261204 已于2026-12-04通过一次性受限 GitHub Actions 清理：先核验 PR #86 已合并、head SHA 精确匹配 4582d7e6928b5868f48a283798819f9a89bb339f，且没有开放 PR 使用该分支，再删除远端 ref。清理 workflow 随后从 PR #87 分支移除；远端分支列表复核确认该分支已不存在。
+
+## 2026-12-04｜七份历史综述候选文件内容审计与合并
+
+用户要求逐项审阅此前暂缓删除的七份候选。审阅结论：不做盲目删除，按内容性质分别保留或合并。
+
+- 保留 `R0_inventory/Literature_Inventory.xlsx`：它是59篇历史去重文献库存的原始工作簿，R1逐篇任务映射仍引用它；没有用当前45条论文索引覆盖它。
+- 将 `R1_Working_Framework_DRAFT.md` 与 `R1C_Task_Mapping_DRAFT.md` 完整合并为 `R1_Framework_and_59_Paper_Mapping_ARCHIVE.md`。保留工作性定义、T1–T6任务、五轴框架、59篇逐篇映射、分类计数、修订边界与来源；原两个独立文件删除，原 Git 历史仍可追溯。
+- 保留 `R2B_B1_Synthesis_DRAFT.md`：其对 DRInQ、VAGUE、Negation-vs-Implicature、Rhetorical Questions 的比较、GT边界、公开实现疑点和B2阅读决策具有独立价值。
+- 将 `R4_05_Ch1_Introduction_DRAFT.md` 与 `R4_06_Ch2_Concepts_and_Tasks_DRAFT.md` 的全文、临时引用、审稿问题和历史说明完整合并至 `R4_Chapter1_2_Drafts_Combined_ARCHIVE.md`。逐段与当前 `R5_full_draft/Survey_Full_Draft.md` 比对，主要章节内容已进入后续正式稿；该正式源文件是当前正文权威。本归档保留 R4 原文，原两个独立草稿删除，全文并未丢弃。
+- 保留 `author_review/Review_Progress.md`，在文件开头加冻结说明，明确它是2026-11-10历史进度快照，不再作为当前分支、PDF路径或审阅状态的权威来源。
+
+七份候选中：3份保留原文件，4份原文件合并后删除；新增2份合并归档。删除候选清单和历史归档入口已同步更新。
