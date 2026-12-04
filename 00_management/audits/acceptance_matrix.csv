@@ -22,18 +22,19 @@ R8 PDF 构建,PASS,只读 Actions run 46662800705 成功；46 页、17 图表检
 正式启用,BLOCKED,目录迁移与 Windows 离线补发已通过；真实 GPU smoke 与 Windows 网络/异常恢复尚未验收,当前不建议正式启用
 通知生命周期清理,PASS,隔离合成 11 场景：删除 1 组、保留 10 组、重复清理 0；释放 361 B；SQLite 去重阻止重发,正式任务删除仍禁用；未来事件按 7 天策略执行
 服务器资产盘点与 A 类清理,PASS,迁移前 73 行盘点；本轮按许可移除 R8 worktree、QA archive clone 与 25 个冗余 QA 目录；详见清理执行 JSON,保留待通知完成的 run、数据获取记录和代表性原始证据
-Windows 客户端资源实测,NOT TESTED,静态核查 15 秒轮询、退避、单实例、图标释放、限量缓存；无 Windows CPU/内存测量,用户可按指南用 Get-CimInstance 采样
+Windows 客户端资源实测,NOT TESTED,旧测试第二进程提前退出，未得同 PID CPU/内存；新指南含两次离线采样与联网采样,用户运行 PR85 指南并回传实际数值
 旧 project 正式迁移,PASS,主 clone 搬至 my_project/repositories/implicit-content-research；worktree 正常移除；旧 project 为空并 rmdir；Git SHA/分支/status 与全局规范验证通过,禁止重新使用旧 project 路径
 PR #84 合成测试收尾,PASS,必要 inventory 与逐文件 SHA256 已在 PR #83；PR #84 closed 未合并，远端测试分支已删，本地 clone 已清理,无
 通知维护配置实际生效,PASS,正式与 QA 队列 dry run/apply 均未删除未满足条件事件；正式队列经 notify 配置触发维护；7 天与 SQLite 保持,正式科研文件 cleanup --apply 仍禁用
 GitHub 五级目录与正式资料,PASS,PR83 的 00_management 至 04_experiments 结构；P042 和关键研究结论迁入；旧实验无新增,合并后在 main 复查
 GitHub 重要科研证据保护,PASS,#82 的 13 文件同哈希；#73-78 固定来源 Commit 删除分支后仍可读取；R8 PDF SHA 一致,六个无 PR 草稿与 H1 分支保留待学术审阅
 GitHub 全部分支与 PR 分类,PASS,GitHub 分页取得 86 分支/84 PR；逐项 SHA/PR/合并后提交/worktree 分类见 github_cleanup_inventory.csv,仓库新分支出现时重新盘点
-GitHub 历史冗余分支清理,PASS,含 PR83 工作分支删除 78 个；GitHub API 复查剩 8 个，逐项 SHA/依赖记录见清单,H1 与 6 个无 PR 草稿保留待学术内容审阅
-GitHub 历史开放 PR 收尾,PASS,#73 #74 #76 #77 #78 #82 closed；#83 merged；#84 closed；开放 PR 0,无
+GitHub 历史冗余分支清理,PASS,此前 78 分支清理后，本轮再删 6 个综述草稿与 1 个 H1；远端仅 main 和 PR85 活动分支,PR85 完成并合并后删除其分支
+GitHub 历史开放 PR 收尾,PASS,旧历史开放 PR 均已处理；当前仅通知诊断 Draft PR #85 开放,等待 Windows 实测后审查 PR85
 GitHub 文件去重与目录引用,PASS,删除 6 份 R5 被替代草稿；README 22 链接有效；6 条已删分支链接改固定 SHA；仅 legacy 原 README 有 2 个历史旧链接,其余 R2/R3/R4 草稿需独立学术审阅
 GitHub R8 正式综述构建,PASS,分支 run 47057625755 与 main run 47058897539 均 success；46 页/5 图/7 表/50 参考文献/17 QA 页,未来源码变化时重跑
 Chat Work Codex 长期协作规范,PASS,根 AGENTS.md 与 researchops.md 加入 main/PR/复用分支/并发校验/文件生命周期规则,服务器全局入口同步后复测
 PR83 最终差异与合并冲突,PASS,PR83 mergeable=true/clean，最终 diff 无旧实验导入；Ready 后按仓库规则合并，merge SHA b860b4168a9b588993b146df49b4a2d39d7fef96,无
 PR83 合并与 main 首页,PASS,PR83 merged；main 合并 SHA b860b4168a9b588993b146df49b4a2d39d7fef96；远端 README 新首页及五目录可读；工作分支删除,后续新任务维护首页
 服务器主 clone 与全局规范同步,PASS,主 clone main 跟踪 origin/main；部署 AGENTS/researchops 与 main 同字节；本地 registry 分支 main；Codex CLI 0.169.0 从根目录只读加载 marker/路径/数据集状态及禁令，exit 0,CLI 版本或部署规范变化时复测
+H1 核心结论保留与七历史分支删除,PASS,legacy_branch_conclusions_20261201.md 已保存 H1 核心数字及 PIVOT/NO-GO；main 远端核验；6 综述+H1 分支删除后远端只剩 main 与 PR85 活动分支,不恢复旧实验；PR85 待 Windows 验收
