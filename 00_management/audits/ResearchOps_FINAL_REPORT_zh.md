@@ -65,3 +65,18 @@ PR #83 已转 Ready 并按仓库规则成功合并，合并提交为 `b860b4168a
 旧 Windows QA 事件 `0067e985234fe8a324461612` 的服务器事件与 ACK 实测匹配：`channel=windows`、`status=DISPLAY_REQUESTED`、`received_at=2026-12-03T11:58:52.8597957Z`。它证明联网后手动运行 `-Once` 处理积压事件，**不证明持续运行客户端断网自动恢复**。旧测试第二客户端 ExitCode=1，但未捕获 stderr；潜在原因包括启动参数或第一客户端尚未完全退出时的 Mutex 竞争，当前不能定论。旧版脚本的正式队列与 QA 队列 SHA 相同。新 [Draft PR #85](https://github.com/YuSun-WK/implicit-content-research/pull/85) 将启动异常写入 stderr，并在测试指南中明确等待第一进程结束、捕获第二进程 PID/参数/SHA/stdout/stderr/ACK 与同 PID CPU/内存。QA 队列已部署该版本；正式队列脚本暂未更换。新事件 `f9cc8f1c355afa6d2b560ef1` 已排队，**Windows 端自动网络恢复、异常恢复及资源采样仍待一次真实测试**。该事件不能用旧事件 ACK 代替。
 
 本轮未启用 Windows 自启动、正式科研自动运行或正式科研文件自动删除。真实 GPU smoke 留待获批的新科研项目。GitHub 历史分支已清至 main；为等待 Windows 实测，当前另有一个通知诊断活动分支和 Draft PR #85，不能将其当作无意义历史分支删除。
+
+
+## 2026-12-04｜GitHub 仓库最后一次精简（独立 Draft 整理分支）
+
+本节记录本次仓库精简提案，尚未合并 main。基准 main 为 2024af32e41ad45e1b51ab7794c7d4d0a2a8befd；PR #86 已合并到该 commit，PR #85 仍为独立 Windows 通知诊断 Draft，本次未修改 PR #85、服务器文件、数据集、模型或实验代码。
+
+- 删除三个已过时且具有写回权限的旧综述 Actions：r7-typeset.yml、r8-typeset.yml、r8-full-rewrite.yml；保留只读的 r8-readonly-qa.yml。
+- 删除 7 个旧 R6/R7/R8 PDF/HTML 过程性输出及 3 张一次性参考文献截图，工作树释放约 **14,195,692 B（约 13.54 MiB）**。正式 Survey_R8_Full_Rewrite.pdf、R5 可编辑正文、BibTeX、SVG 图、表格和 R7 构建源码均保留。Git 历史未重写，因此删除不会清除历史对象。
+- 将历史工作流审计的执行摘要、执行方式、产物对账、服务器环境、风险、改进建议和调查状态合并进 historical_workflow_audit/REPORT_zh.md；原始 CSV 证据登记、执行矩阵、产物完整性矩阵、实验清单及流程图保留。删除已被合并的 7 份分散说明文件。
+- 删除已完成任务书 SERVER_IMPLEMENTATION_TASK.md、被最终验收报告覆盖的 reorganization_20261201.md，以及已迁移有效阅读讲解偏好的旧 window_management.md。偏好已写入 literature_review.md，现行研究顺序写入 progress.md 和 workflow.md。
+- 当前进度以 research_goal.md 为权威，progress.md 改为 2026-12-04 当前快照；根 README、历史资料入口、R7/R8 归档说明和删除候选表同步更新。
+- 其余 7 个含潜在独有学术内容的旧综述 XLSX/Markdown 候选未删除，继续等待逐项内容比对。没有删除任何正式阅读卡、研究决策、R8 正式 PDF、数据注册表或原始实验记录。
+- main 未改变；本次整理分支只待静态链接核验与人工审阅。PR #85 的 Windows 网络恢复测试仍是独立未完成事项；真实 GPU smoke 仍未测试，正式科研自动运行与科研文件自动删除继续禁用。
+
+分支 literature/current-multimodal-safety-20261204 是 PR #86 已合并后残留的引用；当前 GitHub 连接能力未提供删除 branch/ref 的操作，本轮不通过改写引用或伪造删除状态处理。

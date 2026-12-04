@@ -1,11 +1,13 @@
 # R8 第8/9章与附录A/B整合｜正式PDF验收报告
 
+> 路径与归档状态更新（2026-12-04）：本报告为历史 R8 验收记录。正式 PDF 当前路径为 01_papers/archive/implicit_content/survey/R8_submission/Survey_R8_Full_Rewrite.pdf；旧过程性预览产物已删除，最终 PDF 保留。
+
 日期：2026-11-10
 
 **GitHub提交分支**：`survey/r8-full-rewrite-ch8-ch9-appendices-20261110`  
 **已合并 PR**：[PR #71](https://github.com/YuSun-WK/implicit-content-research/pull/71)
 
-**正式PDF**：`01_papers/survey/R8_submission/Survey_R8_Full_Rewrite.pdf`  
+**正式PDF**：`01_papers/archive/implicit_content/survey/R8_submission/Survey_R8_Full_Rewrite.pdf`  
 **页数**：46（包含1页横向表7）  
 **SHA-256**：`c76b40a3882d2e445c44e45bd0740f90950f375a6779b4f5b8453c40adb19958`
 
@@ -24,4 +26,4 @@
 - 重要限定：重点页视觉抽检未发现明显文字重叠或截断，未进行目标期刊排印的最终人工逐页清样；也未重新逐篇核查全部原论文事实。
 
 ## 发布边界
-文件与QA已通过PR #71合入 `main`，合并提交 `5ed0f2ed92f418714ed3b488d963be46d8d76c3a`。原R7及前一版R8 PDF保留；所有科学证据未决事项保持原状态。另一个重复PR #72已关闭未合并。
+文件与QA已通过PR #71合入 `main`，合并提交 `5ed0f2ed92f418714ed3b488d963be46d8d76c3a`。R7及旧R8过程性 PDF、图表检查册已于2026-12-04仓库精简中删除；正式 R8 PDF 与可编辑正文/构建源码保留。所有科学证据未决事项保持原状态。另一个重复PR #72已关闭未合并。
