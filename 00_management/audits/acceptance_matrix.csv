@@ -29,7 +29,7 @@ PR #84 合成测试收尾,PASS,必要 inventory 与逐文件 SHA256 已在 PR #8
 GitHub 五级目录与正式资料,PASS,PR83 的 00_management 至 04_experiments 结构；P042 和关键研究结论迁入；旧实验无新增,合并后在 main 复查
 GitHub 重要科研证据保护,PASS,#82 的 13 文件同哈希；#73-78 固定来源 Commit 删除分支后仍可读取；R8 PDF SHA 一致,六个无 PR 草稿与 H1 分支保留待学术审阅
 GitHub 全部分支与 PR 分类,PASS,GitHub 分页取得 86 分支/84 PR；逐项 SHA/PR/合并后提交/worktree 分类见 github_cleanup_inventory.csv,仓库新分支出现时重新盘点
-GitHub 历史冗余分支清理,PASS,此前 78 分支清理后，本轮再删 6 个综述草稿与 1 个 H1；远端当前有 main、PR85 活动分支及 PR86 合并后遗留分支 literature/current-multimodal-safety-20261204；后者无未合并改动,PR85 完成并合并后删除其分支；PR86 遗留分支待有删除 ref 的工具权限时清理
+GitHub 历史冗余分支清理,PASS,此前 78 分支清理后，本轮再删 6 个综述草稿与 1 个 H1；远端当前有 main、PR85 活动分支及 PR86 合并后遗留分支 literature/current-multimodal-safety-20261204；后者无未合并改动,PR85 完成并合并后删除其分支；PR86 遗留分支已通过精确 SHA 与无开放 PR 使用校验的单次 Actions 删除；临时 workflow 已移除
 GitHub 历史开放 PR 收尾,PASS,旧历史开放 PR 均已处理；当前仅通知诊断 Draft PR #85 开放,等待 Windows 实测后审查 PR85
 GitHub 文件去重与目录引用,PASS,删除 6 份 R5 被替代草稿；README 22 链接有效；6 条已删分支链接改固定 SHA；仅 legacy 原 README 有 2 个历史旧链接,其余 R2/R3/R4 草稿需独立学术审阅
 GitHub R8 正式综述构建,PASS,分支 run 47057625755 与 main run 47058897539 均 success；46 页/5 图/7 表/50 参考文献/17 QA 页,未来源码变化时重跑
