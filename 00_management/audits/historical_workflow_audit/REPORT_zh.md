@@ -33,7 +33,7 @@ Chat/GitHub 提供任务文档；Codex 在 /home/ubuntu/data/project 下的多�
 
 当前目录仅证明调查时状态。[E019,E024] PR #80/#81 已关闭未合并，#79 仍为 Draft，不能只看 main。[E022,E023,E026] 旧 PR #82 的“服务器不可访问”只描述此前隔离执行环境，本次已在目标服务器核实，不再作为当前限制。[E010,E011]
 
-调查无法穷尽所有历史实验；Shell history 不覆盖全部非交互命令；远端没有某文件不证明其从未生成。ASIMOV/EMBGuard 历史工作目录当前未找到，无法做逐文件本地对账。[E012,E025] VLSU Stage 2 摘要明确 NOT RUN，不能算完成实验。[E024] 详见 [执行方式](EXECUTION_MODE_AUDIT_zh.md)、[上传审计](ARTIFACT_UPLOAD_AUDIT_zh.md)、[风险审计](WORKFLOW_RISK_AUDIT_zh.md)。
+调查无法穷尽所有历史实验；Shell history 不覆盖全部非交互命令；远端没有某文件不证明其从未生成。ASIMOV/EMBGuard 历史工作目录当前未找到，无法做逐文件本地对账。[E012,E025] VLSU Stage 2 摘要明确 NOT RUN，不能算完成实验。[E024] 专项统计、产物对账、服务器环境、风险及历史改进建议已合并到本报告后续章节；原始 CSV 证据表和流程图继续保留。
 
 
 ---
