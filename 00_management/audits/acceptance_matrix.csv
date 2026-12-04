@@ -12,7 +12,7 @@ Codex 退出后续跑,PASS,专用 Codex exec 退出时任务 RUNNING，之后 SU
 结果完整性验证,PASS,缺输出/指标不可复算/启动失败均不算整体完成,真实科学指标验证未执行
 Windows 弹窗声音与回执,PASS,服务器实际读取 v11_qa 事件与 ACK；event_id 匹配、USER_CONFIRMED、时间 2026-12-02T06:17:50.3783421Z；无重复 ACK,无需重测弹窗和声音
 Windows 离线补发与 ACK 去重,PASS,服务器事件与 ACK 匹配；DISPLAY_REQUESTED 时间 2026-12-02T07:56:54.3543833Z；用户两次运行 ACK mtime 不变；服务器仅一份 ACK,DISPLAY_REQUESTED 不等于桌面实际确认；已完成的首次 USER_CONFIRMED 另见上一行
-Windows 网络异常与客户端异常退出恢复,NOT TESTED,上次 f9cc8f1c355afa6d2b560ef1 无 ACK；P2 stderr 证实同队列 Mutex 被占用但持锁者未确认；独立 QA 事件 77648ee1722ba332776e9f56 待实测,按更新指南先验证 P1 退出与 Mutex 释锁再测 P2 同 PID 断网恢复
+Windows 网络异常与客户端异常退出恢复,NOT TESTED,上次 f9cc8f1c... 无 ACK；新脚本已加入 P1 启动横幅 + Mutex 持有校验、P1 退出释锁检查、P2 启动校验和异步日志捕获；Windows PowerShell 5.1 语法 CI PASS；QA 事件 77648ee1722ba332776e9f56 尚未实际测试,用户在 Windows 电脑执行 PR #85 最新指南，确认断网期间共享不可达、同一 P2 PID 恢复后 ACK
 Codex 空闲/退出会话自动恢复,PASS,已退出专用会话 queue --resume 自动执行审计并写消费 ACK,需正式任务时配置指定会话
 Codex 失败重试与幂等,PASS,模拟 CLI 失败→重试成功→重复跳过→消费 ACK,CLI 网络故障恢复可继续复测
 GitHub 合成归档与远端核验,PASS,PR #84 远端 SHA b737656... 与 13 来源文件哈希、inventory 已保存 PR #83；关闭后 commit 文件仍可按 SHA 读取,真实科研许可与脱敏逐任务复核
@@ -22,7 +22,7 @@ R8 PDF 构建,PASS,只读 Actions run 46662800705 成功；46 页、17 图表检
 正式启用,BLOCKED,目录迁移与 Windows 离线补发已通过；真实 GPU smoke 与 Windows 网络/异常恢复尚未验收,当前不建议正式启用
 通知生命周期清理,PASS,隔离合成 11 场景：删除 1 组、保留 10 组、重复清理 0；释放 361 B；SQLite 去重阻止重发,正式任务删除仍禁用；未来事件按 7 天策略执行
 服务器资产盘点与 A 类清理,PASS,迁移前 73 行盘点；本轮按许可移除 R8 worktree、QA archive clone 与 25 个冗余 QA 目录；详见清理执行 JSON,保留待通知完成的 run、数据获取记录和代表性原始证据
-Windows 客户端资源实测,NOT TESTED,旧测试第二进程提前退出，未得同 PID CPU/内存；新指南含两次离线采样与联网采样,用户运行 PR85 指南并回传实际数值
+Windows 客户端资源实测,NOT TESTED,新版脚本已实现同一 PID 的离线/在线 CPU、WorkingSet、PrivateBytes 采样；PowerShell 5.1 语法 CI PASS；无 Windows 本机实测数值,用户执行 PR #85 最新指南并回传两阶段采样
 旧 project 正式迁移,PASS,主 clone 搬至 my_project/repositories/implicit-content-research；worktree 正常移除；旧 project 为空并 rmdir；Git SHA/分支/status 与全局规范验证通过,禁止重新使用旧 project 路径
 PR #84 合成测试收尾,PASS,必要 inventory 与逐文件 SHA256 已在 PR #83；PR #84 closed 未合并，远端测试分支已删，本地 clone 已清理,无
 通知维护配置实际生效,PASS,正式与 QA 队列 dry run/apply 均未删除未满足条件事件；正式队列经 notify 配置触发维护；7 天与 SQLite 保持,正式科研文件 cleanup --apply 仍禁用
