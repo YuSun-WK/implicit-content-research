@@ -17,6 +17,8 @@
 
 分类：A（Samba 未监听）不成立；B（跳板无法访问目标 445）不成立；C（跳板可访问而 Windows 直连间歇失败）已观察到。证据指向 Windows→目标 ZeroTier 直连路径间歇失效；底层 UDP、NAT、对等节点或路由原因尚未定位，不能将其断言为具体配置错误。[ZeroTier 官方排障指南](https://docs.zerotier.com/faq/connectionissues/)建议在故障时同时检查两端 `zerotier-cli peers` 和 `info`。
 
+用户在 Windows UAC 中同意仅执行只读 ZeroTier CLI 诊断。20:11 本机 `zerotier-cli info` 为 `ONLINE`，网络 `3efa5cb78abcda05` 为 `OK`，地址仍为 `192.168.191.162/24`；`peers` 共 101 个，其中 90 个 `DIRECT`、11 个 `RELAY`。本次未能从 Windows 输出唯一识别目标节点，因此**不能**推断目标本身处于 `RELAY`。同一时段目标 SSH 仍有超时，说明本机整体 `ONLINE` 状态不保证到该目标的持续可达。该只读提升权限由用户手动确认，不涉及配置变更。
+
 本次没有修改 ZeroTier、Windows 网络、注册表、防火墙、Samba 或服务器防火墙。用户仅按测试提示手动临时断开并恢复 ZeroTier 连接。没有启用开机自启动、停止其他通知客户端、操作正式通知队列或科研实验。
 
 SSH 1445 本地转发未用于验收。Windows 本机 445 已由 PID 4 监听，`LanmanServer` 正在运行；普通 UNC 路径不能直接指定 1445。当前 Windows 可用显式替代端口 SMB 映射，但[微软文档](https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-ports?tabs=powershell)要求支持的系统版本和管理员权限，并需显式映射；这会改变本次脚本使用的原始 UNC 路径，不能代替本次真实共享恢复测试。未更改本机 445、hosts 或 loopback 配置，也未假定 `\\localhost\share` 可用。
