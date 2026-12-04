@@ -1,8 +1,14 @@
 name: Windows notification PowerShell syntax QA
 
 on:
+  pull_request:
+    paths:
+      - 00_management/scripts/windows_notify.ps1
+      - 00_management/scripts/test_windows_notify_recovery.ps1
+      - .github/workflows/windows-notify-script-parse.yml
   push:
     branches:
+      - main
       - infrastructure/windows-notify-recovery-20261203
     paths:
       - 00_management/scripts/windows_notify.ps1
