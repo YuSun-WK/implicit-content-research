@@ -162,7 +162,9 @@ try {
   $on1 | Format-List; $on2 | Format-List
   $offPct=100*($off2.CPUSeconds-$off1.CPUSeconds)/(([datetime]$off2.UTC)-([datetime]$off1.UTC)).TotalSeconds/[Environment]::ProcessorCount
   $onPct=100*($on2.CPUSeconds-$on1.CPUSeconds)/(([datetime]$on2.UTC)-([datetime]$on1.UTC)).TotalSeconds/[Environment]::ProcessorCount
-  [Console]::WriteLine("AverageCPUPercent Offline=$([Math]::Round($offPct,3)) Online=$([Math]::Round($onPct,3))")
+  $offRounded = [Math]::Round($offPct, 3)
+  $onRounded = [Math]::Round($onPct, 3)
+  [Console]::WriteLine('AverageCPUPercent Offline=' + $offRounded + ' Online=' + $onRounded)
   $ackText = $receipt | ConvertTo-Json -Compress
   [Console]::WriteLine('ACK=' + $ackText)
   $passed=$true
