@@ -166,7 +166,7 @@ try {
   [Console]::WriteLine("ACK=$($receipt | ConvertTo-Json -Compress)")
   $passed=$true
 } catch {
-  [Console]::Error.WriteLine("QA FAILED: $($_.Exception.ToString())")
+  [Console]::Error.WriteLine('QA FAILED: ' + $_.Exception.ToString())
   if ($p2) { Show-Client $p2 'P2 failure' }
 } finally {
   foreach ($proc in @($p1,$p2)) {
