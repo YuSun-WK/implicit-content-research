@@ -138,7 +138,7 @@ try {
   Check-Mutex $QueueDirectory
   Move-Item -LiteralPath $staged -Destination $event -ErrorAction Stop
   [Console]::WriteLine('Event promoted to ' + $event + '; no client is running')
-  Read-Host '请手动断开 Windows 网络，然后按 Enter 启动持续客户端 P2'
+  Read-Host 'Disconnect the Windows network now, then press Enter to start P2'
   if (Test-Path -LiteralPath $QueueDirectory) { throw 'Queue remains accessible; network outage was not established' }
   [Console]::WriteLine('QueueAccessibleOffline=False')
   $p2=Start-Client $localClient $QueueDirectory
@@ -147,7 +147,7 @@ try {
   Start-Sleep -Seconds 15
   $off2=Sample $p2 'offline-2'
   $off1 | Format-List; $off2 | Format-List
-  Read-Host '请手动恢复网络，确认共享可访问后按 Enter；不要重启 P2'
+  Read-Host 'Restore the network, confirm the share is reachable, then press Enter; do not restart P2'
   if (-not (Test-Path -LiteralPath $QueueDirectory)) { throw 'Queue still inaccessible after reported recovery' }
   [Console]::WriteLine('QueueAccessibleOnline=True')
   $on1=Sample $p2 'online-1'
