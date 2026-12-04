@@ -1,0 +1,41 @@
+PR #85 Windows local QA evidence excerpts (2026-12-04 Asia/Shanghai)
+
+Initial wrapper attempt, original QA script:
+  QA FAILED: Existing client uses this QA queue; no process was stopped
+  TestExitCode=1
+  Queue remained .pending; no ACK; no P1/P2 started.
+
+Async callback failure, original QA script:
+  MutexProbe Name=Local\ResearchOpsNotify_787EA6E128875625F515C543 Acquired=True
+  Start PID=11524
+  TestExitCode=2
+  Windows Error Reporting: PowerShell / Management.Automation.PSInvalidOperation /
+    ScriptBlock.GetContextFromTLS (2026-12-04 19:50:13 +08:00)
+  Queue remained .pending; no ACK; P1 no longer running.
+
+Final run, fixed QA script at f0939287c9929b8bfb384d09141258c5a917b608:
+  QA_script_SHA256=A3F64109D9D5A8B385643C089B2C9566043E81EB29B598F26D3F8E20952B8BA9
+  Client_ScriptSHA256=A3BADBB6ECA466FC283E031378BC1C008D1F3AB92C449B7EF3E404208EA0C08B
+  MutexProbe Name=Local\ResearchOpsNotify_787EA6E128875625F515C543 Acquired=True
+  Start PID=21928
+  P1 READY: ResearchOps client started: pid=21928 mutex=Local\ResearchOpsNotify_787EA6E128875625F515C543
+  MutexProbe Name=Local\ResearchOpsNotify_787EA6E128875625F515C543 Acquired=False P1OwnsMutex=True
+  P1 PID=21928 Started=2026-12-04T11:53:35.7622004Z Exited=True ExitCode=-1
+  MutexProbe Name=Local\ResearchOpsNotify_787EA6E128875625F515C543 Acquired=True
+  QueueAccessibleOffline=False
+  Start PID=4624
+  P2 READY: ResearchOps client started: pid=4624 mutex=Local\ResearchOpsNotify_787EA6E128875625F515C543
+  offline-1 PID=4624 UTC=2026-12-04T11:56:07.7681050Z CPUSeconds=0.5 WorkingSetBytes=86155264 PrivateBytes=72204288
+  offline-2 PID=4624 UTC=2026-12-04T11:56:22.8580512Z CPUSeconds=0.53125 WorkingSetBytes=86192128 PrivateBytes=72171520
+  QueueAccessibleOnline=True
+  online-1 PID=4624 UTC=2026-12-04T11:57:49.9276717Z CPUSeconds=0.578125 WorkingSetBytes=81141760 PrivateBytes=66686976
+  online-2 PID=4624 UTC=2026-12-04T11:58:20.3817806Z CPUSeconds=0.9375 WorkingSetBytes=89743360 PrivateBytes=68820992
+  AverageCPUPercent Offline=0.013 Online=0.074
+  ACK={"event_id":"77648ee1722ba332776e9f56","status":"DISPLAY_REQUESTED","channel":"windows","received_at":"2026-12-04T11:58:02.9525625Z"}
+  Final PID=4624 Started=2026-12-04T11:56:07.2146726Z Exited=True ExitCode=-1
+  QA PASS: mutex recovery, same-PID network recovery, ACK and short resource samples
+  TestExitCode=0
+
+Post-test checks:
+  QA event .json exists; .pending absent; exactly one .ack.json exists.
+  PID 21928 and PID 4624 absent; target mutex Acquired=True.
