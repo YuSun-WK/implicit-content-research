@@ -12,17 +12,17 @@ Codex 退出后续跑,PASS,专用 Codex exec 退出时任务 RUNNING，之后 SU
 结果完整性验证,PASS,缺输出/指标不可复算/启动失败均不算整体完成,真实科学指标验证未执行
 Windows 弹窗声音与回执,PASS,服务器实际读取 v11_qa 事件与 ACK；event_id 匹配、USER_CONFIRMED、时间 2026-12-02T06:17:50.3783421Z；无重复 ACK,无需重测弹窗和声音
 Windows 离线补发与 ACK 去重,PASS,服务器事件与 ACK 匹配；DISPLAY_REQUESTED 时间 2026-12-02T07:56:54.3543833Z；用户两次运行 ACK mtime 不变；服务器仅一份 ACK,DISPLAY_REQUESTED 不等于桌面实际确认；已完成的首次 USER_CONFIRMED 另见上一行
-Windows 网络异常与客户端异常退出恢复,NOT TESTED,旧事件 0067e985... 服务器 ACK 为 DISPLAY_REQUESTED；联网手动 -Once 成功；持续客户端曾 ExitCode=1 且无 stderr；新事件 f9cc8f1c... 已排队,用户按更新指南一次运行捕获 stderr/进程/网络恢复/ACK 的测试
+Windows 网络异常与客户端异常退出恢复,PASS,2026-12-04 Windows 本机 QA：P1 PID 21928 启动后确实持 Mutex；强制退出 ExitCode -1 后 Mutex 可获取；P2 PID 4624 断网期间持续运行；恢复后同 PID 写入 DISPLAY_REQUESTED ACK；QA ExitCode 0；见 windows_notify_recovery_qa_20261204.md,ZeroTier 直连仍间歇不可达；持续网络稳定性待单独排查
 Codex 空闲/退出会话自动恢复,PASS,已退出专用会话 queue --resume 自动执行审计并写消费 ACK,需正式任务时配置指定会话
 Codex 失败重试与幂等,PASS,模拟 CLI 失败→重试成功→重复跳过→消费 ACK,CLI 网络故障恢复可继续复测
 GitHub 合成归档与远端核验,PASS,PR #84 远端 SHA b737656... 与 13 来源文件哈希、inventory 已保存 PR #83；关闭后 commit 文件仍可按 SHA 读取,真实科研许可与脱敏逐任务复核
 清理安全性,PASS,默认 dry run；远端/依赖/打开文件/软链接/正式输出保护,正式任务 apply 持续禁用
 R8 PDF 构建,PASS,只读 Actions run 46662800705 成功；46 页、17 图表检查页、50 条参考文献；artifact 15495813410,artifact 7 天内下载归档；后续源码变化需重跑
 真实 GPU 模型 smoke,NOT TESTED,本轮未运行科研实验,首个用户批准新项目执行
-正式启用,BLOCKED,目录迁移与 Windows 离线补发已通过；真实 GPU smoke 与 Windows 网络/异常恢复尚未验收,当前不建议正式启用
+正式启用,BLOCKED,Windows P1/P2 恢复与短时资源实测已通过；真实 GPU smoke 未执行；ZeroTier 直连仍间歇不可达,真实科研启用需另行批准并核实持续网络稳定性
 通知生命周期清理,PASS,隔离合成 11 场景：删除 1 组、保留 10 组、重复清理 0；释放 361 B；SQLite 去重阻止重发,正式任务删除仍禁用；未来事件按 7 天策略执行
 服务器资产盘点与 A 类清理,PASS,迁移前 73 行盘点；本轮按许可移除 R8 worktree、QA archive clone 与 25 个冗余 QA 目录；详见清理执行 JSON,保留待通知完成的 run、数据获取记录和代表性原始证据
-Windows 客户端资源实测,NOT TESTED,旧测试第二进程提前退出，未得同 PID CPU/内存；新指南含两次离线采样与联网采样,用户运行 PR85 指南并回传实际数值
+Windows 客户端资源实测,PASS,同一 P2 PID 4624：离线平均 CPU 0.013% 在线 0.074%；WorkingSet 离线 82.16→82.20 MiB 在线 77.38→85.59 MiB；PrivateBytes 离线 68.86→68.83 MiB 在线 63.60→65.63 MiB；见 windows_notify_recovery_qa_20261204.md,仅短时采样；长期内存泄漏未验证
 旧 project 正式迁移,PASS,主 clone 搬至 my_project/repositories/implicit-content-research；worktree 正常移除；旧 project 为空并 rmdir；Git SHA/分支/status 与全局规范验证通过,禁止重新使用旧 project 路径
 PR #84 合成测试收尾,PASS,必要 inventory 与逐文件 SHA256 已在 PR #83；PR #84 closed 未合并，远端测试分支已删，本地 clone 已清理,无
 通知维护配置实际生效,PASS,正式与 QA 队列 dry run/apply 均未删除未满足条件事件；正式队列经 notify 配置触发维护；7 天与 SQLite 保持,正式科研文件 cleanup --apply 仍禁用
@@ -30,7 +30,7 @@ GitHub 五级目录与正式资料,PASS,PR83 的 00_management 至 04_experiment
 GitHub 重要科研证据保护,PASS,#82 的 13 文件同哈希；#73-78 固定来源 Commit 删除分支后仍可读取；R8 PDF SHA 一致,六个无 PR 草稿与 H1 分支保留待学术审阅
 GitHub 全部分支与 PR 分类,PASS,GitHub 分页取得 86 分支/84 PR；逐项 SHA/PR/合并后提交/worktree 分类见 github_cleanup_inventory.csv,仓库新分支出现时重新盘点
 GitHub 历史冗余分支清理,PASS,此前 78 分支清理后，本轮再删 6 个综述草稿与 1 个 H1；远端仅 main 和 PR85 活动分支,PR85 完成并合并后删除其分支
-GitHub 历史开放 PR 收尾,PASS,旧历史开放 PR 均已处理；当前仅通知诊断 Draft PR #85 开放,等待 Windows 实测后审查 PR85
+GitHub 历史开放 PR 收尾,PASS,旧历史开放 PR 均已处理；当前仅通知诊断 Draft PR #85 开放；Windows 本机专项 QA 已通过,PR85 继续代码审阅；不自动合并或关闭
 GitHub 文件去重与目录引用,PASS,删除 6 份 R5 被替代草稿；README 22 链接有效；6 条已删分支链接改固定 SHA；仅 legacy 原 README 有 2 个历史旧链接,其余 R2/R3/R4 草稿需独立学术审阅
 GitHub R8 正式综述构建,PASS,分支 run 47057625755 与 main run 47058897539 均 success；46 页/5 图/7 表/50 参考文献/17 QA 页,未来源码变化时重跑
 Chat Work Codex 长期协作规范,PASS,根 AGENTS.md 与 researchops.md 加入 main/PR/复用分支/并发校验/文件生命周期规则,服务器全局入口同步后复测
