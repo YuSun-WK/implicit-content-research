@@ -5,10 +5,11 @@ on:
     branches:
       - infrastructure/researchops-reorganization-20261201
       - main
+      - literature/current-multimodal-safety-20261204
     paths:
       - .github/workflows/r8-readonly-qa.yml
-      - 01_papers/survey/R7_submission/source/**
-      - 01_papers/survey/R5_full_draft/**
+      - 01_papers/archive/implicit_content/survey/R7_submission/source/**
+      - 01_papers/archive/implicit_content/survey/R5_full_draft/**
   workflow_dispatch:
 
 permissions:
@@ -33,7 +34,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y pandoc fonts-noto-cjk poppler-utils
-          cd 01_papers/survey/R7_submission/source
+          cd 01_papers/archive/implicit_content/survey/R7_submission/source
           npm ci --no-audit --no-fund
           npx playwright install --with-deps chromium
       - name: Build and inspect PDF
@@ -41,7 +42,7 @@ jobs:
           REQUIRE_PANDOC: '1'
         run: |
           set -euo pipefail
-          cd 01_papers/survey/R7_submission/source
+          cd 01_papers/archive/implicit_content/survey/R7_submission/source
           npm run build 2>&1 | tee r8_qa_build.log
           node check_pages.cjs 2>&1 | tee r8_qa_pages.log
           pdfinfo ../Survey_Final_Review.pdf > r8_qa_pdfinfo.txt
@@ -70,11 +71,11 @@ jobs:
         with:
           name: r8-readonly-qa-${{ github.run_id }}
           path: |
-            01_papers/survey/R7_submission/Survey_Final_Review.pdf
-            01_papers/survey/R7_submission/Figure_Table_Check_Pages.pdf
-            01_papers/survey/R7_submission/R7_Reference_Numbering_QA.md
-            01_papers/survey/R7_submission/source/r8_readonly_qa_report.md
-            01_papers/survey/R7_submission/source/r8_qa_build.log
-            01_papers/survey/R7_submission/source/r8_qa_pages.log
-            01_papers/survey/R7_submission/source/r8_qa_pdfinfo.txt
+            01_papers/archive/implicit_content/survey/R7_submission/Survey_Final_Review.pdf
+            01_papers/archive/implicit_content/survey/R7_submission/Figure_Table_Check_Pages.pdf
+            01_papers/archive/implicit_content/survey/R7_submission/R7_Reference_Numbering_QA.md
+            01_papers/archive/implicit_content/survey/R7_submission/source/r8_readonly_qa_report.md
+            01_papers/archive/implicit_content/survey/R7_submission/source/r8_qa_build.log
+            01_papers/archive/implicit_content/survey/R7_submission/source/r8_qa_pages.log
+            01_papers/archive/implicit_content/survey/R7_submission/source/r8_qa_pdfinfo.txt
           retention-days: 7
