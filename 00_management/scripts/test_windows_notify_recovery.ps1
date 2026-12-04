@@ -163,7 +163,8 @@ try {
   $offPct=100*($off2.CPUSeconds-$off1.CPUSeconds)/(([datetime]$off2.UTC)-([datetime]$off1.UTC)).TotalSeconds/[Environment]::ProcessorCount
   $onPct=100*($on2.CPUSeconds-$on1.CPUSeconds)/(([datetime]$on2.UTC)-([datetime]$on1.UTC)).TotalSeconds/[Environment]::ProcessorCount
   [Console]::WriteLine("AverageCPUPercent Offline=$([Math]::Round($offPct,3)) Online=$([Math]::Round($onPct,3))")
-  [Console]::WriteLine("ACK=$($receipt | ConvertTo-Json -Compress)")
+  $ackText = $receipt | ConvertTo-Json -Compress
+  [Console]::WriteLine('ACK=' + $ackText)
   $passed=$true
 } catch {
   [Console]::Error.WriteLine('QA FAILED: ' + $_.Exception.ToString())
