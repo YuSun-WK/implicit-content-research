@@ -11,6 +11,25 @@ $p1 = $null
 $p2 = $null
 $passed = $false
 
+Add-Type -TypeDefinition @'
+using System;
+using System.Collections.Concurrent;
+using System.Diagnostics;
+
+public sealed class ResearchOpsStreamCapture {
+  public readonly ConcurrentQueue<string> Stdout = new ConcurrentQueue<string>();
+  public readonly ConcurrentQueue<string> Stderr = new ConcurrentQueue<string>();
+  public DataReceivedEventHandler OutputHandler { get { return HandleOutput; } }
+  public DataReceivedEventHandler ErrorHandler { get { return HandleError; } }
+  private void HandleOutput(object sender, DataReceivedEventArgs e) {
+    if (e.Data != null) Stdout.Enqueue(e.Data);
+  }
+  private void HandleError(object sender, DataReceivedEventArgs e) {
+    if (e.Data != null) Stderr.Enqueue(e.Data);
+  }
+}
+'@
+
 function Show-Client([System.Diagnostics.Process]$Process, [string]$Label) {
   if (-not $Process) { return }
   $Process.Refresh()
@@ -35,20 +54,11 @@ function Start-Client([string]$File, [string]$Queue) {
   $start.RedirectStandardError = $true
   $process = New-Object System.Diagnostics.Process
   $process.StartInfo = $start
-  $stdoutLines = [System.Collections.Concurrent.ConcurrentQueue[string]]::new()
-  $stderrLines = [System.Collections.Concurrent.ConcurrentQueue[string]]::new()
-  $process | Add-Member -MemberType NoteProperty -Name CapturedStdout -Value $stdoutLines -Force
-  $process | Add-Member -MemberType NoteProperty -Name CapturedStderr -Value $stderrLines -Force
-  $stdoutHandler = [System.Diagnostics.DataReceivedEventHandler]{
-    param($sender, $eventArgs)
-    if ($null -ne $eventArgs.Data) { [void]$stdoutLines.Enqueue($eventArgs.Data) }
-  }.GetNewClosure()
-  $stderrHandler = [System.Diagnostics.DataReceivedEventHandler]{
-    param($sender, $eventArgs)
-    if ($null -ne $eventArgs.Data) { [void]$stderrLines.Enqueue($eventArgs.Data) }
-  }.GetNewClosure()
-  $process.add_OutputDataReceived($stdoutHandler)
-  $process.add_ErrorDataReceived($stderrHandler)
+  $capture = New-Object ResearchOpsStreamCapture
+  $process | Add-Member -MemberType NoteProperty -Name CapturedStdout -Value $capture.Stdout -Force
+  $process | Add-Member -MemberType NoteProperty -Name CapturedStderr -Value $capture.Stderr -Force
+  $process.add_OutputDataReceived($capture.OutputHandler)
+  $process.add_ErrorDataReceived($capture.ErrorHandler)
   if (-not $process.Start()) { throw 'Client process did not start' }
   $process.BeginOutputReadLine()
   $process.BeginErrorReadLine()
