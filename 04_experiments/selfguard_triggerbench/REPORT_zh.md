@@ -1,6 +1,6 @@
 # SelfGuard → TriggerBench Stage 2：执行记录
 
-状态：数据审计已完成；原方法适配代码已固定；GPU Smoke Test 待 CLIP 权重完整校验；正式运行未启动。
+状态：数据审计、原方法适配和真实 GPU Smoke Test 已完成；正式运行未启动。
 
 ## 1. 原论文事实
 
@@ -49,6 +49,10 @@ Train 按类别与官方 index 成组、seed 0 固定约 80/20：Training 1,546 
 
 ## 4. 实际运行、门槛与后续
 
-本轮预定单卡 GPU 2、batch 8、10 epoch、Adam、学习率 0.001、weight decay 1e-5、seed 0。当前模型下载和完整校验未完成，故尚无有效 Smoke Test、正式训练、独立测试、性能/成本指标或逐样本预测，不能填充任何结果。ResearchOps 验收表的“正式启用”为 BLOCKED（Windows 网络异常恢复等未验收），在该门槛解除前不能通过正式运行启动门槛。Smoke Test 通过后仍需按最新规范检查该门槛。
+本轮预定单卡 GPU 2、batch 8、10 epoch、Adam、学习率 0.001、weight decay 1e-5、seed 0。OpenAI 官方 CLIP ViT-L/14 权重为 932,768,134 字节，SHA-256 `b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836`，与官方下载地址中固定哈希一致；模型注册于共享 models 目录。
+
+ResearchOps Preflight 为 PASS，GPU 2 当时空闲（49,140 MiB 可用，0 个计算进程），磁盘余量充足，本地实验代码 SHA `7797510a00edd496d3c49929b2c33d37c07fbdc7` 且工作树干净。独立 Smoke Test `smoke_20261205_001` 为 SUCCEEDED，真实完成 3 个 optimizer steps、三分支前后向、16 条验证样本推理与指标计算；所有风险分数、Loss、梯度和融合权重均为有限值。checkpoint 重载评分最大差 0；峰值 PyTorch GPU 分配显存 1,999,582,720 字节，整个 Smoke Test 34.082 秒。Smoke 验证样本太少，其分数不计正式指标。
+
+当前没有正式训练、独立 Test、正式性能/成本指标或逐样本测试预测，不能填充任何结果。ResearchOps 验收表的“正式启用”为 BLOCKED（Windows 网络异常恢复等未验收），且该状态并未因本轮 GPU Smoke 通过而解除。按现有规范不启动正式运行，也不伪造 Run ID 或终态。恢复前需完成通知门槛验收，重新固定代码、Preflight 和 Smoke 证据，才能通过 ResearchOps runner 启动独立 tmux 正式任务。
 
 原始数据、图像、模型权重、checkpoint、缓存和凭据不上传 GitHub。失败与未完成状态保持可见。
