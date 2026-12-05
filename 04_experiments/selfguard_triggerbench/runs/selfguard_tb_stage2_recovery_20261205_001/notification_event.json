@@ -1,0 +1,7 @@
+{
+  "event_id": "77705493b5c2436e4415372e",
+  "run_id": "selfguard_tb_stage2_recovery_20261205_001",
+  "state": "SUCCEEDED",
+  "created_at": "2026-12-05T05:16:18.574907+00:00",
+  "run_dir": "/home/ubuntu/data/my_project/projects/selfguard_triggerbench/runs/selfguard_tb_stage2_recovery_20261205_001"
+}
