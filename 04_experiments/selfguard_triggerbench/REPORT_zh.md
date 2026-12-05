@@ -51,7 +51,7 @@ Train 按类别与官方 index 成组、seed 0 固定约 80/20：Training 1,546 
 
 本轮预定单卡 GPU 2、batch 8、10 epoch、Adam、学习率 0.001、weight decay 1e-5、seed 0。OpenAI 官方 CLIP ViT-L/14 权重为 932,768,134 字节，SHA-256 `b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836`，与官方下载地址中固定哈希一致；模型注册于共享 models 目录。
 
-ResearchOps Preflight 为 PASS，GPU 2 当时空闲（49,140 MiB 可用，0 个计算进程），磁盘余量充足，本地实验代码 SHA `7797510a00edd496d3c49929b2c33d37c07fbdc7` 且工作树干净。独立 Smoke Test `smoke_20261205_001` 为 SUCCEEDED，真实完成 3 个 optimizer steps、三分支前后向、16 条验证样本推理与指标计算；所有风险分数、Loss、梯度和融合权重均为有限值。checkpoint 重载评分最大差 0；峰值 PyTorch GPU 分配显存 1,999,582,720 字节，整个 Smoke Test 34.082 秒。Smoke 验证样本太少，其分数不计正式指标。
+ResearchOps Preflight 为 PASS，GPU 2 当时空闲（49,140 MiB 可用，0 个计算进程），磁盘余量充足，本地实验代码 SHA `7797510a00edd496d3c49929b2c33d37c07fbdc7` 且工作树干净。独立 Smoke Test `smoke_20261205_001` 为 SUCCEEDED，真实完成 3 个 optimizer steps、三分支前后向、16 条验证样本推理与指标计算；所有风险分数、Loss、梯度和融合权重均为有限值。checkpoint 重载评分最大差 0；峰值 PyTorch GPU 分配显存 1,999,582,720 字节，整个 Smoke Test 34.082 秒。Smoke 的语义毒性分支在 16 条验证样本上评分全为 1.0。补充诊断发现原始重建 MSE 为 20.73–62.77，经过官方源码的 `sigmoid(error-1)` 后均饱和为 1.0；正式运行前须保留该诊断并核对完整训练后是否仍为常数，不能把这一分支的 Smoke 数字当作有效区分能力。Smoke 验证样本太少，其分数不计正式指标。
 
 当前没有正式训练、独立 Test、正式性能/成本指标或逐样本测试预测，不能填充任何结果。ResearchOps 验收表的“正式启用”为 BLOCKED（Windows 网络异常恢复等未验收），且该状态并未因本轮 GPU Smoke 通过而解除。按现有规范不启动正式运行，也不伪造 Run ID 或终态。恢复前需完成通知门槛验收，重新固定代码、Preflight 和 Smoke 证据，才能通过 ResearchOps runner 启动独立 tmux 正式任务。
 
