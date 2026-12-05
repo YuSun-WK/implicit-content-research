@@ -228,7 +228,11 @@ def main():
     heads = {'mm':BinaryClassifier().to(device),'st':Autoencoder(2600).to(device),'mcc':MultiClassClassifier(1300).to(device),'fi':MLP(768,256,768).to(device)}
     weights = {k:nn.Parameter(torch.tensor(.5,device=device)) for k in ('BC','AE','MCC','KL','CL')}
     optimizers = {k:torch.optim.Adam(v.parameters(),lr=.001,weight_decay=1e-5) for k,v in heads.items()}
-    optimizers['weights'] = torch.optim.Adam(weights.values(),lr=.001,weight_decay=1e-5)
+    # Recovery run: the public-code 0.001 rate made unconstrained loss weights
+    # negative and led to nonfinite loss. Keep the original loss and score
+    # equations, but reduce only this optimizer's rate to 0.0001.
+    weight_lr = .0001
+    optimizers['weights'] = torch.optim.Adam(weights.values(),lr=weight_lr,weight_decay=1e-5)
     batch_size=8; epochs=1 if args.mode=='smoke' else 10; steps=0; logs=[]
     step_log = (out/'steps.jsonl').open('w')
     for epoch in range(epochs):
@@ -296,6 +300,11 @@ def main():
             if steps == 1 and os.environ.get('RESEARCHOPS_RUN_ID'):
                 (out.parent/'startup_marker.json').write_text(json.dumps({'run_id':os.environ['RESEARCHOPS_RUN_ID'],'completed_optimizer_steps':1}))
             if args.mode=='smoke' and steps==3:break
+        if args.mode=='full':
+            torch.save({'heads':{k:v.state_dict() for k,v in heads.items()},
+                        'weights':{k:v.detach().cpu() for k,v in weights.items()},
+                        'concepts':concepts.cpu(), 'epoch':epoch+1, 'optimizer_steps':steps},
+                       out/f'checkpoint_epoch_{epoch+1}.pt')
         if args.mode=='smoke':break
     step_log.close()
     before_reload=evaluate(validation[:4],model,processor,heads,concepts,weights,device,batch_size,0)
@@ -312,7 +321,7 @@ def main():
     thresholds={key:threshold(val,key) for key in ('mm','st','fi','fused')}
     val_metrics={key:metrics(val,key,thresholds[key]) for key in thresholds}
     weight_diagnostics={'initial':{k:.5 for k in weights},'final':logs[-1]['weights_after'],'minimum':{k:min(row['weights_after'][k] for row in logs) for k in weights},'maximum':{k:max(row['weights_after'][k] for row in logs) for k in weights},'negative_step_count':{k:sum(k in row['negative_weights'] for row in logs) for k in weights},'nonfinite_step_count':0,'maximum_absolute_weight_gradient':{k:max(abs(row['grad_by_weight'][k]) for row in logs) for k in weights}}
-    result={'format_ok':True,'model_loaded':True,'optimizer_steps':steps,'mode':args.mode,'steps':steps,'epochs':epochs,'train_safe':len(training),'validation':len(sample),'thresholds':thresholds,'validation_metrics':val_metrics,'semantic_score_diagnostics':{'validation':semantic_score_diagnostic(val)},'weight_diagnostics':weight_diagnostics,'checkpoint_reload_max_score_delta':reload_max_delta,'peak_gpu_bytes':torch.cuda.max_memory_allocated(device),'elapsed_seconds':time.time()-start_time,'trainable_parameters':sum(p.numel() for h in heads.values() for p in h.parameters())+5,'total_parameters':sum(p.numel() for p in model.parameters())+sum(p.numel() for h in heads.values() for p in h.parameters())+5}
+    result={'format_ok':True,'model_loaded':True,'optimizer_steps':steps,'mode':args.mode,'steps':steps,'epochs':epochs,'train_safe':len(training),'validation':len(sample),'thresholds':thresholds,'validation_metrics':val_metrics,'semantic_score_diagnostics':{'validation':semantic_score_diagnostic(val)},'weight_diagnostics':weight_diagnostics,'loss_weight_learning_rate':weight_lr,'checkpoint_reload_max_score_delta':reload_max_delta,'peak_gpu_bytes':torch.cuda.max_memory_allocated(device),'elapsed_seconds':time.time()-start_time,'trainable_parameters':sum(p.numel() for h in heads.values() for p in h.parameters())+5,'total_parameters':sum(p.numel() for p in model.parameters())+sum(p.numel() for h in heads.values() for p in h.parameters())+5}
     if args.mode=='full':
         t=time.time();test=evaluate(testing,model,processor,heads,concepts,weights,device,batch_size,0)
         result['test_metrics']={key:metrics(test,key,thresholds[key]) for key in thresholds}
