@@ -1,0 +1,26 @@
+{
+  "source_commit": "57222c0ab21ab9f85f1b0edc97346fdec016d35b",
+  "openai_clip_source_commit": "d05afc436d78f1c48dc0dbf8e5980a9d471f35f6",
+  "clip_weight_sha256": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836",
+  "triggerbench_version": "3ac26e778db94a282711f463f22ba6db99643bee",
+  "split_manifest_sha256": "2506862640681e8ec0782d51a6d3cec3f65a3a4e2b83bee93b4d7e8b9388748f",
+  "seed": 0,
+  "batch_size": 8,
+  "epochs": 10,
+  "learning_rate": 0.001,
+  "optimizer": "Adam",
+  "weight_decay": 1e-05,
+  "concept_categories": 13,
+  "concept_samples_per_category": 100,
+  "training_safe_count": 1546,
+  "validation_count": 772,
+  "official_test_count": 1736,
+  "branches": [
+    "mm",
+    "st",
+    "fi"
+  ],
+  "validation_threshold": "maximize accuracy over 1000 evenly spaced thresholds, scores > threshold",
+  "formal_run_budget_seconds": 21600,
+  "memory_budget_gib": 20
+}
