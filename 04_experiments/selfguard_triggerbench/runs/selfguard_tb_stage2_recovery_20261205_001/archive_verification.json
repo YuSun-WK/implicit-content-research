@@ -1,7 +1,7 @@
 {
   "run_id": "selfguard_tb_stage2_recovery_20261205_001",
   "draft_pr": "https://github.com/YuSun-WK/implicit-content-research/pull/88",
-  "verified_at": "2026-12-05T05:21:24.419121+00:00",
+  "verified_at": "2026-12-05T05:22:06.434657+00:00",
   "verification_method": "GitHub connector fetch_file content exactly matched local UTF-8 content for each listed file",
   "verified_files": {
     "predictions.csv": {
@@ -13,8 +13,8 @@
       "bytes": 27779
     },
     "REPORT_zh.md": {
-      "sha256": "0bf19563922f582bc3deea16db88b194b10a31da3511dab2dbb690d766b0239a",
-      "bytes": 15311
+      "sha256": "cbcdfd62a38f4caeffe8b5094d4cd952a7edf0fdd246469e7eaf636f5400266b",
+      "bytes": 16053
     },
     "verify_result.py": {
       "sha256": "8dee261f88ec7f38cdf2f441639701d62d2328975ff0e38b8401e06883713021",
