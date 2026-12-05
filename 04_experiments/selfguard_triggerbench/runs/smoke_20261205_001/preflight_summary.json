@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "git_sha": "7797510a00edd496d3c49929b2c33d37c07fbdc7",
+  "git_dirty": false,
+  "disk_free_bytes": 3744654032896,
+  "gpu": {
+    "index": 2,
+    "total_mib": 49140,
+    "used_mib": 0,
+    "compute_process_count": 0
+  },
+  "failures": [],
+  "local_full_preflight_sha256": "83a5927b5f0a4472f94e34374734586874f9cd4d46798580ae106bdcbeabab75"
+}
