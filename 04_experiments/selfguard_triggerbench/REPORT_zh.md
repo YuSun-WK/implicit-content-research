@@ -127,3 +127,7 @@ Smoke 的 16 条验证样本曾全部 Sigmoid 饱和；完成训练后的完整 
 - 逐样本预测 1,736 行，脱敏列含 sample ID、真值、类别、配对键、原始 MSE、三个分支评分、融合评分及四个预测；SHA-256 `1cdd9a39346ce77d263082f48bc2af3ab5547524bd999204514d8f9fb97b6e40`。独立复算脚本对四分支指标、九类别指标、868 对配对指标全部 PASS。
 - 完整融合在 Test 上 Safe FPR 为 0.6705，AUROC 为 0.5246，未表现出强区分力；保留真实低分。Semantic Toxicity 的配对排序准确率较高，但融合后未转化为高准确率。原因分析须以现有逐样本证据为准，不能仅凭相关性推断。
 - 本次仍使用替代 MM-Vet 专用增强与 OpenAI CLIP 兼容接口；损失权重学习率与原始公开配置不同。不能把这些结果称为原论文原数据集数字的复现。
+
+### 6.5 归档与清理状态
+
+现有 Draft PR #88 已上传并逐字节核对 `REPORT_zh.md`、`result.json`、脱敏 `predictions.csv` 和独立复算脚本；另上传 Preflight、Smoke、Run Manifest、Terminal Status、Validation Report、训练日志逐 epoch 汇总、通知 ACK、归档核验与清理记录。服务器保留完整逐步日志及 checkpoint；未上传原始图文、模型权重、checkpoint、缓存或凭据。自动科研文件删除未启用，本轮未删除实验依赖。ResearchOps `terminal_status.json` 中的 `github_upload_verified=false` 是 runner 在终态生成时的原始值，本轮通过 GitHub connector 独立核对归档文件，未篡改该终态字段。PR 保持 Draft，未合并 main。
