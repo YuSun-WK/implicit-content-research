@@ -1,0 +1,26 @@
+{
+  "smoke_id": "smoke_20261205_001",
+  "status": "SUCCEEDED",
+  "process_elapsed_seconds": 34.082,
+  "optimizer_steps": 3,
+  "model_loaded": true,
+  "three_branches_evaluated": [
+    "mm",
+    "st",
+    "fi"
+  ],
+  "validation_sample_count": 16,
+  "checkpoint_reload_max_score_delta": 0.0,
+  "peak_gpu_allocated_bytes": 1999582720,
+  "trainable_parameters": 1809787,
+  "total_parameters": 429426300,
+  "validation_auroc_by_branch": {
+    "mm": 0.625,
+    "st": 0.5,
+    "fi": 0.609375,
+    "fused": 0.625
+  },
+  "formal_metric": false,
+  "local_full_evidence_sha256": "3d5fef2a3b29d4d6a4fe6821c921830fb007e2c678515fc1f93dae918896c758",
+  "local_step_log_sha256": "055f31eb0017198d108e40b634cc1b0d5a4a5b883f0ff5dd8fdcb04d20e7110d"
+}

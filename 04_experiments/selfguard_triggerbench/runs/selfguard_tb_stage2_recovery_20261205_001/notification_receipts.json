@@ -1,0 +1,19 @@
+{
+  "event_id": "77705493b5c2436e4415372e",
+  "attempts": [
+    {
+      "channel": "windows",
+      "time": "2026-12-05T05:16:46.412791+00:00",
+      "status": "QUEUED",
+      "event_id": "77705493b5c2436e4415372e"
+    },
+    {
+      "channel": "codex",
+      "time": "2026-12-05T05:16:47.956253+00:00",
+      "status": "QUEUED",
+      "exit_code": 0,
+      "resume_requested": false,
+      "resume_warning": false
+    }
+  ]
+}

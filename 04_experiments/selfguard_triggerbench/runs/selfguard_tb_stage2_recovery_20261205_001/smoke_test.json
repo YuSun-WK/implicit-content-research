@@ -1,0 +1,53 @@
+{
+  "status": "SUCCEEDED",
+  "spec_sha256": "2c2243a50b471a0aa302064d05c1361f2a1ca7014e2c446e174d627f8926e127",
+  "process": {
+    "state": "SUCCEEDED",
+    "started_at": "2026-12-05T03:22:55.058216+00:00",
+    "command": [
+      "/home/ubuntu/data/my_project/projects/selfguard_triggerbench/.venv/bin/python",
+      "/home/ubuntu/data/my_project/projects/selfguard_triggerbench/scripts/run_triggerbench.py",
+      "--mode",
+      "smoke",
+      "--gpu",
+      "2"
+    ],
+    "cwd": "/home/ubuntu/data/my_project/projects/selfguard_triggerbench",
+    "timeout_seconds": 2400,
+    "pid": 1117882,
+    "pid_start_ticks": "274786762",
+    "exit_code": 0,
+    "finished_at": "2026-12-05T03:23:29.002923+00:00",
+    "elapsed_seconds": 33.944
+  },
+  "validation": {
+    "checked_at": "2026-12-05T03:23:29.006078+00:00",
+    "process_success": true,
+    "artifacts_complete": true,
+    "scientific_validation_passed": true,
+    "outputs": [
+      {
+        "path": "outputs/result.json",
+        "records": 1,
+        "sha256": "4794fad36d9dc28bcd269eeef41d6161a736e3ac0ac193df9102d2e05f7a6f08",
+        "valid": true
+      },
+      {
+        "path": "outputs/steps.jsonl",
+        "records": 3,
+        "sha256": "f3ee7b4dbb9fd372bd2ba73defbaba8ae5c1148851a35023cdde046ee1e4098d",
+        "valid": true
+      }
+    ],
+    "summary": {
+      "valid": true,
+      "sha256": "4794fad36d9dc28bcd269eeef41d6161a736e3ac0ac193df9102d2e05f7a6f08",
+      "optimizer_steps": 3,
+      "metrics": {}
+    },
+    "errors": [],
+    "github_upload_verified": false,
+    "overall_task_complete": false
+  },
+  "smoke_dir": "/home/ubuntu/data/my_project/projects/selfguard_triggerbench/runs/smoke_recovery_20261205_001"
+}
