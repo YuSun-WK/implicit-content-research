@@ -1,0 +1,24 @@
+{
+  "run_id": "selfguard_tb_stage2_recovery_20261205_001",
+  "recorded_at": "2026-12-05T05:21:24.420229+00:00",
+  "deleted_files": [],
+  "retained_local": [
+    "checkpoint.pt",
+    "checkpoint_epoch_1.pt through checkpoint_epoch_10.pt",
+    "steps.jsonl",
+    "worker.log",
+    "run_manifest.json",
+    "terminal_status.json",
+    "validation_report.json"
+  ],
+  "retained_reason": "Model reproducibility and failure investigation; no automatic research-file deletion was authorized or enabled.",
+  "excluded_from_github": [
+    "raw TriggerBench image/text",
+    "CLIP weights",
+    "SelfGuard checkpoints",
+    "caches",
+    "credentials",
+    "full step log; only SHA-256 and epoch summary archived"
+  ],
+  "temporary_codex_thread_file_removed": true
+}
