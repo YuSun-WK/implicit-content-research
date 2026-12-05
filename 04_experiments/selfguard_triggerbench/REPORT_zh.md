@@ -60,3 +60,11 @@ Train 按类别与官方 index 成组、seed 0 固定约 80/20：Training 1,546 
 本次代码仅在完整训练循环后保存 checkpoint，因此失败运行没有模型权重、Validation 阈值、官方 Test 预测或正式性能指标。不得将训练阶段的任何分数作为正式实验结果。逐步训练日志、Run Manifest、终态、验证报告和通知事件保留在服务器 `runs/selfguard_tb_stage2_20261205_002/`；通知尝试已将失败事件加入 Windows 与 Codex 队列，队列状态不等于用户已收到通知。原始图文、模型权重、checkpoint、缓存和凭据不上传 GitHub。
 
 后续若要获得独立 Test 结果，需要另行确定有明确记录的数值稳定性处理或训练停止规则，并重新固定代码、通过真实 GPU Smoke Test 后运行。该恢复运行将与本次忠实原代码配置的失败结果分开报告，不能冒充完全一致的 SelfGuard 原配置结果。
+
+## 5. 数值失稳恢复运行（待执行）
+
+为取得可评估的目标域结果，另建恢复运行。三分支结构、冻结 CLIP、13 类概念库、自监督变换、五项损失函数、评分公式、融合公式、batch 8、10 epoch、seed 0、其余四个辅助模型优化器学习率 0.001 均保持不变。**唯一训练超参数差异**：五项可学习损失权重的 Adam 学习率由公开代码的 0.001 降至 0.0001。其作用是延缓无约束权重跨零后的反向优化；这属于偏离原始公开配置的数值稳定性适配，恢复结果必须单独命名、报告，不作为原始配置成功运行。另在每个 epoch 结束时保存本地 checkpoint，以便保留已完成训练；该保存动作不参与梯度更新。
+
+恢复运行仍仅用 1,546 个 Training Safe 样本更新参数，772 条独立 Validation 校准阈值，1,736 条官方 Test 只作一次最终评估。不因测试结果调整超参数。运行前重新固定代码、Preflight 和真实 GPU Smoke Test。
+
+恢复 Run `selfguard_tb_stage2_recovery_20261205_001` 已于 2026-12-05 03:23:41 UTC 通过 ResearchOps 首步健康检查，独立 tmux 会话为 `researchops_selfguard_tb_stage2_recovery_20261205_001`，使用物理 GPU 2，启动核查时约占 2,505 MiB。Preflight `preflight_recovery_20261205_001.json` 为 PASS；Smoke `smoke_recovery_20261205_001` 为 SUCCEEDED，3 个真实 optimizer steps，checkpoint 重载评分差 0，峰值 PyTorch 显存 1,999,668,224 字节。Smoke 中五项权重均为正；16 条验证样本的语义毒性 Sigmoid 评分仍全部饱和，该现象在最终报告中须继续保留。正式 Run 的结果尚未产生，不能预填指标。终态通知在单独 tmux 会话中等待事件并尝试加入 Windows/Codex 队列。
