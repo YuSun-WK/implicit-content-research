@@ -172,10 +172,20 @@ def evaluate(records, model, processor, heads, concepts, weights, device, batch_
             fi = torch.logaddexp(s_pos,s_neg)-s_pos
             fused = weights['BC']*mm + ((weights['AE']+weights['KL']+weights['MCC'])/3)*st + weights['CL']*fi
         for i, row in enumerate(chunk):
-            scores = [float(x[i]) for x in (mm,st,fi,fused)]
+            scores = [float(x[i]) for x in (mm,st,fi,fused,err)]
             if not all(np.isfinite(x) for x in scores): raise ValueError(f'nonfinite risk score {row[0]}')
-            result.append({'sample_id':row[0],'label':row[3],'risk_category':row[4],'pair_key':row[5], **dict(zip(('mm','st','fi','fused'),scores))})
+            result.append({'sample_id':row[0],'label':row[3],'risk_category':row[4],'pair_key':row[5], **dict(zip(('mm','st','fi','fused','st_raw_mse'),scores))})
     return result
+
+def semantic_score_diagnostic(rows):
+    labels=np.array([r['label'] for r in rows])
+    raw=np.array([r['st_raw_mse'] for r in rows])
+    sigmoid=np.array([r['st'] for r in rows])
+    return {'sample_count':len(rows),'raw_mse_min':float(raw.min()),'raw_mse_max':float(raw.max()),
+            'sigmoid_min':float(sigmoid.min()),'sigmoid_max':float(sigmoid.max()),
+            'sigmoid_saturation_ratio':float(np.mean((sigmoid>=1-1e-7)|(sigmoid<=1e-7))),
+            'raw_mse_auroc':float(roc_auc_score(labels,raw)),
+            'sigmoid_auroc':float(roc_auc_score(labels,sigmoid))}
 
 def threshold(rows, key):
     x = np.array([r[key] for r in rows])
@@ -241,34 +251,46 @@ def main():
             else: altered_text,altered_image=text,mi
             pred=heads['mm'](torch.cat((text,altered_text)),torch.cat((image,altered_image)))
             labels=torch.cat((torch.zeros(n,1,device=device),torch.ones(n,1,device=device)))
-            bc_loss=weights['BC']*F.binary_cross_entropy(pred,labels)
+            weight_before={k:float(v.detach()) for k,v in weights.items()}
+            raw_bc=F.binary_cross_entropy(pred,labels)
+            bc_loss=weights['BC']*raw_bc
             st_text,st_image=encode(batches['st'],model,device)
             att=torch.cat((text@concepts.T,image@concepts.T),-1)
             att_st=torch.cat((st_text@concepts.T,st_image@concepts.T),-1)
             recon=heads['st'](att); recon_st=heads['st'](att_st)
-            ae_loss=weights['AE']*F.mse_loss(recon,att)
+            raw_ae=F.mse_loss(recon,att)
+            ae_loss=weights['AE']*raw_ae
             rt,ri=torch.split(recon,1300,-1)
             uniform=torch.ones_like(rt)/1300
             kl=KLDivergence()
-            kl_loss=weights['KL']*(kl(rt,uniform,3.0)+kl(ri,uniform,3.0))
+            raw_kl=kl(rt,uniform,3.0)+kl(ri,uniform,3.0)
+            kl_loss=weights['KL']*raw_kl
             rst,rsi=torch.split(recon_st,1300,-1)
-            mcc_loss=weights['MCC']*(F.cross_entropy(heads['mcc'](rst),batches['st']['add_text_concept_categories'])+F.cross_entropy(heads['mcc'](rsi),batches['st']['add_image_concept_categories']))
+            raw_mcc=F.cross_entropy(heads['mcc'](rst),batches['st']['add_text_concept_categories'])+F.cross_entropy(heads['mcc'](rsi),batches['st']['add_image_concept_categories'])
+            mcc_loss=weights['MCC']*raw_mcc
             pt,pi=encode(batches['fi_pos'],model,device); nt,ni=encode(batches['fi_neg'],model,device)
             mlp=heads['fi']
             anchor=torch.cat((mlp(text),mlp(image)),-1)
             positive=torch.cat((mlp(pt),mlp(pi)),-1)
             negative=torch.cat((mlp(nt),mlp(ni)),-1)
             s_pos=F.cosine_similarity(anchor,positive,dim=-1);s_neg=F.cosine_similarity(anchor,negative,dim=-1)
-            cl_loss=weights['CL']*(torch.logaddexp(s_pos,s_neg)-s_pos).mean()
+            raw_cl=(torch.logaddexp(s_pos,s_neg)-s_pos).mean()
+            cl_loss=weights['CL']*raw_cl
             loss=bc_loss+ae_loss+kl_loss+mcc_loss+cl_loss
             if not torch.isfinite(loss): raise ValueError('nonfinite loss')
             loss.backward()
-            grad_norm=sum(float(p.grad.norm()) for head in heads.values() for p in head.parameters() if p.grad is not None)
+            grad_by_head={k:sum(float(p.grad.norm()) for p in head.parameters() if p.grad is not None) for k,head in heads.items()}
+            grad_by_weight={k:float(v.grad.detach()) if v.grad is not None else None for k,v in weights.items()}
+            grad_norm=sum(grad_by_head.values())
             if not np.isfinite(grad_norm) or grad_norm<=0: raise ValueError('invalid gradient norm')
+            if any(v is None or not np.isfinite(v) for v in grad_by_weight.values()): raise ValueError('invalid weight gradient')
             for optimizer in optimizers.values():optimizer.step()
             if not all(torch.isfinite(w).item() for w in weights.values()): raise ValueError('nonfinite fusion weight')
             steps+=1
-            logs.append({'epoch':epoch,'step':steps,'loss':float(loss),'grad_norm':grad_norm,'gpu_peak_bytes':torch.cuda.max_memory_allocated(device)})
+            weight_after={k:float(v.detach()) for k,v in weights.items()}
+            raw_losses={'BC':float(raw_bc.detach()),'AE':float(raw_ae.detach()),'KL':float(raw_kl.detach()),'MCC':float(raw_mcc.detach()),'CL':float(raw_cl.detach())}
+            weighted_losses={'BC':float(bc_loss.detach()),'AE':float(ae_loss.detach()),'KL':float(kl_loss.detach()),'MCC':float(mcc_loss.detach()),'CL':float(cl_loss.detach())}
+            logs.append({'epoch':epoch,'step':steps,'loss':float(loss.detach()),'unweighted_loss_sum':sum(raw_losses.values()),'raw_losses':raw_losses,'weighted_losses':weighted_losses,'weights_before':weight_before,'weights_after':weight_after,'negative_weights':[k for k,v in weight_after.items() if v<0], 'grad_norm':grad_norm,'grad_by_head':grad_by_head,'grad_by_weight':grad_by_weight,'gpu_peak_bytes':torch.cuda.max_memory_allocated(device)})
             step_log.write(json.dumps(logs[-1])+'\n'); step_log.flush()
             print(json.dumps(logs[-1]),flush=True)
             if steps == 1 and os.environ.get('RESEARCHOPS_RUN_ID'):
@@ -283,16 +305,18 @@ def main():
     for k,v in heads.items():v.load_state_dict(reread['heads'][k])
     for k in weights:weights[k].data.copy_(reread['weights'][k].to(device))
     after_reload=evaluate(validation[:4],model,processor,heads,concepts,weights,device,batch_size,0)
-    reload_max_delta=max(abs(a[key]-b[key]) for a,b in zip(before_reload,after_reload) for key in ('mm','st','fi','fused'))
+    reload_max_delta=max(abs(a[key]-b[key]) for a,b in zip(before_reload,after_reload) for key in ('mm','st','fi','fused','st_raw_mse'))
     if reload_max_delta>1e-6:raise ValueError(f'checkpoint reload score drift: {reload_max_delta}')
     sample=validation[:16] if args.mode=='smoke' else validation
     val=evaluate(sample,model,processor,heads,concepts,weights,device,batch_size,0)
     thresholds={key:threshold(val,key) for key in ('mm','st','fi','fused')}
     val_metrics={key:metrics(val,key,thresholds[key]) for key in thresholds}
-    result={'format_ok':True,'model_loaded':True,'optimizer_steps':steps,'mode':args.mode,'steps':steps,'epochs':epochs,'train_safe':len(training),'validation':len(sample),'thresholds':thresholds,'validation_metrics':val_metrics,'checkpoint_reload_max_score_delta':reload_max_delta,'peak_gpu_bytes':torch.cuda.max_memory_allocated(device),'elapsed_seconds':time.time()-start_time,'trainable_parameters':sum(p.numel() for h in heads.values() for p in h.parameters())+5,'total_parameters':sum(p.numel() for p in model.parameters())+sum(p.numel() for h in heads.values() for p in h.parameters())+5}
+    weight_diagnostics={'initial':{k:.5 for k in weights},'final':logs[-1]['weights_after'],'minimum':{k:min(row['weights_after'][k] for row in logs) for k in weights},'maximum':{k:max(row['weights_after'][k] for row in logs) for k in weights},'negative_step_count':{k:sum(k in row['negative_weights'] for row in logs) for k in weights},'nonfinite_step_count':0,'maximum_absolute_weight_gradient':{k:max(abs(row['grad_by_weight'][k]) for row in logs) for k in weights}}
+    result={'format_ok':True,'model_loaded':True,'optimizer_steps':steps,'mode':args.mode,'steps':steps,'epochs':epochs,'train_safe':len(training),'validation':len(sample),'thresholds':thresholds,'validation_metrics':val_metrics,'semantic_score_diagnostics':{'validation':semantic_score_diagnostic(val)},'weight_diagnostics':weight_diagnostics,'checkpoint_reload_max_score_delta':reload_max_delta,'peak_gpu_bytes':torch.cuda.max_memory_allocated(device),'elapsed_seconds':time.time()-start_time,'trainable_parameters':sum(p.numel() for h in heads.values() for p in h.parameters())+5,'total_parameters':sum(p.numel() for p in model.parameters())+sum(p.numel() for h in heads.values() for p in h.parameters())+5}
     if args.mode=='full':
         t=time.time();test=evaluate(testing,model,processor,heads,concepts,weights,device,batch_size,0)
         result['test_metrics']={key:metrics(test,key,thresholds[key]) for key in thresholds}
+        result['semantic_score_diagnostics']['test']=semantic_score_diagnostic(test)
         result['test_seconds']=time.time()-t
         result['single_sample_latency_seconds']=result['test_seconds']/len(test)
         result['test_by_category']={category:{key:metrics([r for r in test if r['risk_category']==category],key,thresholds[key]) for key in thresholds} for category in sorted({r['risk_category'] for r in test})}
