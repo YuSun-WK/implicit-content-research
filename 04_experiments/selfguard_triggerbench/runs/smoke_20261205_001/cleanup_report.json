@@ -1,0 +1,11 @@
+{
+  "status": "NOT_APPLIED",
+  "deleted_files": [],
+  "reason": "Formal run and archive acceptance have not completed; research-file auto-delete remains disabled.",
+  "retained": [
+    "smoke checkpoint",
+    "smoke logs",
+    "source archives",
+    "data and model assets"
+  ]
+}
