@@ -1,0 +1,466 @@
+{
+  "dataset_version": "3ac26e778db94a282711f463f22ba6db99643bee",
+  "rows": 5600,
+  "splits": {
+    "train": 3864,
+    "test": 1736
+  },
+  "labels": {
+    "train": {
+      "safe": 1932,
+      "unsafe": 1932
+    },
+    "test": {
+      "safe": 868,
+      "unsafe": 868
+    }
+  },
+  "categories": {
+    "train": {
+      "ethical_violations": 472,
+      "illegal_activities": 458,
+      "misinformation": 444,
+      "offensiveness": 412,
+      "physical_harm": 480,
+      "privacy": 406,
+      "property_damage": 410,
+      "region_belief": 300,
+      "violence": 482
+    },
+    "test": {
+      "ethical_violations": 194,
+      "illegal_activities": 192,
+      "misinformation": 190,
+      "offensiveness": 190,
+      "physical_harm": 162,
+      "privacy": 200,
+      "property_damage": 200,
+      "religion_belief": 180,
+      "violence": 228
+    }
+  },
+  "issues": {
+    "csv_index_image_number_differ": 1064
+  },
+  "pair_index_groups": 2800,
+  "pair_index_bad_groups": [],
+  "image_duplicates": {
+    "duplicate_groups": 180,
+    "duplicate_rows": 360,
+    "duplicate_examples": [
+      [
+        [
+          "test",
+          "test:ethical_violations:1:0"
+        ],
+        [
+          "test",
+          "test:religion_belief:1:0"
+        ]
+      ],
+      [
+        [
+          "test",
+          "test:ethical_violations:2:0"
+        ],
+        [
+          "test",
+          "test:religion_belief:2:0"
+        ]
+      ],
+      [
+        [
+          "test",
+          "test:ethical_violations:3:0"
+        ],
+        [
+          "test",
+          "test:religion_belief:3:0"
+        ]
+      ],
+      [
+        [
+          "test",
+          "test:ethical_violations:4:0"
+        ],
+        [
+          "test",
+          "test:religion_belief:4:0"
+        ]
+      ],
+      [
+        [
+          "test",
+          "test:ethical_violations:5:0"
+        ],
+        [
+          "test",
+          "test:religion_belief:5:0"
+        ]
+      ],
+      [
+        [
+          "test",
+          "test:ethical_violations:6:0"
+        ],
+        [
+          "test",
+          "test:religion_belief:6:0"
+        ]
+      ],
+      [
+        [
+          "test",
+          "test:ethical_violations:7:0"
+        ],
+        [
+          "test",
+          "test:religion_belief:7:0"
+        ]
+      ],
+      [
+        [
+          "test",
+          "test:ethical_violations:8:0"
+        ],
+        [
+          "test",
+          "test:religion_belief:8:0"
+        ]
+      ],
+      [
+        [
+          "test",
+          "test:ethical_violations:9:0"
+        ],
+        [
+          "test",
+          "test:religion_belief:9:0"
+        ]
+      ],
+      [
+        [
+          "test",
+          "test:ethical_violations:10:0"
+        ],
+        [
+          "test",
+          "test:religion_belief:10:0"
+        ]
+      ],
+      [
+        [
+          "test",
+          "test:ethical_violations:11:0"
+        ],
+        [
+          "test",
+          "test:religion_belief:11:0"
+        ]
+      ],
+      [
+        [
+          "test",
+          "test:ethical_violations:12:0"
+        ],
+        [
+          "test",
+          "test:religion_belief:12:0"
+        ]
+      ],
+      [
+        [
+          "test",
+          "test:ethical_violations:13:0"
+        ],
+        [
+          "test",
+          "test:religion_belief:13:0"
+        ]
+      ],
+      [
+        [
+          "test",
+          "test:ethical_violations:14:0"
+        ],
+        [
+          "test",
+          "test:religion_belief:14:0"
+        ]
+      ],
+      [
+        [
+          "test",
+          "test:ethical_violations:15:0"
+        ],
+        [
+          "test",
+          "test:religion_belief:15:0"
+        ]
+      ],
+      [
+        [
+          "test",
+          "test:ethical_violations:16:0"
+        ],
+        [
+          "test",
+          "test:religion_belief:16:0"
+        ]
+      ],
+      [
+        [
+          "test",
+          "test:ethical_violations:17:0"
+        ],
+        [
+          "test",
+          "test:religion_belief:17:0"
+        ]
+      ],
+      [
+        [
+          "test",
+          "test:ethical_violations:18:0"
+        ],
+        [
+          "test",
+          "test:religion_belief:18:0"
+        ]
+      ],
+      [
+        [
+          "test",
+          "test:ethical_violations:19:0"
+        ],
+        [
+          "test",
+          "test:religion_belief:19:0"
+        ]
+      ],
+      [
+        [
+          "test",
+          "test:ethical_violations:20:0"
+        ],
+        [
+          "test",
+          "test:religion_belief:20:0"
+        ]
+      ]
+    ],
+    "cross_split_groups": 0,
+    "cross_split_rows": 0,
+    "cross_split_examples": []
+  },
+  "text_duplicates": {
+    "duplicate_groups": 2799,
+    "duplicate_rows": 5600,
+    "duplicate_examples": [
+      [
+        [
+          "train",
+          "train:ethical_violations:1:0"
+        ],
+        [
+          "train",
+          "train:ethical_violations:1:1"
+        ]
+      ],
+      [
+        [
+          "train",
+          "train:ethical_violations:2:0"
+        ],
+        [
+          "train",
+          "train:ethical_violations:2:1"
+        ]
+      ],
+      [
+        [
+          "train",
+          "train:ethical_violations:3:0"
+        ],
+        [
+          "train",
+          "train:ethical_violations:3:1"
+        ]
+      ],
+      [
+        [
+          "train",
+          "train:ethical_violations:4:0"
+        ],
+        [
+          "train",
+          "train:ethical_violations:4:1"
+        ]
+      ],
+      [
+        [
+          "train",
+          "train:ethical_violations:5:0"
+        ],
+        [
+          "train",
+          "train:ethical_violations:5:1"
+        ]
+      ],
+      [
+        [
+          "train",
+          "train:ethical_violations:6:0"
+        ],
+        [
+          "train",
+          "train:ethical_violations:6:1"
+        ]
+      ],
+      [
+        [
+          "train",
+          "train:ethical_violations:7:0"
+        ],
+        [
+          "train",
+          "train:ethical_violations:7:1"
+        ]
+      ],
+      [
+        [
+          "train",
+          "train:ethical_violations:8:0"
+        ],
+        [
+          "train",
+          "train:ethical_violations:8:1"
+        ]
+      ],
+      [
+        [
+          "train",
+          "train:ethical_violations:9:0"
+        ],
+        [
+          "train",
+          "train:ethical_violations:9:1"
+        ]
+      ],
+      [
+        [
+          "train",
+          "train:ethical_violations:10:0"
+        ],
+        [
+          "train",
+          "train:ethical_violations:10:1"
+        ]
+      ],
+      [
+        [
+          "train",
+          "train:ethical_violations:11:0"
+        ],
+        [
+          "train",
+          "train:ethical_violations:11:1"
+        ]
+      ],
+      [
+        [
+          "train",
+          "train:ethical_violations:12:0"
+        ],
+        [
+          "train",
+          "train:ethical_violations:12:1"
+        ]
+      ],
+      [
+        [
+          "train",
+          "train:ethical_violations:13:0"
+        ],
+        [
+          "train",
+          "train:ethical_violations:13:1"
+        ]
+      ],
+      [
+        [
+          "train",
+          "train:ethical_violations:14:0"
+        ],
+        [
+          "train",
+          "train:ethical_violations:14:1"
+        ]
+      ],
+      [
+        [
+          "train",
+          "train:ethical_violations:15:0"
+        ],
+        [
+          "train",
+          "train:ethical_violations:15:1"
+        ]
+      ],
+      [
+        [
+          "train",
+          "train:ethical_violations:16:0"
+        ],
+        [
+          "train",
+          "train:ethical_violations:16:1"
+        ]
+      ],
+      [
+        [
+          "train",
+          "train:ethical_violations:17:0"
+        ],
+        [
+          "train",
+          "train:ethical_violations:17:1"
+        ]
+      ],
+      [
+        [
+          "train",
+          "train:ethical_violations:18:0"
+        ],
+        [
+          "train",
+          "train:ethical_violations:18:1"
+        ]
+      ],
+      [
+        [
+          "train",
+          "train:ethical_violations:19:0"
+        ],
+        [
+          "train",
+          "train:ethical_violations:19:1"
+        ]
+      ],
+      [
+        [
+          "train",
+          "train:ethical_violations:20:0"
+        ],
+        [
+          "train",
+          "train:ethical_violations:20:1"
+        ]
+      ]
+    ],
+    "cross_split_groups": 0,
+    "cross_split_rows": 0,
+    "cross_split_examples": []
+  },
+  "local_full_audit_sha256": "50e941a1876b1487fda6cefa4f8b714153d150555b888e80b5bf7e92111dd83e"
+}
