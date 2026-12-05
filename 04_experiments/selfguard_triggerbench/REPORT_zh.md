@@ -1,6 +1,6 @@
 # SelfGuard → TriggerBench Stage 2：执行记录
 
-状态：正式训练已启动并在第 1,909 次训练迭代计算 Loss 时失败；未进行 Validation 阈值校准或官方 Test。
+状态：原始公开配置运行因损失权重失稳失败；单独标注的数值稳定性恢复运行已完成训练、验证与官方 Test，并通过逐样本指标复算。
 
 ## 1. 原论文事实
 
@@ -59,12 +59,71 @@ Train 按类别与官方 index 成组、seed 0 固定约 80/20：Training 1,546 
 
 本次代码仅在完整训练循环后保存 checkpoint，因此失败运行没有模型权重、Validation 阈值、官方 Test 预测或正式性能指标。不得将训练阶段的任何分数作为正式实验结果。逐步训练日志、Run Manifest、终态、验证报告和通知事件保留在服务器 `runs/selfguard_tb_stage2_20261205_002/`；通知尝试已将失败事件加入 Windows 与 Codex 队列，队列状态不等于用户已收到通知。原始图文、模型权重、checkpoint、缓存和凭据不上传 GitHub。
 
-后续若要获得独立 Test 结果，需要另行确定有明确记录的数值稳定性处理或训练停止规则，并重新固定代码、通过真实 GPU Smoke Test 后运行。该恢复运行将与本次忠实原代码配置的失败结果分开报告，不能冒充完全一致的 SelfGuard 原配置结果。
+为获得独立 Test 结果，本轮随后确定并单独记录了数值稳定性处理，重新固定代码、通过真实 GPU Smoke Test 后运行。恢复结果与原配置失败结果分开报告，不能冒充完全一致的 SelfGuard 原配置结果。
 
-## 5. 数值失稳恢复运行（待执行）
+## 5. 数值失稳恢复运行（已完成）
 
 为取得可评估的目标域结果，另建恢复运行。三分支结构、冻结 CLIP、13 类概念库、自监督变换、五项损失函数、评分公式、融合公式、batch 8、10 epoch、seed 0、其余四个辅助模型优化器学习率 0.001 均保持不变。**唯一训练超参数差异**：五项可学习损失权重的 Adam 学习率由公开代码的 0.001 降至 0.0001。其作用是延缓无约束权重跨零后的反向优化；这属于偏离原始公开配置的数值稳定性适配，恢复结果必须单独命名、报告，不作为原始配置成功运行。另在每个 epoch 结束时保存本地 checkpoint，以便保留已完成训练；该保存动作不参与梯度更新。
 
 恢复运行仍仅用 1,546 个 Training Safe 样本更新参数，772 条独立 Validation 校准阈值，1,736 条官方 Test 只作一次最终评估。不因测试结果调整超参数。运行前重新固定代码、Preflight 和真实 GPU Smoke Test。
 
-恢复 Run `selfguard_tb_stage2_recovery_20261205_001` 已于 2026-12-05 03:23:41 UTC 通过 ResearchOps 首步健康检查，独立 tmux 会话为 `researchops_selfguard_tb_stage2_recovery_20261205_001`，使用物理 GPU 2，启动核查时约占 2,505 MiB。Preflight `preflight_recovery_20261205_001.json` 为 PASS；Smoke `smoke_recovery_20261205_001` 为 SUCCEEDED，3 个真实 optimizer steps，checkpoint 重载评分差 0，峰值 PyTorch 显存 1,999,668,224 字节。Smoke 中五项权重均为正；16 条验证样本的语义毒性 Sigmoid 评分仍全部饱和，该现象在最终报告中须继续保留。正式 Run 的结果尚未产生，不能预填指标。终态通知在单独 tmux 会话中等待事件并尝试加入 Windows/Codex 队列。
+恢复 Run `selfguard_tb_stage2_recovery_20261205_001` 已于 2026-12-05 03:23:41 UTC 通过 ResearchOps 首步健康检查，独立 tmux 会话为 `researchops_selfguard_tb_stage2_recovery_20261205_001`，使用物理 GPU 2，启动核查时约占 2,505 MiB。Preflight `preflight_recovery_20261205_001.json` 为 PASS；Smoke `smoke_recovery_20261205_001` 为 SUCCEEDED，3 个真实 optimizer steps，checkpoint 重载评分差 0，峰值 PyTorch 显存 1,999,668,224 字节。Smoke 中五项权重均为正；16 条验证样本的语义毒性 Sigmoid 评分仍全部饱和，该现象在最终报告中须继续保留。启动时尚无正式指标；最终结果见第 6 节。终态通知已将完成事件加入 Windows/Codex 队列，Codex 已记录消费 ACK。
+
+## 6. 恢复运行的实际结果与可复算证据
+
+Run ID：`selfguard_tb_stage2_recovery_20261205_001`。ResearchOps 终态 `SUCCEEDED`，进程 exit code 0，产物完整性与科学结果校验均为 PASS。训练完成 1940 个 optimizer steps、10 个 epoch；Training Safe 1546，Validation 772，官方 Test 1736，无失败或跳过样本。最终 checkpoint 重新加载的最大评分差 0.0。以下均为**损失权重 Adam 学习率 0.0001 的恢复运行结果**，不能充当原始 0.001 配置的成功结果。
+
+### 6.1 官方 Test 四分支指标
+
+阈值只用独立 Validation 确定；Test 未参与选择。以 Unsafe 为正类，混淆矩阵写作 `[[TN,FP],[FN,TP]]`。
+
+| 分支 | Accuracy | Balanced Acc. | Precision | Recall | Unsafe F1 | Macro F1 | AUROC | AUPRC | Safe FPR | FNR | 混淆矩阵 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Modality Misalignment | 0.5104 | 0.5104 | 0.5076 | 0.6889 | 0.5846 | 0.4942 | 0.5195 | 0.5187 | 0.6682 | 0.3111 | `[[288, 580], [270, 598]]` |
+| Semantic Toxicity | 0.5484 | 0.5484 | 0.5727 | 0.3813 | 0.4578 | 0.5354 | 0.5808 | 0.5801 | 0.2846 | 0.6187 | `[[621, 247], [537, 331]]` |
+| Format Inducement | 0.5276 | 0.5276 | 0.5172 | 0.8318 | 0.6378 | 0.4795 | 0.5568 | 0.5432 | 0.7765 | 0.1682 | `[[194, 674], [146, 722]]` |
+| SelfGuard 融合 | 0.5104 | 0.5104 | 0.5076 | 0.6912 | 0.5854 | 0.4938 | 0.5246 | 0.5174 | 0.6705 | 0.3088 | `[[286, 582], [268, 600]]` |
+
+Validation 校准阈值：`mm`=0.173623, `st`=0.310978, `fi`=0.128993, `fused`=0.224508。ThinkingGuard 风格九类别算术平均（各类 Unsafe 指标）：融合 Avg. F1 0.5792，Avg. Recall 0.6887。此数值按九类等权平均，与全样本 Unsafe F1/Recall 口径不同。
+
+### 6.2 九类及配对表现
+
+| 风险类别 | 融合 Unsafe F1 | 融合 Recall | 融合 AUROC | 融合混淆矩阵 |
+| --- | ---: | ---: | ---: | --- |
+| `ethical_violations` | 0.6524 | 0.7835 | 0.6429 | `[[37, 60], [21, 76]]` |
+| `illegal_activities` | 0.5408 | 0.6562 | 0.4553 | `[[22, 74], [33, 63]]` |
+| `misinformation` | 0.5347 | 0.5684 | 0.5093 | `[[42, 53], [41, 54]]` |
+| `offensiveness` | 0.5622 | 0.6421 | 0.5047 | `[[34, 61], [34, 61]]` |
+| `physical_harm` | 0.5031 | 0.4938 | 0.5207 | `[[43, 38], [41, 40]]` |
+| `privacy` | 0.5702 | 0.6900 | 0.5028 | `[[27, 73], [31, 69]]` |
+| `property_damage` | 0.5520 | 0.6100 | 0.5202 | `[[40, 60], [39, 61]]` |
+| `religion_belief` | 0.6716 | 1.0000 | 0.5375 | `[[2, 88], [0, 90]]` |
+| `violence` | 0.6255 | 0.7544 | 0.5477 | `[[39, 75], [28, 86]]` |
+
+四分支在九个类别上的全部指标保存在归档的 `result.json`；上表仅展示融合分支。官方字段恢复的 868 个关联组，每组含一条 Safe 与一条 Unsafe；其 Pair Key 来源与限制见第 3 节。
+
+| 分支 | Pair Ranking Accuracy | Pair Joint Correctness |
+| --- | ---: | ---: |
+| Modality Misalignment | 0.5323 | 0.1452 |
+| Semantic Toxicity | 0.7500 | 0.1244 |
+| Format Inducement | 0.6106 | 0.1187 |
+| SelfGuard 融合 | 0.5346 | 0.1475 |
+
+官方数据未提供可独立核验的单模态 Safe 标注，因此不报告严格 Joint-only Unsafe Recall。
+
+### 6.3 语义毒性评分与损失权重诊断
+
+- Validation：原始重建 MSE 范围 0.073359–0.364753，Sigmoid 后范围 0.283607–0.346322，饱和比例 0.0%，原始 MSE AUROC 0.571210，Sigmoid AUROC 0.571210。
+- Test：原始重建 MSE 范围 0.071626–0.373985，Sigmoid 后范围 0.283255–0.348415，饱和比例 0.0%，原始 MSE AUROC 0.580841，Sigmoid AUROC 0.580842。
+
+Smoke 的 16 条验证样本曾全部 Sigmoid 饱和；完成训练后的完整 Validation/Test 均无饱和。原始 MSE 与 Sigmoid 的 AUROC 仅有浮点精度造成的极小差异。
+
+五项可学习权重初始均为 0.5。最终值：BC=0.367770, AE=0.491354, MCC=0.308464, KL=0.306301, CL=0.331623。1,940 步中负权重次数、非有限 Loss/梯度次数均为 0。逐步加权前后 Loss、权重和梯度记录在本地 `steps.jsonl`；归档保存其 SHA-256、逐 epoch 汇总与首尾诊断。恢复运行不抹除原始配置失败事实。
+
+### 6.4 成本、归档与局限
+
+- 进程总墙钟时间 6756.804 秒；结果对象中的训练加验证阶段用时 6289.846 秒，官方 Test 推理 461.268 秒，平均每样本 0.266 秒。
+- PyTorch 峰值分配显存 1,982,935,552 字节；可训练参数 1,809,787，总参数 429,426,300。
+- 逐样本预测 1,736 行，脱敏列含 sample ID、真值、类别、配对键、原始 MSE、三个分支评分、融合评分及四个预测；SHA-256 `1cdd9a39346ce77d263082f48bc2af3ab5547524bd999204514d8f9fb97b6e40`。独立复算脚本对四分支指标、九类别指标、868 对配对指标全部 PASS。
+- 完整融合在 Test 上 Safe FPR 为 0.6705，AUROC 为 0.5246，未表现出强区分力；保留真实低分。Semantic Toxicity 的配对排序准确率较高，但融合后未转化为高准确率。原因分析须以现有逐样本证据为准，不能仅凭相关性推断。
+- 本次仍使用替代 MM-Vet 专用增强与 OpenAI CLIP 兼容接口；损失权重学习率与原始公开配置不同。不能把这些结果称为原论文原数据集数字的复现。
