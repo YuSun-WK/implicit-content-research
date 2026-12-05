@@ -1,6 +1,6 @@
 # SelfGuard → TriggerBench Stage 2：执行记录
 
-状态：正式训练已启动并在第 1,909 个 optimizer step 因非有限 Loss 失败；未进行 Validation 阈值校准或官方 Test。
+状态：正式训练已启动并在第 1,909 次训练迭代计算 Loss 时失败；未进行 Validation 阈值校准或官方 Test。
 
 ## 1. 原论文事实
 
