@@ -1,0 +1,26 @@
+{
+  "run_id": "selfguard_tb_stage2_recovery_20261205_001",
+  "draft_pr": "https://github.com/YuSun-WK/implicit-content-research/pull/88",
+  "verified_at": "2026-12-05T05:21:24.419121+00:00",
+  "verification_method": "GitHub connector fetch_file content exactly matched local UTF-8 content for each listed file",
+  "verified_files": {
+    "predictions.csv": {
+      "sha256": "1cdd9a39346ce77d263082f48bc2af3ab5547524bd999204514d8f9fb97b6e40",
+      "bytes": 294046
+    },
+    "result.json": {
+      "sha256": "38108e592e50feb61f61009a40f87ac455a09ffecf170e0321cc03a5319749be",
+      "bytes": 27779
+    },
+    "REPORT_zh.md": {
+      "sha256": "0bf19563922f582bc3deea16db88b194b10a31da3511dab2dbb690d766b0239a",
+      "bytes": 15311
+    },
+    "verify_result.py": {
+      "sha256": "8dee261f88ec7f38cdf2f441639701d62d2328975ff0e38b8401e06883713021",
+      "bytes": 4489
+    }
+  },
+  "runner_terminal_github_upload_verified": false,
+  "note": "ResearchOps publish subcommand was not used; remote content was independently verified, and the immutable runner terminal flag remains unchanged."
+}
