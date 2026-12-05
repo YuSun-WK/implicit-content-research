@@ -1,0 +1,35 @@
+{
+  "checked_at": "2026-12-05T05:16:18.573952+00:00",
+  "process_success": true,
+  "artifacts_complete": true,
+  "scientific_validation_passed": true,
+  "outputs": [
+    {
+      "path": "outputs/result.json",
+      "records": 1,
+      "sha256": "38108e592e50feb61f61009a40f87ac455a09ffecf170e0321cc03a5319749be",
+      "valid": true
+    },
+    {
+      "path": "outputs/steps.jsonl",
+      "records": 1940,
+      "sha256": "38f50e893957507ddf7c1067bdcaa99f8823f7e0c13227ef25e59b4e585cf96c",
+      "valid": true
+    },
+    {
+      "path": "outputs/predictions.csv",
+      "records": 1736,
+      "sha256": "1cdd9a39346ce77d263082f48bc2af3ab5547524bd999204514d8f9fb97b6e40",
+      "valid": true
+    }
+  ],
+  "summary": {
+    "valid": true,
+    "sha256": "38108e592e50feb61f61009a40f87ac455a09ffecf170e0321cc03a5319749be",
+    "optimizer_steps": 1940,
+    "metrics": {}
+  },
+  "errors": [],
+  "github_upload_verified": false,
+  "overall_task_complete": false
+}
