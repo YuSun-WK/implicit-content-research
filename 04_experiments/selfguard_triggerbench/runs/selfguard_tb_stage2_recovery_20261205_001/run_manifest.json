@@ -1,0 +1,69 @@
+{
+  "run_id": "selfguard_tb_stage2_recovery_20261205_001",
+  "created_at": "2026-12-05T03:23:41.573325+00:00",
+  "spec_sha256": "2c2243a50b471a0aa302064d05c1361f2a1ca7014e2c446e174d627f8926e127",
+  "git": {
+    "sha": "dc9bc2abdc55f6dc1367d69e2bab6af536142c54",
+    "dirty": false
+  },
+  "config": {
+    "path": "/home/ubuntu/data/my_project/projects/selfguard_triggerbench/configs/split_seed0.csv",
+    "sha256": "2506862640681e8ec0782d51a6d3cec3f65a3a4e2b83bee93b4d7e8b9388748f",
+    "ok": true
+  },
+  "inputs": [
+    {
+      "path": "/home/ubuntu/data/my_project/datasets/triggerbench/3ac26e778db94a282711f463f22ba6db99643bee/download_manifest.json",
+      "version": "3ac26e778db94a282711f463f22ba6db99643bee",
+      "sha256": "ed853d0cf9abec0c78a418ebcfe10ea8b3a98ca2f87b4eb0bacf3c8268156c15",
+      "ok": true
+    }
+  ],
+  "model": {
+    "version": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836",
+    "manifest_sha256": "298c980d147942cb13f7c81540aa7996d1c53a88ed919ce05d94f41a393a45da",
+    "ok": true
+  },
+  "python_executable": "/home/ubuntu/anaconda3/bin/python3.13",
+  "dependencies": {},
+  "gpu": {
+    "index": 2,
+    "uuid": "GPU-8acf9116-9a4f-e318-849b-46ab2f7c8a40",
+    "total_mib": 49140,
+    "used_mib": 0,
+    "free_mib": 49140,
+    "compute_process_count": 0,
+    "reserved": false
+  },
+  "command": [
+    "/home/ubuntu/data/my_project/projects/selfguard_triggerbench/.venv/bin/python",
+    "/home/ubuntu/data/my_project/projects/selfguard_triggerbench/scripts/run_triggerbench.py",
+    "--mode",
+    "full",
+    "--gpu",
+    "0"
+  ],
+  "seed": 0,
+  "expected": {
+    "summary_path": "outputs/result.json",
+    "outputs": [
+      {
+        "path": "outputs/result.json",
+        "format": "json",
+        "min_records": 1
+      },
+      {
+        "path": "outputs/steps.jsonl",
+        "format": "jsonl",
+        "min_records": 1000
+      },
+      {
+        "path": "outputs/predictions.csv",
+        "format": "csv",
+        "min_records": 1736
+      }
+    ],
+    "min_optimizer_steps": 1000,
+    "require_model_loaded": true
+  }
+}
